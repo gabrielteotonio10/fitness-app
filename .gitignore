@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets (only .env.example files are committed)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Autodev runtime files
+.autodev/logs/
+.autodev/STOP
+.autodev/*.lock
+
+# Build output and caches
+.expo/
+.turbo/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Expo Continuous Native Generation output
+apps/mobile/ios/
+apps/mobile/android/
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Original kit archive
+kit-app-fitness-autodev.zip
+COMO_USAR.md

@@ -1,0 +1,17 @@
+# Needs Human
+
+Things only the owner can provide. The autonomous team never waits for these: it builds behind
+feature flags, mocks or local services and lists the item here. The owner ticks items when done
+and puts secrets only in untracked `.env` files or GitHub Actions secrets.
+
+| Status | Item | Why it is needed | Where to put it |
+|---|---|---|---|
+| [ ] | Supabase project (URL, anon key, service role key, access token) | Hosted database, auth and storage; CI migrations | `.env` (local) and GitHub secrets |
+| [ ] | Anthropic API key | AI coach, food photo recognition, insights (server only) | `apps/api/.env` and hosting secrets |
+| [ ] | Expo account + EAS access token | Cloud builds for iOS/Android, internal distribution | GitHub secret `EXPO_TOKEN` |
+| [ ] | Apple Developer Program membership | Device builds, TestFlight, HealthKit, Watch, App Store | EAS credentials |
+| [ ] | Google Play Console account | Android release | EAS submit config |
+| [ ] | Domain name for the website | Marketing site, legal pages, email links | DNS provider |
+| [ ] | Hosting for `apps/api` (e.g. Fly.io, Render, Railway) | Run the FastAPI service | Provider dashboard |
+| [ ] | Sentry DSN (optional) | Crash and error reporting | `.env` |
+| [ ] | USDA FoodData Central API key (free) | Food database import | `apps/api/.env` |
