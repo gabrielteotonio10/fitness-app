@@ -5,7 +5,9 @@ licence and obligations. Nothing goes in without a row here.
 
 | Name | What we use it for | Licence | Obligations (attribution, share-alike, limits) | Verified on |
 |---|---|---|---|---|
-| (candidates to verify) TACO, NEPA/UNICAMP | Brazilian food composition | verify | verify | |
-| (candidates to verify) USDA FoodData Central | Food composition | verify | verify | |
-| (candidates to verify) Open Food Facts | Barcodes, packaged foods | verify (ODbL for data) | verify | |
-| (candidates to verify) free-exercise-db / wger | Exercise data and media | verify | verify | |
+| USDA FoodData Central | Food composition (bulk CSV) | US government data, believed public domain (CC0); USDA licence page not yet located | API 1,000 req/h per key; confirm licence text | candidate 2026-12-06 |
+| TACO 4th ed., NEPA/UNICAMP | Brazilian food composition | No open licence found; reproduction allowed with citation | Cite source; ask NEPA in writing about in-app redistribution (X-008) | candidate 2026-12-06 |
+| Open Food Facts | Barcodes, packaged foods | ODbL (database), attribution + share-alike | Keep as separate attributed layer; 15 req/min product reads; custom User-Agent | candidate 2026-12-06 |
+| free-exercise-db (yuhonas) | Exercise seed data (text) | The Unlicense | Image provenance unverified: do not ship its images until confirmed | candidate 2026-12-06 |
+| wger exercise data | Multilingual exercise names/instructions | Creative Commons per entry; wger code is AGPL | Store per-entry author/licence; CC-BY-SA attribution | candidate 2026-12-06 |
+| ExerciseDB, Gym visual GIFs | none | No redistributable licence found | Do not use | rejected 2026-12-06 |

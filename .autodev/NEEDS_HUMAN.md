@@ -18,3 +18,5 @@ and puts secrets only in untracked `.env` files or GitHub Actions secrets.
 | [ ] | Install GitHub CLI (`winget install GitHub.cli`) and run `gh auth login` | Read CI runs and logs, open PRs | Local machine |
 | [ ] | Install Docker Desktop and keep it running | Local Supabase, pgTAP tests | Local machine |
 | [ ] | Approve project MCP servers (context7, playwright) when Claude Code asks; ensure `npx` works | Current library docs and browser checks | Claude Code prompt |
+| [ ] | Formal trademark search for "Kinelo" (USPTO, EUIPO, INPI) or choose another name | ADR-0001 is a working name only | Tell the team in OWNER_NOTES.md |
+| [ ] | Written permission/confirmation from NEPA/UNICAMP for using TACO inside the app (taco@unicamp.br) | TACO has no open licence | Reply summary in OWNER_NOTES.md |

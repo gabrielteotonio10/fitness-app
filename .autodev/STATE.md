@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 0
+- **Cycle**: 1 (bootstrap done)
 - **Phase**: 0 (Foundation), not started
-- **Current task**: none
-- **Last cycle summary**: repository initialised with the autodev kit.
+- **Current task**: none (next: F-001 monorepo scaffold)
+- **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 1
-- **Next research focus**: training loggers
+- **Next research focus**: nutrition (cycle 1 covered all four focuses once at shallow depth; cycle 6 should verify first-party pricing, reviews and Reddit: X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -33,8 +33,10 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Known issues
 
-- none yet
+- No `gh`, no Docker on this machine: CI status unreadable, F-007 pgTAP cannot run locally (see NEEDS_HUMAN).
+- Custom agents in `.claude/agents/` were not loaded in cycle 1; next cycles should find them as normal agent types.
 
 ## Look at first next cycle
 
-- Cycle 1 is the bootstrap cycle (PROMPT.md 5.1).
+- Phase 0, in order: F-001 monorepo, F-013 brand config, F-002 CI, F-003 secrets, F-004 app shell, F-005 tokens, F-006 i18n. Check OWNER_NOTES for trademark/TACO replies.
+- Cycle 2 is a Build cycle (N=2); cycle 3 is an Audit cycle (area 1).

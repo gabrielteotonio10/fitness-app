@@ -9,40 +9,126 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### Phase 0: Foundation
 
-- [ ] [P1] [infra] F-001: Monorepo with pnpm workspaces + Turborepo, apps/ and packages/ layout,
-  `.gitattributes`, `.editorconfig`, root scripts. Acceptance: `pnpm install` and
-  `pnpm turbo run typecheck lint test` work on Windows.
-- [ ] [P1] [infra] F-002: GitHub Actions CI on Linux (typecheck, lint, unit tests, API tests,
-  Supabase tests) plus a path-filtered macOS job that runs `expo prebuild` and an unsigned
-  `xcodebuild` for the simulator, including the watch target once it exists.
-- [ ] [P1] [infra] F-003: Secret hygiene: `.env.example` files, gitleaks (pre-commit and CI),
-  `.gitignore` reviewed.
-- [ ] [P1] [mobile] F-004: Expo app (latest stable SDK) with Expo Router, TypeScript strict,
-  bottom tabs (Today, Train, Nutrition, Body, Profile), web target working.
-- [ ] [P1] [design] F-005: Design tokens package + dark/light themes + base components
-  (button, input, numeric stepper, card, list row, sheet, toast, skeleton) + gallery screen.
-- [ ] [P1] [i18n] F-006: i18n package with en, pt-BR, es; locale detection, language switcher,
-  `Intl` formatting helpers, units system (metric/imperial), CI check for missing keys.
-- [ ] [P1] [db] F-007: Supabase local setup, schema v1 (profiles, settings, consents,
-  feature_flags), RLS + pgTAP tests, generated types into packages/shared.
-- [ ] [P1] [auth] F-008: Auth flows (email OTP / magic link, Apple, Google) with secure session
-  storage and in-app account deletion.
-- [ ] [P1] [arch] F-009: ADR and skeleton for the offline-first data layer and sync.
-- [ ] [P1] [api] F-010: FastAPI service skeleton (uv, ruff, pyright, pytest), Supabase JWT
-  verification, health endpoint, Dockerfile, CI job.
-- [ ] [P2] [web] F-011: Next.js website skeleton with next-intl (en, pt-BR, es), landing page
-  placeholder, privacy and terms pages.
-- [ ] [P2] [obs] F-012: Optional Sentry + privacy-friendly analytics wiring via env vars.
+- [ ] [P1] [infra] F-001: Monorepo with pnpm workspaces + Turborepo, apps/ and packages/ layout, `.editorconfig`, root scripts, Node/pnpm pinned. Acceptance: `pnpm install` and `pnpm turbo run typecheck lint test` work on Windows. (ADR-0002)
+- [ ] [P1] [infra] F-002: GitHub Actions CI on Linux (typecheck, lint, unit, API, Supabase tests) plus path-filtered macOS job (`expo prebuild` + unsigned simulator `xcodebuild`, watch target later). Acceptance: green on main. (CLAUDE.md)
+- [ ] [P1] [infra] F-003: Secret hygiene: `.env.example` files, gitleaks pre-commit and CI. Acceptance: seeded fake secret is blocked.
+- [ ] [P1] [mobile] F-004: Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.
+- [ ] [P1] [design] F-005: Design tokens package, dark/light themes, base components (button, input, numeric stepper, card, list row, sheet, toast, skeleton) and gallery screen. Acceptance: both themes pass AA contrast tests.
+- [ ] [P1] [i18n] F-006: i18n package with en, pt-BR, es; locale detection, switcher, `Intl` helpers, units system, locale-aware number parsing (comma decimals), CI missing-key check. Acceptance: "1,5" parses to 1.5 in pt-BR/es. (MFP pt-BR review)
+- [ ] [P1] [db] F-007: Supabase local setup (CLI 3.5.x), schema v1 (profiles, settings, consents, feature_flags), RLS + pgTAP, generated types. Acceptance: `supabase test db` green. Needs Docker.
+- [ ] [P1] [auth] F-008: Auth (email OTP/magic link, Apple, Google), secure session storage, in-app account deletion.
+- [ ] [P1] [arch] F-009: Offline-first data layer skeleton per ADR-0003: SQLite schema, outbox, SyncEngine interface, simulated-device sync tests.
+- [ ] [P1] [api] F-010: FastAPI skeleton (uv, ruff, pyright, pytest), Supabase JWT verification, health endpoint, Dockerfile, CI job.
+- [ ] [P2] [web] F-011: Next.js 16 site skeleton with next-intl (en, pt-BR, es), landing placeholder, privacy and terms pages.
+- [ ] [P2] [obs] F-012: Optional Sentry + privacy-friendly analytics via env vars.
+- [ ] [P1] [config] F-013: `APP_NAME` brand constant and central config (ADR-0001), feature-flag client with remote config cache.
+- [ ] [P1] [privacy] F-014: Consent model and LGPD/GDPR privacy ledger screen: per-category revocable consent, what is local vs synced, one-tap export and delete. (BR research, ANPD agenda)
+- [ ] [P2] [infra] F-015: Dependency policy: Renovate/Dependabot, pinned Next.js patch (security releases are frequent), `pnpm why react-native` duplicate check in CI.
 
-### Phase 1: Training core (to be expanded in the bootstrap cycle)
+### Phase 1: Training core
 
-- [ ] [P1] [training] T-001: Exercise data import pipeline from openly licensed sources,
-  with muscles, equipment, instructions and translations; licences recorded.
-- [ ] [P1] [training] T-002: Interactive front/back muscle map component (accessible: every
-  muscle is a labelled button).
-- [ ] [P1] [training] T-003: Routine builder (supersets, set types, targets, rest timers).
-- [ ] [P1] [training] T-004: Live workout logging, offline, with previous performance inline,
-  rest timer and PR detection.
+- [ ] [P1] [training] T-001: Exercise seed import from free-exercise-db (Unlicense), provenance field per record, nulls handled, text only. Acceptance: loads offline; every record has licence+source. (ADR-0005)
+- [ ] [P1] [training] T-002: Interactive front/back muscle map, every muscle a labelled button plus text-list equivalent. Acceptance: screen-reader walkthrough works.
+- [ ] [P1] [training] T-003: Routine builder (supersets, set types, targets reps/weight/RPE/RIR, rest timers, folders, drag reorder).
+- [ ] [P1] [training] T-004: Live workout logging, offline, previous performance inline, rest timer, PR detection, survives app kill. Acceptance: logging a set is one tap.
+- [ ] [P1] [training] T-005: Live muscle-distribution heat map during a workout with text alternative. (Hevy)
+- [ ] [P1] [training] T-006: Per-record licence/attribution model and Credits screen; CI fails on a record without licence. (ADR-0005)
+- [ ] [P1] [training] T-007: Exercise detail screen: instructions, muscles, equipment, alternatives, favourites, custom exercises.
+- [ ] [P1] [training] T-008: Workout history, calendar, workout summary and shareable image card.
+- [ ] [P2] [training] T-009: Per-muscle recovery estimate (0-100%) with manual override and plain-language explanation, no wearable required. (Fitbod/JEFIT; Leapfrog)
+- [ ] [P2] [training] T-010: Rules-based auto-progression (linear and double progression) per exercise with accept/ignore. (Hevy Trainer, Alpha Progression)
+- [ ] [P2] [training] T-011: CSV import from Strong and Hevy with mapping preview and dry-run. (switcher pain)
+- [ ] [P2] [training] T-012: Plate calculator and warm-up calculator using the user's plate inventory, offline.
+- [ ] [P2] [training] T-013: Analytics: volume/sets per muscle, e1RM trends, PR board, consistency, tonnage.
+- [ ] [P2] [training] T-014: Programs: multi-week templates (full body, upper/lower, PPL, linear, deload weeks).
+- [ ] [P2] [training] T-015: Muscle balance warnings (push/pull, quads/hamstrings) and weekly coverage audit with text equivalent. (original idea)
+- [ ] [P2] [training] T-016: Recovery-aware swap suggestions before a routine starts. (original idea)
+- [ ] [P2] [training] T-017: Cardio and intervals/HIIT timer, distance and pace.
+- [ ] [P2] [training] T-018: Own exercise illustrations and muscle highlights (original artwork), replacing any third-party media. (ADR-0005)
+- [ ] [P2] [training] T-019: wger multilingual names/instructions import with per-entry CC attribution. (ADR-0005)
+- [ ] [P3] [training] T-020: Hybrid/HYROX exercise tags and templates. (Hevy)
+- [ ] [P3] [training] T-021: Open JSON/CSV export of all workout data, re-importable; signed portable schema. (Leapfrog)
+
+### Phase 2: Nutrition core
+
+- [ ] [P1] [nutrition] N-001: Food database schema, serving sizes, translations, nutrient profile; USDA bulk import into offline pack. (ADR-0005)
+- [ ] [P1] [nutrition] N-002: TACO import with household measures (colher de sopa, concha, fatia, pao frances) after NEPA confirmation; source shown in app. (BR research)
+- [ ] [P1] [nutrition] N-003: Diary by configurable meals, search with recents/favourites/frequent, quick add, copy meal/day.
+- [ ] [P1] [nutrition] N-004: Free barcode scanner: offline cache first, then API proxy to Open Food Facts within 15 req/min with custom User-Agent; "add custom food" fallback. (ADR-0005)
+- [ ] [P1] [nutrition] N-005: Targets: calories and macros from goal and TDEE, safe floors and warnings, per-day overrides, micronutrient targets by age/sex.
+- [ ] [P1] [nutrition] N-006: Adaptive calorie target from trend weight and logged intake, weekly update, held when data is sparse, shows maths and confidence. (MacroFactor, Carbon)
+- [ ] [P1] [nutrition] N-007: Macro rings, daily and weekly reports, water tracking.
+- [ ] [P2] [nutrition] N-008: Micronutrient dashboard (20+ nutrients), fibre, sodium. (Cronometer)
+- [ ] [P2] [nutrition] N-009: Recipe builder with per-serving nutrition; URL import later.
+- [ ] [P2] [nutrition] N-010: Meal templates and diet plans with grocery list.
+- [ ] [P2] [nutrition] N-011: Open Food Facts contribution flow for missing products.
+- [ ] [P2] [nutrition] N-012: Regional food synonyms (poroto/frijol/feijao) and accent-insensitive search. (BR/LatAm)
+- [ ] [P2] [nutrition] N-013: Prato brasileiro composer: marmita in 3 taps with TACO portions. (original idea)
+- [ ] [P2] [nutrition] N-014: Training-aware calorie planning for cut/bulk blocks incl. deload weeks. (original idea)
+- [ ] [P3] [nutrition] N-015: Optional fasting timer with health safeguards.
+- [ ] [P3] [nutrition] N-016: Verified/duplicate cleanup tooling for the food database; es-LatAm food set. (BR research)
+
+### Phase 3: Body and health
+
+- [ ] [P1] [health] B-001: Profile and calculations (BMI with limits, BMR Mifflin-St Jeor/Katch-McArdle, TDEE, FFMI, waist-to-height) with cited formulas and exhaustive tests.
+- [ ] [P1] [health] B-002: Weight log with EMA trend and weekly rate; hide-weight option.
+- [ ] [P1] [health] B-003: HealthAdapter interface over HealthKit and Health Connect, per-type permissions, mocked tests. (ADR-0004)
+- [ ] [P1] [health] B-004: Body composition import and trends (weight, body fat, lean mass) with uncertainty ranges.
+- [ ] [P1] [health] B-005: Body measurements with charts, custom sites.
+- [ ] [P2] [health] B-006: Bioimpedance entry (fat mass, SMM, TBW, visceral, BMR, segmental) with caveats.
+- [ ] [P2] [health] B-007: Progress photos: private encrypted storage, pose guide, slider compare.
+- [ ] [P2] [health] B-008: Steps, sleep, resting HR, HRV display and transparent readiness indicator.
+- [ ] [P2] [health] B-009: Strength-derived readiness from logged sets, on-device and explainable. (Whoop direction)
+- [ ] [P2] [health] B-010: Health Connect history/background permissions opt-in with plain-language copy in all locales. (research)
+- [ ] [P2] [health] B-011: Data-source transparency panel with per-metric source priority. (original idea)
+- [ ] [P3] [health] B-012: Scale calibration against a DEXA/InBody reading, raw and corrected series exported. (original idea)
+- [ ] [P3] [health] B-013: InBody-style report photo import with on-device OCR and user confirmation. (original idea)
+- [ ] [P3] [health] B-014: Muscle-map body composition overlay. (original idea)
+- [ ] [P3] [health] B-015: Import bioimpedance/plan data from gym-app exports (Smart Fit, Tecnofit) via CSV or manual. (BR research)
+
+### Phase 4: AI
+
+- [ ] [P1] [ai] A-001: API AI gateway: model config per ADR-0006, quotas, caching, kill switch, consent check, usage table.
+- [ ] [P1] [ai] A-002: Coach chat with tool calls over user data, proposals the user accepts, safety rules and referral language.
+- [ ] [P1] [ai] A-003: Program generator from goal, days, equipment, experience.
+- [ ] [P1] [ai] A-004: Food photo and label recognition with editable ingredient list, confidence range, offline queue, photo not retained. (MacroFactor)
+- [ ] [P2] [ai] A-005: Plausibility and hidden-fat checks on AI food results. (original idea; Healio study)
+- [ ] [P2] [ai] A-006: Weekly insights job and notification.
+- [ ] [P2] [ai] A-007: Eval suite in `apps/api/evals/` for coach and food recognition, run in CI on prompt/model change.
+- [ ] [P2] [ai] A-008: Transparent expenditure model screen: data used, confidence band, export. (original idea)
+- [ ] [P3] [ai] A-009: Voice/text meal logging. (Lose It, MacroFactor)
+
+### Phase 5: Watch, widgets, notifications
+
+- [ ] [P1] [watch] W-001: Apple Watch app (SwiftUI): today's workout, log sets with Digital Crown, rest timer haptics, WatchConnectivity sync. (ADR-0007)
+- [ ] [P2] [watch] W-002: HealthKit workout session with HR zones and phone mirroring, graceful fallback on older watchOS. (WWDC26 notes, verify APIs)
+- [ ] [P2] [widgets] W-003: iOS widgets (today, macros left, next workout) and rest-timer Live Activity; compare apple-targets vs expo-widgets.
+- [ ] [P2] [widgets] W-004: Android home-screen widgets.
+- [ ] [P2] [notifications] W-005: Rest timer, reminders, water, weekly insights with quiet hours.
+- [ ] [P3] [watch] W-006: Wear OS app, Siri Shortcuts / App Intents, quick settings tile.
+
+### Phase 6: Polish and launch readiness
+
+- [ ] [P1] [onboarding] L-001: Onboarding under two minutes with skip everywhere (goals, units, language, integrations).
+- [ ] [P1] [privacy] L-002: Full data export (CSV/JSON) and account deletion flows tested end to end.
+- [ ] [P2] [engagement] L-003: Streaks with rest-day awareness, achievements, PR celebrations, monthly recap; no guilt copy.
+- [ ] [P2] [web] L-004: Marketing site features, FAQ, changelog, data-deletion page, press kit in all locales.
+- [ ] [P2] [release] L-005: EAS config, icons, splash, store metadata in all locales, privacy labels / data-safety form, formal trademark check.
+- [ ] [P3] [coach] L-006: Share plans and logs with multiple professionals under per-professional revocable consent. (BR research)
+- [ ] [P2] [a11y] L-007: Accessibility pass to WCAG 2.2 AA incl. dynamic type, reduce motion, colour-blind chart palette.
+- [ ] [P2] [perf] L-008: Performance budget: cold start under 2 s, 60 fps lists, bundle size tracking.
+- [ ] [P2] [qa] L-009: E2E suites: Maestro mobile, Playwright web, offline and sync-conflict scenarios.
+
+### Phase infinity: Parity, leapfrog and research follow-ups
+
+- [ ] [P2] [integrations] X-001: Strava and Apple Health / Health Connect workout export, opt-in. (Hevy)
+- [ ] [P3] [social] X-002: Privacy-safe friends and challenges. (Smart Fit social tab)
+- [ ] [P3] [social] X-003: Trainer/coach sharing via link.
+- [ ] [P2] [research] X-004: First-party verification of competitor pricing and first-hand review/forum sentiment (Reddit, store reviews); cycle 6 focus.
+- [ ] [P2] [research] X-005: Sync engine review: re-evaluate self-hosted PowerSync once data volume and conflicts are measured. (ADR-0003)
+- [ ] [P3] [web] X-006: Web dashboard for planning and analytics.
+- [ ] [P3] [i18n] X-007: Add fr, de, it locales and an RTL-readiness check.
+- [ ] [P2] [data] X-008: Confirm licences in writing: TACO (NEPA), Open Food Facts caching, wger per-entry variants; update THIRD_PARTY.md.
 
 ## Done
 

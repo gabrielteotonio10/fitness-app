@@ -1,22 +1,73 @@
 # Competitors and Market
 
-Filled and refreshed by research cycles. Cite a source (URL and date) for every claim.
+Refreshed by research cycles. Sources were gathered 2026-12-06; many are vendor, press or
+aggregator pages, so claims marked (unverified) need a first-party check in a later cycle.
+Prices are indicative only.
+
+Status values for "Us": missing, partial, done, better. At cycle 1 nothing is built, so every row is `missing`.
 
 ## Feature matrix
 
-Status values for "Us": missing, partial, done, better.
-
-| Feature | Hevy | Strong | Fitbod | MacroFactor | MyFitnessPal | Cronometer | Apple Fitness/Health | Us |
-|---|---|---|---|---|---|---|---|---|
-| (filled by research cycles) | | | | | | | | |
+| Feature | Who has it | Us |
+|---|---|---|
+| Live workout logging with previous performance | Hevy, Strong, Fitbod, JEFIT, Alpha Progression | missing (T-004) |
+| Muscle heat map while logging | Hevy | missing (T-005) |
+| Per-muscle recovery % with manual override | Fitbod, JEFIT | missing (T-009) |
+| Auto-generated programs / auto-progression | Hevy Trainer (2026), Fitbod, Alpha Progression | missing (T-010, A-003) |
+| Scriptable progression | Liftosaur (AGPL, open source) | missing (idea only) |
+| CSV import from Strong/Hevy | Hevy, Strong | missing (T-011) |
+| Strava / Health export of workouts | Hevy | missing (H-009) |
+| Adaptive calorie target from weight trend | MacroFactor, Carbon | missing (N-006) |
+| AI photo / text / voice food logging | MacroFactor, MyFitnessPal (paid), Cronometer (beta, paid), Yazio, Lose It, Lifesum | missing (A-004) |
+| Barcode scanning | Free: FatSecret, Cronometer; paywalled: MyFitnessPal | missing (N-004) |
+| 80+ micronutrients, verified data | Cronometer | missing (N-008) |
+| Workouts + nutrition in one app | MacroFactor Workouts | missing (whole product) |
+| Brazilian TACO foods | Standalone TACO lookup apps; no major global tracker | missing (N-002) |
+| Nutritionist/coach linked patient app | Dietbox, Nutrium, MFit Personal | missing (L-006) |
+| Gym-network social features | Smart Fit app | missing (X-003) |
+| Body composition ingest from scales | Whoop (via Withings), Garmin, Google Health | missing (B-003) |
+| AI health coach (paid) | Google Health Premium, Garmin Connect+ | missing (A-002) |
+| Strength readiness from sets | Whoop (announced for 2027) | missing (B-009) |
+| Watch workout HR zones + phone mirroring | Apple Fitness (new HealthKit APIs, 2026) | missing (W-002) |
 
 ## UX patterns worth learning from
 
-## User pain points (from reviews and forums)
+- MacroFactor: photo plus text logging produces an editable "plate"; the user always adjusts quantities.
+- Fitbod/JEFIT: tappable avatar of muscles with recovery %.
+- Hevy: muscle heat map visible while logging, social feed optional.
+
+## User pain points (from reviews and press; indirect sources flagged)
+
+- Paywalled basics (barcode scan, ads, AI logging) in MyFitnessPal and others.
+- Crowdsourced food entries are inaccurate; AI photo tools underestimate calories and fat by about 33% in a 2026 study on 102 meals (Healio, 2026-08).
+- Google Health replaced the Fitbit app on 2026-05-26 with a cluttered layout, lost features and a paywalled coach (9to5Google, PhoneArena).
+- Scale companion apps are weak (data locked in, poor advice) (Engadget, Tom's Guide).
+- pt-BR: decimal comma parsed wrongly in some trackers; thin LatAm food coverage in Yazio and Cronometer (competitor blogs, unverified).
+- Coach apps (MFit) restrict a student to one professional; old workouts cannot be edited (Reclame Aqui).
+- No Reddit sentiment was reachable; first-hand reviews are a research gap.
 
 ## Opportunities (Leapfrog)
+
+- Free, ad-free core: barcode, AI logging, recovery, adaptive targets, no paywall.
+- Offline-first with open, re-importable export.
+- Honest uncertainty: ranges for body fat and photo calories, visible model maths.
+- Locale-correct input and regional food vocabulary (pt-BR, es-419).
+- LGPD/GDPR "privacy ledger" screen with one-tap export and delete.
+- Accessible muscle map with text equivalent and colour-blind safe scale.
+
+## Original ideas (also in the backlog)
+
+1. Plausibility check on AI photo results against the user's history.
+2. Calorie planning tied to the training block (deload and volume weeks).
+3. Prato brasileiro composer: a marmita in 3 taps with TACO portions.
+4. Transparent expenditure model with confidence band and data used.
+5. Muscle-map body composition overlay (segmental lean/fat next to weekly volume).
+6. Scale calibration against a clinic reading (DEXA/InBody).
+7. Multi-professional sharing with per-professional revocable consent.
+8. Data-source transparency panel per health metric.
 
 ## Research log
 
 | Date | Focus | Key findings | Backlog items added |
 |---|---|---|---|
+| 2026-12-06 | Bootstrap: training, nutrition, health, Brazil/LatAm | See sections above; exercise/food licence constraints in ADR-0005 | ~90 items, see BACKLOG.md |
