@@ -15,3 +15,6 @@ and puts secrets only in untracked `.env` files or GitHub Actions secrets.
 | [ ] | Hosting for `apps/api` (e.g. Fly.io, Render, Railway) | Run the FastAPI service | Provider dashboard |
 | [ ] | Sentry DSN (optional) | Crash and error reporting | `.env` |
 | [ ] | USDA FoodData Central API key (free) | Food database import | `apps/api/.env` |
+| [ ] | Install GitHub CLI (`winget install GitHub.cli`) and run `gh auth login` | Read CI runs and logs, open PRs | Local machine |
+| [ ] | Install Docker Desktop and keep it running | Local Supabase, pgTAP tests | Local machine |
+| [ ] | Approve project MCP servers (context7, playwright) when Claude Code asks; ensure `npx` works | Current library docs and browser checks | Claude Code prompt |
