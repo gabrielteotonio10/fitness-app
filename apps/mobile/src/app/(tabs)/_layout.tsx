@@ -1,10 +1,12 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import type { ColorValue } from "react-native";
+import { useWindowDimensions, type ColorValue } from "react-native";
 import { Tabs } from "expo-router";
 import { useT } from "@/i18n";
 import { useTheme } from "@/ui/theme";
 
 const MAX_CONTENT_WIDTH = 720;
+/** From this window width the tab bar becomes a side rail (U-003). */
+const SIDE_RAIL_MIN_WIDTH = 1024;
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -21,6 +23,8 @@ function tabIcon(filled: IconName, outline: IconName) {
 export default function TabsLayout() {
   const t = useT();
   const { colors } = useTheme();
+  const { width } = useWindowDimensions();
+  const sideRail = width >= SIDE_RAIL_MIN_WIDTH;
   return (
     <Tabs
       screenOptions={{
@@ -28,7 +32,10 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.background, width: "100%", maxWidth: MAX_CONTENT_WIDTH, alignSelf: "center" },
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarPosition: sideRail ? "left" : "bottom",
+        tabBarStyle: sideRail
+          ? { backgroundColor: colors.surface, borderEndColor: colors.border }
+          : { backgroundColor: colors.surface, borderTopColor: colors.border },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
       }}

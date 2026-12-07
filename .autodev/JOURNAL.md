@@ -142,3 +142,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Reddit unreachable; evidence is blogs and aggregators, low to medium confidence. Cronometer Gold pricing verified first-party.
 - Added S-101..S-109 to the backlog and a research-log row. No code changed.
 - Next: cycle 25 build (U-003 side rail, F-005 Sheet, Playwright check); cycle 27 audit area 4 (security).
+
+## Cycle 25 (build, 2026-12-07)
+- U-003 part 2: tab bar switches to a left side rail from 1024px window width (tabBarPosition), content stays capped at 720px.
+- Typecheck, lint and web export green. Playwright visual check still pending (all prior UI work).
+- Next: F-005 Sheet, PF-003, Playwright check; cycle 27 audit area 4 (security).

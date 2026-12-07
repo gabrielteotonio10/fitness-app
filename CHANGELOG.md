@@ -33,3 +33,5 @@ from this file.
 - Keyboard focus is now clearly visible on buttons, list rows and text fields.
 
 - Disabled and danger buttons now have clearer, higher-contrast colours in both themes.
+
+- On wide desktop windows the navigation moves from the bottom to a side rail on the left.
