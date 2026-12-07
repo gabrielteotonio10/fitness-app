@@ -12,9 +12,11 @@ interface Props {
   variant?: ButtonVariant;
   disabled?: boolean;
   accessibilityHint?: string;
+  /** Longer spoken label; must start with the visible label (WCAG 2.5.3 label in name). */
+  accessibilityLabel?: string;
 }
 
-function ButtonImpl({ label, onPress, variant = "primary", disabled = false, accessibilityHint }: Props) {
+function ButtonImpl({ label, onPress, variant = "primary", disabled = false, accessibilityHint, accessibilityLabel }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
   const { focused, handlers } = useFocusRing();
   const enabledBg = variant === "primary" ? colors.accent : variant === "danger" ? colors.danger : colors.surfaceRaised;
@@ -27,6 +29,7 @@ function ButtonImpl({ label, onPress, variant = "primary", disabled = false, acc
       disabled={disabled}
       {...handlers}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
       style={({ pressed }) => [

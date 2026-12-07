@@ -144,5 +144,77 @@
     "restTimer": "Rest {{time}} remaining",
     "restExtend": "+{{seconds}} s",
     "restSkip": "Skip rest"
+  },
+  "exercise": {
+    "details": "Details",
+    "primaryMuscles": "Primary muscles",
+    "secondaryMuscles": "Secondary muscles",
+    "equipmentLabel": "Equipment",
+    "levelLabel": "Level",
+    "categoryLabel": "Category",
+    "mechanicLabel": "Mechanic",
+    "instructions": "Instructions",
+    "noInstructions": "No instructions for this exercise yet.",
+    "instructionsEnglishOnly": "Instructions are only available in English for now.",
+    "stepN": "Step {{n}}",
+    "alternatives": "Alternatives",
+    "noAlternatives": "No alternatives found.",
+    "alternativesHint": "Exercises that train the same main muscles.",
+    "source": "Source: {{dataset}} ({{licence}})",
+    "notFound": "Exercise not found",
+    "back": "Back",
+    "unknown": "Not specified",
+    "viewDetails": "Details for {{name}}",
+    "muscles": {
+      "abdominals": "Abs",
+      "abductors": "Abductors",
+      "adductors": "Adductors",
+      "biceps": "Biceps",
+      "calves": "Calves",
+      "chest": "Chest",
+      "forearms": "Forearms",
+      "glutes": "Glutes",
+      "hamstrings": "Hamstrings",
+      "lats": "Lats",
+      "lower_back": "Lower back",
+      "middle_back": "Middle back",
+      "neck": "Neck",
+      "quadriceps": "Quadriceps",
+      "shoulders": "Shoulders",
+      "traps": "Traps",
+      "triceps": "Triceps"
+    },
+    "equipment": {
+      "bodyweight": "Bodyweight",
+      "machine": "Machine",
+      "dumbbell": "Dumbbell",
+      "barbell": "Barbell",
+      "cable": "Cable",
+      "kettlebell": "Kettlebell",
+      "bands": "Bands",
+      "ez_bar": "EZ bar",
+      "foam_roller": "Foam roller",
+      "exercise_ball": "Exercise ball",
+      "medicine_ball": "Medicine ball",
+      "other": "Other"
+    },
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "expert": "Expert"
+    },
+    "category": {
+      "strength": "Strength",
+      "stretching": "Stretching",
+      "plyometrics": "Plyometrics",
+      "strongman": "Strongman",
+      "powerlifting": "Powerlifting",
+      "cardio": "Cardio",
+      "olympic_weightlifting": "Olympic weightlifting"
+    },
+    "mechanic": {
+      "compound": "Compound",
+      "isolation": "Isolation"
+    }
   }
 }

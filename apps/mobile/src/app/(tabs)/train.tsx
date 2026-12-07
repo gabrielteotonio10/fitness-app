@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
+import { useRouter } from "expo-router";
 import { formatMass, formatNumber } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
@@ -25,11 +26,15 @@ function formatDuration(seconds: number): string {
 
 export default function Screen() {
   const t = useT();
+  const router = useRouter();
   const { colors, typography, spacing } = useTheme();
   const { system } = useUnitPreference();
   const { active, finished } = useWorkoutState();
   const [picker, setPicker] = useState(false);
   const [query, setQuery] = useState("");
+  // Hooks must run on every render, before the early returns below (Rules of Hooks).
+  const deferredQuery = useDeferredValue(query);
+  const results = useMemo(() => (picker ? findExercises(deferredQuery) : []), [picker, deferredQuery]);
   useEffect(() => {
     warmExerciseCatalog();
   }, []);
@@ -66,8 +71,6 @@ export default function Screen() {
     );
   }
 
-  const deferredQuery = useDeferredValue(query);
-  const results = useMemo(() => (picker ? findExercises(deferredQuery) : []), [picker, deferredQuery]);
 
   return (
     <ScrollView style={container} contentContainerStyle={content} keyboardShouldPersistTaps="handled">
@@ -83,6 +86,12 @@ export default function Screen() {
             <SetRow key={set.id} entryId={e.id} set={set} index={i} system={system} />
           ))}
           <Button label={t("workout.addSet")} variant="secondary" onPress={() => workoutStore.addSet(e.id)} />
+          <Button
+            label={t("exercise.details")}
+            accessibilityLabel={t("exercise.viewDetails", { name: exerciseName(e.exerciseId) })}
+            variant="secondary"
+            onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: e.exerciseId } })}
+          />
           <Button label={t("workout.removeExercise")} variant="secondary" onPress={() => workoutStore.removeExercise(e.id)} />
         </Card>
       ))}

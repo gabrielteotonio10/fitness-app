@@ -1,6 +1,6 @@
 // Visual check (CH-003): serves the exported web build in-process and screenshots routes at
 // phone and desktop sizes in both themes. Run `pnpm --filter @kinelo/mobile export:web` first.
-// Usage: node scripts/visual-check.mjs [outDir]
+// Usage: node scripts/visual-check.mjs [outDir] [route ...]
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -9,7 +9,8 @@ import { chromium } from 'playwright';
 
 const root = resolve('apps/mobile/dist');
 const outDir = resolve(process.argv[2] ?? 'tmp/visual');
-const routes = ['/', '/train', '/nutrition', '/body', '/profile', '/gallery'];
+// Extra routes may be passed after outDir, e.g. /exercise/barbell-squat.
+const routes = process.argv.length > 3 ? process.argv.slice(3) : ['/', '/train', '/nutrition', '/body', '/profile', '/gallery'];
 const sizes = [
   { name: 'phone', width: 390, height: 844 },
   { name: 'desktop', width: 1440, height: 900 },
@@ -49,7 +50,9 @@ try {
       page.on('pageerror', (e) => errors.push(e.message));
       for (const route of routes) {
         await page.goto(base + route, { waitUntil: 'networkidle' });
-        const slug = route === '/' ? 'today' : route.slice(1);
+        // Let staggered entrance animations (Reveal) finish so screenshots show the settled UI.
+        await page.waitForTimeout(1000);
+        const slug = route === '/' ? 'today' : route.slice(1).replaceAll('/', '-');
         await page.screenshot({ path: join(outDir, `${slug}-${size.name}-${theme}.png`), fullPage: true });
         count += 1;
       }

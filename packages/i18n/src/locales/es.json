@@ -144,5 +144,77 @@
     "restTimer": "Descanso: quedan {{time}}",
     "restExtend": "+{{seconds}} s",
     "restSkip": "Omitir descanso"
+  },
+  "exercise": {
+    "details": "Detalles",
+    "primaryMuscles": "Músculos principales",
+    "secondaryMuscles": "Músculos secundarios",
+    "equipmentLabel": "Equipo",
+    "levelLabel": "Nivel",
+    "categoryLabel": "Categoría",
+    "mechanicLabel": "Mecánica",
+    "instructions": "Instrucciones",
+    "noInstructions": "Todavía no hay instrucciones para este ejercicio.",
+    "instructionsEnglishOnly": "Por ahora, las instrucciones solo están disponibles en inglés.",
+    "stepN": "Paso {{n}}",
+    "alternatives": "Alternativas",
+    "noAlternatives": "No se encontraron alternativas.",
+    "alternativesHint": "Ejercicios que trabajan los mismos músculos principales.",
+    "source": "Fuente: {{dataset}} ({{licence}})",
+    "notFound": "Ejercicio no encontrado",
+    "back": "Volver",
+    "unknown": "No especificado",
+    "viewDetails": "Detalles de {{name}}",
+    "muscles": {
+      "abdominals": "Abdominales",
+      "abductors": "Abductores",
+      "adductors": "Aductores",
+      "biceps": "Bíceps",
+      "calves": "Gemelos",
+      "chest": "Pecho",
+      "forearms": "Antebrazos",
+      "glutes": "Glúteos",
+      "hamstrings": "Isquiotibiales",
+      "lats": "Dorsales",
+      "lower_back": "Zona lumbar",
+      "middle_back": "Espalda media",
+      "neck": "Cuello",
+      "quadriceps": "Cuádriceps",
+      "shoulders": "Hombros",
+      "traps": "Trapecios",
+      "triceps": "Tríceps"
+    },
+    "equipment": {
+      "bodyweight": "Peso corporal",
+      "machine": "Máquina",
+      "dumbbell": "Mancuerna",
+      "barbell": "Barra",
+      "cable": "Polea",
+      "kettlebell": "Pesa rusa",
+      "bands": "Bandas",
+      "ez_bar": "Barra Z",
+      "foam_roller": "Rodillo de espuma",
+      "exercise_ball": "Fitball",
+      "medicine_ball": "Balón medicinal",
+      "other": "Otro"
+    },
+    "level": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "expert": "Avanzado"
+    },
+    "category": {
+      "strength": "Fuerza",
+      "stretching": "Estiramiento",
+      "plyometrics": "Pliometría",
+      "strongman": "Strongman",
+      "powerlifting": "Powerlifting",
+      "cardio": "Cardio",
+      "olympic_weightlifting": "Halterofilia"
+    },
+    "mechanic": {
+      "compound": "Compuesto",
+      "isolation": "Aislado"
+    }
   }
 }
