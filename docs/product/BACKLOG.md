@@ -11,7 +11,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 - [x] [P1] [mobile] F-004 (done cycle 4; tabs use default icons, temporary string lookup until F-006/F-005): Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.
 - [ ] [P1] [design] F-005 (part 1 done cycle 5: tokens package, dark/light themes, AA tests, mobile useTheme; part 2 done cycle 7: Button, Card, ListRow, TextField, NumericStepper, Skeleton + dev gallery; remaining: Toast, Sheet, Playwright visual check of both themes): Design tokens package, dark/light themes, base components (button, input, numeric stepper, card, list row, sheet, toast, skeleton) and gallery screen. Acceptance: both themes pass AA contrast tests.
-- [ ] [P1] [i18n] F-006 (part 1 done cycle 5: @kinelo/i18n with en/pt-BR/es, key-parity tests, Intl number parsing, units, mobile wiring; remaining: in-app locale switcher UI, fr/de/it later): i18n package with en, pt-BR, es; locale detection, switcher, `Intl` helpers, units system, locale-aware number parsing (comma decimals), CI missing-key check. Acceptance: "1,5" parses to 1.5 in pt-BR/es. (MFP pt-BR review)
+- [ ] [P1] [i18n] F-006 (part 1 done cycle 5: @kinelo/i18n with en/pt-BR/es, key-parity tests, Intl number parsing, units, mobile wiring; part 2 done cycle 8: locale preference system/en/pt-BR/es with switcher on Profile; remaining: fr/de/it later): i18n package with en, pt-BR, es; locale detection, switcher, `Intl` helpers, units system, locale-aware number parsing (comma decimals), CI missing-key check. Acceptance: "1,5" parses to 1.5 in pt-BR/es. (MFP pt-BR review)
 - [ ] [P1] [db] F-007: Supabase local setup (CLI 3.5.x), schema v1 (profiles, settings, consents, feature_flags), RLS + pgTAP, generated types. Acceptance: `supabase test db` green. Needs Docker.
 - [ ] [P1] [auth] F-008: Auth (email OTP/magic link, Apple, Google), secure session storage, in-app account deletion.
 - [ ] [P1] [arch] F-009: Offline-first data layer skeleton per ADR-0003: SQLite schema, outbox, SyncEngine interface, simulated-device sync tests.
@@ -22,6 +22,8 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P1] [privacy] F-014: Consent model and LGPD/GDPR privacy ledger screen: per-category revocable consent, what is local vs synced, one-tap export and delete. (BR research, ANPD agenda)
 - [ ] [P2] [infra] F-016: Verify CI is green on GitHub once `gh` is installed or owner reports; fix workflow issues (pnpm/action-setup version pin, gitleaks version). (cycle 3)
 - [ ] [P2] [infra] F-015: Dependency policy: Renovate/Dependabot, pinned Next.js patch (security releases are frequent), `pnpm why react-native` duplicate check in CI.
+
+- [ ] [P2] [i18n] F-017: Persist language preference in the local database (currently localStorage on web only, session-only on native). Depends on F-009.
 
 ### Phase 1: Training core
 

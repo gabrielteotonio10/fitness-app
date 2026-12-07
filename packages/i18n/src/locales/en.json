@@ -29,5 +29,10 @@
     "rowValue": "80 kg",
     "loading": "Loading state",
     "open": "Open component gallery"
+  },
+  "settings": {
+    "language": "Language",
+    "languageSystem": "Device language",
+    "languageHint": "Choose the app language"
   }
 }

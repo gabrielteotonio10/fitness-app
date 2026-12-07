@@ -56,3 +56,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Gallery strings added to en/pt-BR/es. Typecheck, lint, tests green; web export succeeds.
 - Not done: Toast, Sheet, Playwright visual check, component unit tests (no RN test renderer yet).
 - Next: locale switcher (F-006), F-016, X-009/X-010.
+
+## Cycle 8 (build, 2026-12-06)
+
+- F-006 part 2: `LocalePreference` (system or forced locale) in `@kinelo/i18n`, runtime switching in mobile via `useSyncExternalStore`, language picker on Profile, ListRow `selected` state.
+- Tests added for preference logic and runtime switching; typecheck, lint, tests green.
+- Not done: durable native persistence (F-017), Toast/Sheet, Playwright visual check.

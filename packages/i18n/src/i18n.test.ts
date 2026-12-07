@@ -86,3 +86,20 @@ describe("units", () => {
     expect(defaultUnitSystem(undefined)).toBe("metric");
   });
 });
+
+import { effectiveLocale, isLocalePreference } from "./index";
+describe("locale preference", () => {
+  it("follows the device when system", () => {
+    expect(effectiveLocale("system", ["es-MX"])).toBe("es");
+    expect(effectiveLocale("system", ["ja"])).toBe("en");
+  });
+  it("forced locale wins over device", () => {
+    expect(effectiveLocale("pt-BR", ["es"])).toBe("pt-BR");
+  });
+  it("validates stored values", () => {
+    expect(isLocalePreference("system")).toBe(true);
+    expect(isLocalePreference("pt-BR")).toBe(true);
+    expect(isLocalePreference("xx")).toBe(false);
+    expect(isLocalePreference(null)).toBe(false);
+  });
+});

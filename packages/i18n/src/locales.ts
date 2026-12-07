@@ -27,3 +27,17 @@ export function resolveLocale(tags: readonly string[]): Locale {
   }
   return DEFAULT_LOCALE;
 }
+
+/** User language choice: follow the device, or force one supported locale. */
+export type LocalePreference = Locale | "system";
+
+export function isLocalePreference(value: unknown): value is LocalePreference {
+  return value === "system" || (typeof value === "string" && (SUPPORTED_LOCALES as readonly string[]).includes(value));
+}
+
+/** Endonyms are intentionally not translated: users must find their own language. */
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", "pt-BR": "Português (Brasil)", es: "Español" };
+
+export function effectiveLocale(preference: LocalePreference, deviceTags: readonly string[]): Locale {
+  return preference === "system" ? resolveLocale(deviceTags) : preference;
+}

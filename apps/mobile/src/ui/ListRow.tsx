@@ -7,9 +7,11 @@ interface Props {
   subtitle?: string;
   value?: string;
   onPress?: () => void;
+  /** Marks the row as the current choice in a single-select list. */
+  selected?: boolean;
 }
 
-export function ListRow({ title, subtitle, value, onPress }: Props) {
+export function ListRow({ title, subtitle, value, onPress, selected }: Props) {
   const { colors, spacing, typography } = useTheme();
   const label = [title, subtitle, value].filter(Boolean).join(", ");
   return (
@@ -18,6 +20,7 @@ export function ListRow({ title, subtitle, value, onPress }: Props) {
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : "text"}
       accessibilityLabel={label}
+      accessibilityState={selected === undefined ? undefined : { selected }}
       style={[styles.row, { paddingVertical: spacing.sm, gap: spacing.md }]}
     >
       <View style={styles.flex}>
@@ -25,6 +28,7 @@ export function ListRow({ title, subtitle, value, onPress }: Props) {
         {subtitle ? <Text style={[typography.caption, { color: colors.textMuted }]}>{subtitle}</Text> : null}
       </View>
       {value ? <Text style={[typography.body, { color: colors.textMuted }]}>{value}</Text> : null}
+      {selected ? <Text style={[typography.body, { color: colors.text }]} importantForAccessibility="no">✓</Text> : null}
     </Pressable>
   );
 }

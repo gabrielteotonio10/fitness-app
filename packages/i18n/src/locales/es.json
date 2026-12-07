@@ -29,5 +29,10 @@
     "rowValue": "80 kg",
     "loading": "Estado de carga",
     "open": "Abrir galería de componentes"
+  },
+  "settings": {
+    "language": "Idioma",
+    "languageSystem": "Idioma del dispositivo",
+    "languageHint": "Elige el idioma de la app"
   }
 }

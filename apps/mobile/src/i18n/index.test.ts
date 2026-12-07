@@ -8,4 +8,13 @@ describe("mobile t", () => {
     expect(t("tabs.today")).toBe("Hoje");
     expect(t("placeholder.comingSoon", { name: "Treino" })).toBe("Treino chega em breve.");
   });
+
+  it("switches language at runtime and back to the device language", async () => {
+    const { t, setLocalePreference, getLocalePreference } = await import("./index");
+    setLocalePreference("es");
+    expect(getLocalePreference()).toBe("es");
+    expect(t("tabs.today")).toBe("Hoy");
+    setLocalePreference("system");
+    expect(t("tabs.today")).toBe("Hoje");
+  });
 });

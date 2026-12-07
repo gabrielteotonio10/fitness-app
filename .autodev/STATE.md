@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 7 (build)
+- **Cycle**: 8 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 7 done; next: F-006 locale switcher, F-005 Toast/Sheet, F-016, X-009/X-010, F-007 needs Docker)
+- **Current task**: none (cycle 8 done; next: F-005 Toast/Sheet, F-016, X-009/X-010, F-007 needs Docker; cycle 9 is audit area 1 a11y)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -46,3 +46,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 6: research done; read X-009 (SDK 58 migration checklist) and X-010 (libSQL removal vs ADR-0003) before touching native config or the data layer. Playwright visual check of themes still pending.
 
 - Cycle 7: gallery at /gallery (reachable from Profile tab in __DEV__). Playwright visual check of themes + gallery STILL pending (serve was denied by sandbox in cycle 5; web export succeeds).
+
+- Cycle 8: language switcher lives on Profile tab; preference persists only on web (localStorage) until F-009 data layer (see backlog F-017). Playwright visual check still pending.
