@@ -28,3 +28,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - F-002: `.github/workflows/ci.yml` (js, secrets, api, supabase jobs; last two self-enable when apps/api / supabase exist) and `ios.yml` (macOS, path-filtered, waits for apps/mobile).
 - F-003: dependency-free `scripts/secret-scan.mjs` + `.githooks/pre-commit` (auto-enabled by `prepare`), gitleaks in CI, root `.env.example`. A seeded fake key was blocked locally.
 - Workflows are untested on GitHub (no `gh`): F-016 added to verify. Next: F-004 Expo shell.
+
+## Cycle 4 (build, 2026-12-06)
+
+- F-004: `apps/mobile` Expo SDK 58 shell (Expo Router, 5 tabs, typed routes, strict TS, web target). Versions taken from `expo/bundledNativeModules.json` because the Expo version API was down.
+- `expo export --platform web` succeeds; checked at 390x844 with Playwright (light only; dark theme comes with F-005).
+- Temporary `src/i18n/strings.ts` key lookup avoids hard-coded UI text until F-006 replaces it.
+- Next: F-005 design tokens, F-006 i18n, F-016 CI check.

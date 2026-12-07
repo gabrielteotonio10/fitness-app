@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Kinelo",
+    "slug": "kinelo",
+    "scheme": "kinelo",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "bundleIdentifier": "app.kinelo.mobile", "supportsTablet": true },
+    "android": { "package": "app.kinelo.mobile" },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}

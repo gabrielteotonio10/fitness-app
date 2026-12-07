@@ -9,7 +9,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### Phase 0: Foundation
 
-- [ ] [P1] [mobile] F-004: Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.
+- [x] [P1] [mobile] F-004 (done cycle 4; tabs use default icons, temporary string lookup until F-006/F-005): Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.
 - [ ] [P1] [design] F-005: Design tokens package, dark/light themes, base components (button, input, numeric stepper, card, list row, sheet, toast, skeleton) and gallery screen. Acceptance: both themes pass AA contrast tests.
 - [ ] [P1] [i18n] F-006: i18n package with en, pt-BR, es; locale detection, switcher, `Intl` helpers, units system, locale-aware number parsing (comma decimals), CI missing-key check. Acceptance: "1,5" parses to 1.5 in pt-BR/es. (MFP pt-BR review)
 - [ ] [P1] [db] F-007: Supabase local setup (CLI 3.5.x), schema v1 (profiles, settings, consents, feature_flags), RLS + pgTAP, generated types. Acceptance: `supabase test db` green. Needs Docker.

@@ -1,0 +1,10 @@
+{
+  "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "compilerOptions": {
+    "types": ["react"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src", "*.mjs", "*.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
