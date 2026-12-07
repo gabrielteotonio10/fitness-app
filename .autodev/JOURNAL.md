@@ -379,3 +379,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents: gym ecosystem (TotalPass, Wellhub, Smart Fit verified; Tecnofit, Yuka snippet-only) and food-table licences plus CFN 856 regulation. Reclame Aqui, OFF, Minsal blocked.
 - Added L-129..L-143 to the backlog, COMPETITORS.md log row, and a NEEDS_HUMAN item (email NEPA for TACO). No code changed.
 - Next: cycle 79 build.
+
+## Cycle 79 (build, training)
+- T-004 part 4: Train tab live logging UI: workoutStore (persist draft after every transition, resume after kill), SetRow with unit-aware weight and reps, exercise picker over the seed, finish summary.
+- Added workout.* keys in en/pt-BR/es. Mobile typecheck, lint, tests and i18n tests green; web export builds (seed is a 950 KB lazy chunk, flagged for the performance audit). Not browser-checked.
+- Follow-ups: rest timer UI, previous performance, PR badges, workout tables (needs Docker).

@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 78 (research, Brazil and LatAm third pass)
+- **Cycle**: 79 (build, live workout logging UI)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 78 done)
+- **Current task**: none (cycle 79 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -73,3 +73,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 77 shipped native RTL flag (I18nManager) and SkeletonGroup (A11Y-006 part 2; I18N-002 partly: tab rail by start side remains). Cycle 78 research (Brazil/LatAm). Cycle 79 build: workout tables/logging UI.
 
 - Cycle 78 was research (Brazil/LatAm third pass, no code; L-129..L-143). Cycle 79 build: workout tables/logging UI. Cycle 81 audit area 3 (performance).
+
+- Cycle 79 shipped the Train tab logging UI (features/training). Cycle 80 build: rest timer UI + previous performance inline, or consent table. Cycle 81 audit area 3 (performance; note the 950 KB exercise seed chunk).

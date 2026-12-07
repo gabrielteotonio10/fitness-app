@@ -114,5 +114,31 @@
     "close": "Cerrar",
     "dismiss": "Cerrar",
     "stepperValue": "{{label}}: {{value}}"
+  },
+  "workout": {
+    "title": "Entrenamiento",
+    "start": "Iniciar entrenamiento",
+    "resumeNote": "Tu entrenamiento se guarda en este dispositivo sobre la marcha.",
+    "empty": "Aún no hay ejercicios. Añade el primero.",
+    "addExercise": "Añadir ejercicio",
+    "searchLabel": "Buscar ejercicios",
+    "noResults": "No se encontraron ejercicios",
+    "weight": "Peso ({{unit}})",
+    "reps": "Repeticiones",
+    "setN": "Serie {{n}}",
+    "done": "Hecho",
+    "undo": "Deshacer",
+    "addSet": "Añadir serie",
+    "removeSet": "Quitar serie",
+    "removeExercise": "Quitar ejercicio",
+    "finish": "Terminar entrenamiento",
+    "discard": "Descartar entrenamiento",
+    "summary": "Resumen del entrenamiento",
+    "duration": "Duración: {{value}}",
+    "exercises": "Ejercicios: {{count}}",
+    "sets": "Series: {{count}}",
+    "volume": "Volumen: {{value}}",
+    "dismiss": "Cerrar resumen",
+    "invalidSet": "Introduce al menos 1 repetición para completar la serie."
   }
 }

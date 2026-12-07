@@ -114,5 +114,31 @@
     "close": "Close",
     "dismiss": "Dismiss",
     "stepperValue": "{{label}}: {{value}}"
+  },
+  "workout": {
+    "title": "Workout",
+    "start": "Start workout",
+    "resumeNote": "Your workout is saved on this device as you go.",
+    "empty": "No exercises yet. Add the first one.",
+    "addExercise": "Add exercise",
+    "searchLabel": "Search exercises",
+    "noResults": "No exercises found",
+    "weight": "Weight ({{unit}})",
+    "reps": "Reps",
+    "setN": "Set {{n}}",
+    "done": "Done",
+    "undo": "Undo",
+    "addSet": "Add set",
+    "removeSet": "Remove set",
+    "removeExercise": "Remove exercise",
+    "finish": "Finish workout",
+    "discard": "Discard workout",
+    "summary": "Workout summary",
+    "duration": "Duration: {{value}}",
+    "exercises": "Exercises: {{count}}",
+    "sets": "Sets: {{count}}",
+    "volume": "Volume: {{value}}",
+    "dismiss": "Close summary",
+    "invalidSet": "Enter at least 1 rep to complete a set."
   }
 }

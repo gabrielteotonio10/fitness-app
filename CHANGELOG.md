@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Training: the Train tab now lets you start a workout, add exercises, log weight and reps for each set and finish with a summary. Your workout is saved on the device after every change.
+
 - Polish: bottom tab labels are no longer clipped on phones, and the selected item in the desktop side menu now uses the app colours instead of bright blue.
 
 - Accessibility: screen readers no longer meet a duplicate "Close" stop behind bottom sheets, sheets are announced as dialogs, and secondary buttons have a clearer outline.

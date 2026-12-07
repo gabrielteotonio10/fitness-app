@@ -114,5 +114,31 @@
     "close": "Fechar",
     "dismiss": "Dispensar",
     "stepperValue": "{{label}}: {{value}}"
+  },
+  "workout": {
+    "title": "Treino",
+    "start": "Iniciar treino",
+    "resumeNote": "Seu treino é salvo neste dispositivo a cada passo.",
+    "empty": "Nenhum exercício ainda. Adicione o primeiro.",
+    "addExercise": "Adicionar exercício",
+    "searchLabel": "Buscar exercícios",
+    "noResults": "Nenhum exercício encontrado",
+    "weight": "Carga ({{unit}})",
+    "reps": "Repetições",
+    "setN": "Série {{n}}",
+    "done": "Concluir",
+    "undo": "Desfazer",
+    "addSet": "Adicionar série",
+    "removeSet": "Remover série",
+    "removeExercise": "Remover exercício",
+    "finish": "Finalizar treino",
+    "discard": "Descartar treino",
+    "summary": "Resumo do treino",
+    "duration": "Duração: {{value}}",
+    "exercises": "Exercícios: {{count}}",
+    "sets": "Séries: {{count}}",
+    "volume": "Volume: {{value}}",
+    "dismiss": "Fechar resumo",
+    "invalidSet": "Informe ao menos 1 repetição para concluir a série."
   }
 }
