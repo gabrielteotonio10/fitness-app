@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 53 (build, T-004 part 1)
+- **Cycle**: 54 (research, Brazil and LatAm)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 53 done: strength.ts PR detection in shared; next: workout tables + logging UI, weight log UI, consent table)
+- **Current task**: none (cycle 54 research done; cycle 53 done: strength.ts PR detection in shared; next: workout tables + logging UI, weight log UI, consent table)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 9 (data quality; cycle 57)
-- **Next research focus**: Brazil and LatAm (health and wearables done cycle 48, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -38,6 +38,6 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Cycle 54 is research (Brazil and LatAm); cycle 55 build. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
+- Cycle 55 build. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
 - Playwright visual check of themes, gallery, body tab and side rail has been pending since cycle 5 (sandbox denied serving the export). Backlog CH-003 tracks it; try `npx playwright` with a static server started in the same command.
-- Next audit: area 9 (data quality) in cycle 57; next research: Brazil and LatAm in cycle 54.
+- Next audit: area 9 (data quality) in cycle 57; next research: cycle 60.

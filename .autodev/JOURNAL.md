@@ -267,3 +267,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 53 (build, 2026-12-07)
 - T-004 part 1: pure strength.ts in packages/shared (Epley/Brzycki e1RM, volume load, ExerciseBests fold, PR detection: weight, e1RM, reps at weight, set volume; warm-ups and baseline sets never count; e1RM ignored above 12 reps), 15 tests.
 - Checks green (shared: typecheck, lint, 116 tests). Next: cycle 54 research (Brazil and LatAm); then workout tables + logging UI.
+
+## Cycle 54 (research, Brazil and LatAm second pass, 2026-12-07)
+- Two competitor-researcher agents; both snippet-only (3 and 6 searches, no pages read), so everything is unverified.
+- Added L-109..L-122: food-table licence verification and register (TACO, BEDCA, ARGENFOODS), CFN app compliance review, es-419/es-ES strategy, barcode chain, regional portion engine, source badges, per-country privacy copy, low-data mode, WhatsApp and ficha ideas.
+- Research-log row added to COMPETITORS.md. No code changed. Next: cycle 55 build (workout tables + logging UI, or consent table).
+

@@ -205,6 +205,25 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P3] [nutrition] L-108: Consultation-ready PDF diary report for a nutritionist (averages, weight trend, uncertainty labels). (Original; bridges to Dietbox/Nutrium professionals)
 - Note: LGPD in-app panel is already covered by F-014. Pricing figures in this research are unverified (secondary sources).
 
+### Brazil and LatAm research follow-ups, second pass (cycle 54)
+
+Evidence is low confidence: both agents used search snippets only and read no pages in full. Verify each source before relying on it.
+
+- [ ] [P1] [nutrition] L-109: Verify TACO (UNICAMP/NEPA, 4th ed.) licence and reuse terms before any import; record in docs/THIRD_PARTY.md with an ADR go/no-go. Acceptance: licence text linked. (Parity; agencia.fapesp.br/tabela-de-alimentos-brasileiros/2529, unverified)
+- [ ] [P1] [nutrition] L-110: Food source licence register for es and pt-BR locales (TACO, BEDCA, ARGENFOODS, SMAE, ICBF TCAC, Chilean tables, AESAN open data): status per source, no unlicensed data shipped. BEDCA terms appear to need express authorisation for electronic use; AESAN open-data page may differ. (bedca.net/bdpub/UsoBD.pdf, aesan.gob.es/datos-abiertos, unverified)
+- [ ] [P1] [health] L-111: Read the CFN/CRN 2025 enforcement guide on nutrition apps (section 5.2) and map it to AI coach and diet-plan features; short compliance checklist in docs/ and a pt-BR "no prescription" wording review. Dietary prescription is privative to nutritionists (Lei 8.234/1991, CFN Nota Tecnica 82/2023). (cfn.org.br guide PDF, unverified)
+- [ ] [P1] [i18n] L-112: Spanish locale strategy ADR: ship `es` as es-419 (tuteo, neutral vocabulary), thin es-ES override layer (ordenador, zumo, patata), optional es-AR voseo later; store listings map es-419 to es-MX and es to es-ES. Decimals always via Intl. (multilingual.com/?p=123012, Apple forums 727207, unverified)
+- [ ] [P2] [nutrition] L-113: Barcode lookup chain: local cache, then Open Food Facts (ODbL attribution, share-alike kept separate from curated data), then prefilled add-product flow. Evaluate Cosmos/Bluesoft and GS1 Brasil Hub de Dados terms in an ADR. (OFF API docs, GS1 BR, unverified)
+- [ ] [P2] [nutrition] L-114: Regional portion and unit engine: taza, cucharada, tortilla, arepa, empanada, bolillo, colher de sopa, concha, fatia resolve to grams offline per country, with size variants and user calibration. (Original)
+- [ ] [P2] [nutrition] L-115: Source and confidence badge on every food and nutrient (official table, barcode, user-made) with fallback chain country table, regional, global. (Leapfrog; Fitia user-generated entries confuse, encolombia.com, unverified)
+- [ ] [P2] [privacy] L-116: Country-aware privacy notice and consent copy for BR, MX, AR, CO, CL, ES. Mexico new LFPDPPP (Mar 2025, authority changed from INAI); Chile Ley 21.719 reportedly postponed to 15 Oct 2027 by Ley 21.855 (single source, confirm on bcn.cl); Colombia reform bill pending. (garrigues.com, lexlatin.com, unverified)
+- [ ] [P2] [mobile] L-117: Low-data mode and low-end Android budget: text-only sync, deferred photos, data-used meter, works on 2 GB devices. (Original)
+- [ ] [P3] [growth] L-118: Share a workout or weekly summary to WhatsApp as a locally generated image; offline, only user-chosen data. Complements L-104/L-105. (Original)
+- [ ] [P3] [training] L-119: Import a trainer's "ficha de treino" (pasted text or PDF) into a routine with user confirmation and manual fallback. Complements L-104. (Original)
+- [ ] [P3] [nutrition] L-120: "Prato brasileiro" plate composer (rice, beans, protein, salad) with household measures and uncertainty range; local-dish composer (pozole, locro) saved as recipe with cooked-weight yield. (Original)
+- [ ] [P3] [nutrition] L-121: Request written permission from AESAN/BEDCA and UNLu (ARGENFOODS); store replies in docs. Needs owner; add to NEEDS_HUMAN if pursued.
+- [ ] [P3] [research] L-122: Third pass still needed: gym ecosystem (TotalPass/Wellhub, Bluefit, Smart Fit, Tecnofit), pt-BR store reviews, SMAE and TCAC and Chilean tables, Yuka in Brazil (reported launch, 700k products claim unchecked), Sportlife/Runtastic in LatAm. Use WebFetch-capable agents and read pages.
+
 ### Store reviews and forums research follow-ups (cycle 24)
 
 Evidence is low to medium confidence: Reddit threads were not retrievable; sources are blogs and aggregators, many from competitors.
