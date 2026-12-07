@@ -164,3 +164,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 29 (build, 2026-12-07)
 - B-001 part 1: packages/shared body.ts (BMI and WHO category, Mifflin-St Jeor, Katch-McArdle, TDEE, LBM, FFMI, waist-to-height) with cited formulas and 25 tests.
 - Typecheck, lint, tests green. Remaining B-001: profile zod schema and UI. Playwright visual check still pending. Next: cycle 30 research (new platform capabilities).
+
+## Cycle 30 (research, 2026-12-07)
+- New platform capabilities via competitor-researcher: Foundation Models, watchOS 27 zones, Health Connect 1.1, Expo UI/widgets, Apple AI-consent and Play health policies.
+- Added P-101..P-111 to the backlog and a research-log row. Agent's SDK 56 claim conflicts with our SDK 58; logged as P-110 to verify. No code changed.
+- Next: cycle 31 build (P-101 relates to SEC-001), cycle 33 audit area 5 (i18n); Playwright visual check still pending.

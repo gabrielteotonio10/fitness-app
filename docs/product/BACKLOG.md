@@ -206,6 +206,17 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P2] [nutrition] S-107: Merge duplicate foods, flag conflicting values for the same barcode, one-tap "report wrong data". (crowd-sourced DB complaints)
 - [ ] [P2] [nutrition] S-108: Voice logging, recipe import, fasting timer and long report history free (Cronometer Gold-only). Covers X-017.
 - [ ] [P2] [web] S-109: Extend X-020 into an in-app "free forever" promise and free-tier list; no feature moves behind a paywall after launch.
+- [ ] [P1] [compliance] P-101: Per-feature AI data-sharing disclosure and opt-in before any food photo or coach text leaves the device; stored, revocable, tested; reflected in App Store privacy label and review notes. Extends SEC-001. (Apple guideline change Nov 2025, TechCrunch)
+- [ ] [P1] [health] P-102: Health Connect 1.1 integration: background reads, opt-in history permission (weight and body-fat backfill, 30-day fallback), skin temperature, exercise routes; writes carry recording method and device type. (Android developers blog)
+- [ ] [P1] [health] P-103: Android 16 / Wear OS granular sensor permissions (READ_HEART_RATE instead of BODY_SENSORS), manifest tested. Low confidence, verify first. (Android developers blog)
+- [ ] [P2] [ai] P-104: On-device routine and exercise-swap generator via Apple Foundation Models (iPhone 15 Pro+), zod-validated output, server AI fallback, works in airplane mode. Leapfrog: free offline AI tier, server AI opt-in. (Apple newsroom)
+- [ ] [P2] [watch] P-105: Heart-rate and power zones in the watch workout view (watchOS 27 HealthKit zones), text label plus colour, gated by OS version. (WWDC26)
+- [ ] [P3] [watch] P-106: Templated on-watch post-workout summary, upgraded by Foundation Models on watchOS 27 when available (offline claim low confidence).
+- [ ] [P3] [watch] P-107: Minimum watchOS policy ADR: watchOS 27 drops older watches; keep watchOS 26 target, gate new APIs.
+- [ ] [P2] [widgets] P-108: Configurable widgets (user picks macros, streak, next workout) and rest-timer Live Activity with expo-widgets; mind Apple 4.5.3 Live Activity anti-spam rule. (Expo changelog, MacRumors)
+- [ ] [P2] [mobile] P-109: Evaluate Expo UI (SwiftUI/Compose) for pickers, sheets and menus; ADR with perf and a11y comparison.
+- [ ] [P3] [mobile] P-110: Check whether Expo Router's React-Navigation-free migration and the Hermes v1 reanimated/worklets memory regression apply to our SDK 58 setup (report named SDK 56/57 only; verify against the SDK 58 changelog, see X-009).
+- [ ] [P2] [compliance] P-111: Play Health apps declaration and Health Connect permission-rationale checklist in docs, CI-checked against manifest permissions. (Google Play docs)
 
 ## Done
 
