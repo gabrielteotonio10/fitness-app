@@ -228,9 +228,7 @@
   "primaryMuscles": [
    "quadriceps"
   ],
-  "secondaryMuscles": [
-   "quadriceps"
-  ],
+  "secondaryMuscles": [],
   "instructions": [
    "Start off on your hands and knees, then lift your leg off the floor and hold the foot with your hand.",
    "Use your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.",
@@ -1897,8 +1895,7 @@
   "secondaryMuscles": [
    "calves",
    "glutes",
-   "hamstrings",
-   "quadriceps"
+   "hamstrings"
   ],
   "instructions": [
    "Stand up straight while holding a barbell placed on the back of your shoulders (slightly below the neck) and stand upright behind an elevated platform (such as the one used for spotting behind a flat bench). This is your starting position.",
@@ -2225,7 +2222,6 @@
   ],
   "secondaryMuscles": [
    "chest",
-   "lats",
    "shoulders",
    "triceps"
   ],
@@ -4888,7 +4884,6 @@
    "lower_back",
    "middle_back",
    "quadriceps",
-   "shoulders",
    "traps",
    "triceps"
   ],
@@ -9604,8 +9599,7 @@
    "abductors",
    "adductors",
    "calves",
-   "glutes",
-   "hamstrings"
+   "glutes"
   ],
   "instructions": [
    "Set up a row of hurdles or other small barriers, placing them a few feet apart.",
@@ -11655,9 +11649,7 @@
   "primaryMuscles": [
    "quadriceps"
   ],
-  "secondaryMuscles": [
-   "quadriceps"
-  ],
+  "secondaryMuscles": [],
   "instructions": [
    "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
    "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
@@ -20930,7 +20922,6 @@
   "secondaryMuscles": [
    "forearms",
    "glutes",
-   "hamstrings",
    "lower_back",
    "quadriceps",
    "traps"
@@ -21364,7 +21355,6 @@
    "calves",
    "forearms",
    "glutes",
-   "hamstrings",
    "lower_back",
    "quadriceps",
    "shoulders",
@@ -24373,9 +24363,7 @@
   "primaryMuscles": [
    "middle_back"
   ],
-  "secondaryMuscles": [
-   "middle_back"
-  ],
+  "secondaryMuscles": [],
   "instructions": [
    "Clasp fingers together with your thumbs pointing down, round your shoulders as you reach your hands forward."
   ],

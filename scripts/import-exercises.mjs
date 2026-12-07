@@ -53,8 +53,11 @@ export function convert(records, retrievedAt) {
       mechanic: r.mechanic ?? null,
       force: r.force ?? null,
       equipment: mapEnum(EQUIPMENT, r.equipment, "equipment", r.id),
-      primaryMuscles: r.primaryMuscles.map(key),
-      secondaryMuscles: (r.secondaryMuscles ?? []).map(key),
+      primaryMuscles: [...new Set(r.primaryMuscles.map(key))],
+      // A muscle listed as primary is never also secondary (data-quality rule, cycle 57).
+      secondaryMuscles: [...new Set((r.secondaryMuscles ?? []).map(key))].filter(
+        (m) => !r.primaryMuscles.map(key).includes(m),
+      ),
       instructions: (r.instructions ?? []).map((s) => s.trim()).filter(Boolean),
       source: {
         dataset: "free-exercise-db",

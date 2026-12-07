@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Exercise library clean-up: a muscle is no longer listed as both main and supporting muscle in nine exercises, and automatic quality checks now guard the library.
+
 - Behind the scenes: adaptive calorie maintenance maths is ready (learns from your logged food and weight trend, shows how confident it is, and holds the standard estimate when there is not enough data).
 
 - Behind the scenes: calorie and macro targets are ready (goal-based, never below safe minimums, warnings for aggressive plans, no weight-loss targets for under-18s); no screen yet.

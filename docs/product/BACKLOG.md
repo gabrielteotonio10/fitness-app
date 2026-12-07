@@ -308,6 +308,15 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P3] [health] W-115: Import from Apple Health export.xml and Garmin/Strava exports with dedupe preview (overlaps R-010). (Parity)
 - [ ] [P3] [web] W-116: "Core free forever, no paywalled history" pledge page; name rivals only where a first-party source verifies the claim (overlaps R-013, X-020).
 
+### Data quality audit follow-ups (cycle 57)
+
+- [ ] [P2] [data] DQ-001: 77 exercises have unknown equipment (many are obviously bodyweight: circles, stretches, burpees). Curate an override file reviewed by hand, never guessed at import; lower the budget in schema.test.ts.
+- [ ] [P2] [data] DQ-002: 5 exercises have no instructions (iron-cross, one-arm-kettlebell-swings, push-press, side-bridge, side-jackknife) and 1 is very short (shoulder-stretch). Write original instructions (no copying) and lower the test budget.
+- [ ] [P3] [data] DQ-003: 91 exercises have null mechanic and 34 null force (mostly stretches/cardio); decide if the UI needs them, else leave null.
+- [ ] [P2] [data] DQ-004: Name-equipment mismatches to review (16, e.g. band-assisted-pull-up tagged other, push-up off a dumbbell tagged bodyweight); a record may need two equipment values.
+- [ ] [P2] [data] DQ-005: Food database does not exist yet; when N-001 lands, add the same quality test (duplicates, kcal vs macros Atwater check, per-100g sanity ranges, units).
+- [ ] [P2] [i18n] DQ-006: Exercise names and instructions are English only; add per-locale translation tables (pt-BR, es) and a coverage report script.
+
 ## Done
 
 (Move finished items here with the commit hash.)

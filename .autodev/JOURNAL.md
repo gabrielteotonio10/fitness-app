@@ -282,3 +282,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - N-006 part 1: pure adaptiveTdee.ts in packages/shared (maintenance = mean intake - trend rate * 7700, confidence blend with formula TDEE, held when under 10 logged days or 10-day weight span, 15% cap per update), 7 tests.
 - Note: EMA trend lags a steady slope, so the estimate is conservative. Checks green (shared: typecheck, lint, 133 tests).
 - Next: cycle 57 audit area 9 (data quality); workout tables + logging UI or consent table.
+
+## Cycle 57 (audit, data quality, 2026-12-07)
+- Scripted audit of the 880-exercise seed (no food DB exists yet). No duplicate names; found 9 records with a muscle both primary and secondary, 77 unknown equipment, 5 without instructions, 91 null mechanic.
+- Fixed overlap in scripts/import-exercises.mjs and the seed; added data-quality and budget tests in schema.test.ts. Checks green (shared typecheck, lint, tests).
+- Added DQ-001..006 to the backlog. Next: cycle 58 build (workout tables + logging UI or consent table).
