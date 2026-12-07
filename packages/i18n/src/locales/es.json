@@ -16,7 +16,7 @@
     },
     "train": {
       "title": "Aún no hay entrenamientos",
-      "body": "Tus rutinas y tu historial de entrenamientos estarán aquí. El registro llegará pronto."
+      "body": "Empieza un entrenamiento para registrar series, pesos y repeticiones. Tu historial y tus rutinas aparecerán aquí."
     },
     "nutrition": {
       "title": "Nada registrado hoy",
@@ -157,6 +157,9 @@
     "uncompleteSet": "Marcar serie {{n}} como no hecha",
     "cardHint": "Mantén pulsado para más acciones",
     "setRemoved": "Serie {{n}} eliminada",
+    "exerciseRemoved": "{{name}} eliminado",
+    "workoutDiscarded": "Entrenamiento descartado",
+    "workoutFinished": "Entrenamiento terminado",
     "setDoneAnnounce": "Serie {{n}} hecha",
     "setColumn": "Serie",
     "doneColumn": "Hecha",

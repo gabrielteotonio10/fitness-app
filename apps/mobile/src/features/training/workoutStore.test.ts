@@ -130,4 +130,48 @@ describe("workoutStore", () => {
     if (!removed) throw new Error("expected a removal");
     expect(store.restoreSet(entry, removed.set, removed.index)).toBe(false);
   });
+  it("undoes removing an exercise in place, sets included, and persists both steps", () => {
+    const { store, prefs } = make();
+    store.start();
+    const a = store.addExercise("bench-press") as string;
+    const b = store.addExercise("squat") as string;
+    store.addSet(b);
+    const removed = store.removeExercise(b);
+    expect(removed?.index).toBe(1);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).not.toContain("squat");
+    expect(store.removeExercise("missing")).toBeNull();
+    expect(store.restoreExercise(removed?.entry as never, 1)).toBe(true);
+    expect(store.getState().active?.exercises.map((e) => e.id)).toEqual([a, b]);
+    expect(store.getState().active?.exercises[1]?.sets).toHaveLength(1);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain("squat");
+  });
+
+  it("undoes discard and finish by resuming the exact session", () => {
+    const { store, prefs } = make();
+    expect(store.discard()).toBeNull();
+    store.start();
+    const e = store.addExercise("deadlift") as string;
+    store.addSet(e);
+    const discarded = store.discard();
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).toBe("");
+    expect(store.restoreSession(discarded as never)).toBe(true);
+    expect(store.getState().active).toEqual(discarded);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain("deadlift");
+
+    // Finish drops planned sets from the summary; Undo brings them back.
+    const before = store.finish();
+    expect(store.getState().finished?.exercises).toHaveLength(0);
+    expect(store.restoreSession(before as never)).toBe(true);
+    expect(store.getState()).toEqual({ active: before, finished: null });
+  });
+
+  it("never overwrites a newer session on undo", () => {
+    const { store } = make();
+    store.start();
+    const old = store.discard();
+    store.start();
+    const current = store.getState().active;
+    expect(store.restoreSession(old as never)).toBe(false);
+    expect(store.getState().active).toBe(current);
+  });
 });

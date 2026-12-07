@@ -9,6 +9,7 @@ import { currentLocale, useT, type StringKey } from "@/i18n";
 import { Button } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { haptics } from "@/ui/haptics";
+import { showToast } from "@/ui/Toast";
 import { ListRow } from "@/ui/ListRow";
 import { ProgressRing } from "@/ui/ProgressRing";
 import { Sheet } from "@/ui/Sheet";
@@ -64,7 +65,20 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
     if (action === "details") router.push({ pathname: "/exercise/[id]", params: { id: entry.exerciseId } });
     else if (action === "moveUp") workoutStore.moveExercise(entry.id, position - 1);
     else if (action === "moveDown") workoutStore.moveExercise(entry.id, position + 1);
-    else workoutStore.removeExercise(entry.id);
+    else remove();
+  }
+
+  function remove() {
+    haptics.tap();
+    const removed = workoutStore.removeExercise(entry.id);
+    if (!removed) return;
+    // Undo puts the exercise back in its slot with every set, values and done state included.
+    showToast(t("workout.exerciseRemoved", { name }), "info", {
+      label: t("workout.undo"),
+      onPress: () => {
+        if (workoutStore.restoreExercise(removed.entry, removed.index)) haptics.selection();
+      },
+    });
   }
 
   const a11yActions = [

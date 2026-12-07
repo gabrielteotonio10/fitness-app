@@ -1,7 +1,7 @@
 import {
-  addExercise, addSet, completeSet, finishSession, insertSet, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
+  addExercise, addSet, completeSet, finishSession, insertExercise, insertSet, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
   serializeWorkoutDraft, startSession, uncompleteSet, updateSet, WORKOUT_DRAFT_KEY,
-  type SessionSet, type SetType, type WorkoutSession,
+  type SessionExercise, type SessionSet, type SetType, type WorkoutSession,
 } from "@kinelo/shared";
 import type { KeyValueStore } from "../../data/keyValue";
 
@@ -75,7 +75,16 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       const id = newId();
       return change((s) => addExercise(s, { id, exerciseId })) ? id : null;
     },
-    removeExercise: (entryId: string) => change((s) => removeExercise(s, entryId)),
+    /** Removes an exercise and returns what is needed to undo it, or null when nothing was removed. */
+    removeExercise(entryId: string): { entry: SessionExercise; index: number } | null {
+      const list = state.active?.exercises ?? [];
+      const index = list.findIndex((e) => e.id === entryId);
+      const entry = list[index];
+      if (!entry || !change((s) => removeExercise(s, entryId))) return null;
+      return { entry, index };
+    },
+    /** Undo for removeExercise; a no-op when the entry is already back or no session is running. */
+    restoreExercise: (entry: SessionExercise, index: number) => change((s) => insertExercise(s, entry, index)),
     moveExercise: (entryId: string, toIndex: number) => change((s) => moveExercise(s, entryId, toIndex)),
     addSet: (entryId: string) => change((s) => addSet(s, entryId, newId())),
     updateSet: (entryId: string, setId: string, patch: { weightKg?: number; reps?: number; type?: SetType }) =>
@@ -95,12 +104,34 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       change((s) => insertSet(s, entryId, set, index)),
     completeSet: (entryId: string, setId: string) => change((s) => completeSet(s, entryId, setId, now())),
     uncompleteSet: (entryId: string, setId: string) => change((s) => uncompleteSet(s, entryId, setId)),
-    finish(): void {
-      if (!state.active) return;
-      commit({ active: null, finished: finishSession(state.active, now()) });
+    /**
+     * Ends the session and shows its summary. Returns the session as it was (planned sets
+     * included) so Undo can resume it exactly, or null when nothing was running.
+     */
+    finish(): WorkoutSession | null {
+      const before = state.active;
+      if (!before) return null;
+      try {
+        commit({ active: null, finished: finishSession(before, now()) });
+      } catch {
+        return null;
+      }
+      return before;
     },
-    discard(): void {
+    /** Drops the running session; returns it so Undo can bring it back, or null when none ran. */
+    discard(): WorkoutSession | null {
+      const before = state.active;
       commit({ active: null, finished: null });
+      return before;
+    },
+    /**
+     * Undo for finish and discard: resumes `session` as the running workout and clears the
+     * summary. Refused (false) when another session has started since, so nothing is overwritten.
+     */
+    restoreSession(session: WorkoutSession): boolean {
+      if (state.active) return state.active.id === session.id;
+      commit({ active: session, finished: null });
+      return true;
     },
     dismissSummary(): void {
       commit({ ...state, finished: null });

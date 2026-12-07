@@ -12,8 +12,10 @@ import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { EmptyState } from "@/ui/EmptyState";
 import { ListRow } from "@/ui/ListRow";
+import { haptics } from "@/ui/haptics";
 import { Sheet } from "@/ui/Sheet";
 import { TextField } from "@/ui/TextField";
+import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
 function formatDuration(seconds: number): string {
@@ -57,6 +59,20 @@ export default function Screen() {
     );
   }
 
+  /** Finish or discard, each with an Undo that resumes the exact session (planned sets included). */
+  function endWorkout(kind: "finish" | "discard") {
+    const before = kind === "finish" ? workoutStore.finish() : workoutStore.discard();
+    if (!before) return;
+    if (kind === "finish") haptics.success();
+    else haptics.tap();
+    showToast(t(kind === "finish" ? "workout.workoutFinished" : "workout.workoutDiscarded"), kind === "finish" ? "success" : "info", {
+      label: t("workout.undo"),
+      onPress: () => {
+        if (workoutStore.restoreSession(before)) haptics.selection();
+      },
+    });
+  }
+
   if (!active) {
     return (
       <>
@@ -81,8 +97,8 @@ export default function Screen() {
         <ExerciseCard key={e.id} entry={e} position={i} count={active.exercises.length} system={system} />
       ))}
       <Button label={t("workout.addExercise")} variant="secondary" onPress={() => setPicker(true)} />
-      <Button label={t("workout.finish")} onPress={() => workoutStore.finish()} />
-      <Button label={t("workout.discard")} variant="danger" onPress={() => workoutStore.discard()} />
+      <Button label={t("workout.finish")} onPress={() => endWorkout("finish")} />
+      <Button label={t("workout.discard")} variant="danger" onPress={() => endWorkout("discard")} />
       <Sheet visible={picker} onClose={() => setPicker(false)} title={t("workout.addExercise")}>
         <TextField label={t("workout.searchLabel")} value={query} onChangeText={setQuery} />
         {picker && results.length === 0 ? (
