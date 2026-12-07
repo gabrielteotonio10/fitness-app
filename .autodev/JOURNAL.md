@@ -202,3 +202,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Mobile: WorkoutSummary.tsx replaces the plain summary text: completion ring (store now keeps finishedPlannedSets), 4 animated stat tiles (one row on wide), top set card with estimate note, muscle bars with text values, exercise breakdown, empty state when no sets. Old "Duration: {{value}}" keys replaced by workout.summaryCard.* in en, pt-BR, es.
 - Checks green (shared, i18n 66, mobile). Screenshots 390x844 and 1440x900, both themes, no page errors; toast still overlaps content (UX-005).
 - Next: cycle 96 research (health and wearables); cycle 97 build.
+
+## Cycle 96 (research, health and wearables fourth pass)
+- No code. Three competitor-researcher agents in parallel: first-party pricing and H2 2026 launches; smartwatch strength UX and complaints; Brazilian user voice on scales/wearables plus BIA, readiness, cycle and GLP-1 evidence.
+- Verified pricing: Oura, Polar Fitness Program, Withings+, Apple Fitness+, Strava Brazil; Whoop and Google Health still 403/404 (snippets only).
+- Key findings: Withings paywalled Apple Health/Health Connect sync for new accounts (Oct 2026); Withings weigh-in result redesign; Apple Readiness needs Series 12; Whoop MotionTrace auto rep detection (Feb 2027); no logger uses watch Double Tap; Massiv logs offline with crown-by-plates. Brazil: Xiaomi/Huawei/Fitdays scales pass only weight and body fat %, unit bugs (701.5 kg).
+- Evidence: readiness composite validity uncertain (2025 review), cycle-phase periodisation not supported, GLP-1 protein >1.2 g/kg plus resistance training.
+- Added HW-120..HW-136 (P1: HW-120..124); COMPETITORS.md matrix, pricing and log updated; HW-119 partly done.
+- Next: cycle 97 build (UX-005, XP-010, TL-131, XP-003 drag, T-008 or HW-121); cycle 99 research (Brazil/LatAm); cycle 100 audit area 6.

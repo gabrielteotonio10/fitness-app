@@ -49,6 +49,14 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | Flexible logging streak goal | FatSecret 11.8 (1/3/7 days a week) | missing (NU-144, XP-009) |
 | Pantry/fridge meal suggestions | MyFitnessPal 26.4x (Premium) | missing (NU-146) |
 | Diary CSV import from other trackers | Nobody found | missing (NU-141) |
+| Health-platform sync and export free for every account | Oura (free data download), Apple; Withings gated sync for new accounts behind Withings+ (Oct 2026, V) | missing (HW-120) |
+| Weigh-in result card with per-metric status | Withings 26.40 (Oct 2026, V) | missing (HW-122, with uncertainty bands) |
+| Plausibility/unit guard on imported scale data | Nobody; Samsung Health showed 70.15 kg as 701.5 kg (F) | missing (HW-121) |
+| Double Tap to log a set on Apple Watch | Nobody found (API since watchOS 11) | missing (HW-123) |
+| Crown steps by plates, previous set on wrist | Massiv (Oct 2026, press) | missing (HW-124) |
+| Automatic strength exercise/rep detection | Garmin, Samsung (reps, often wrong, F), Whoop MotionTrace (Feb 2027, S) | missing (HW-129, confirm-first) |
+| Intraday readiness with action labels | Apple Readiness (Sep 2026, Series 12/Ultra 4 only, S), Whoop, Oura | partial (recovery.ts; HW-133) |
+| Brazil scale brands' composition fields in health platforms | Xiaomi/Huawei/Fitdays pass only weight and body fat % (V mi.com, F) | missing (HW-130 photo capture, HW-131 matrix) |
 
 ## Pricing snapshot (2026-12-06)
 
@@ -98,6 +106,8 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 10. Cross-app plan handoff: plan written to Health Connect/HealthKit, recorded on any watch, reconciled set by set (PC-119).
 11. Music-tempo set pacing with on-device music frameworks (PC-120).
 
+- Health and wearables, read 2026-12-07 (cycle 96; V = vendor page read, S = snippet): Oura $5.99/mo or $69.99/yr, Readiness/Sleep/Activity scores and data download stay free (V); Polar Fitness Program EUR 9.99/mo, Polar Flow free (V); Withings+ $9.95/mo or $99.50/yr, and since 2026-10-13 new accounts need it to sync to Apple Health/Health Connect (V); Apple Fitness+ $9.99/mo or $79.99/yr (V); Strava Brazil R$22.90/mo or R$149.90/yr (V), US $11.99/mo or $79.99/yr (S); Garmin Connect+ $6.99/mo or $69.99/yr (price S, features V: existing features stay free); Whoop One/Peak/Life $199/$239/$359 per year (S, whoop.com 403); Google Health Premium with Health Coach $9.99/mo (S); Samsung Health no paid tier found (S).
+
 ## Research log
 
 | Date | Focus | Key findings | Backlog items added |
@@ -121,3 +131,4 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | 2026-12-07 (cycle 87) | New platform capabilities: iOS 27/watchOS 27 (WWDC26), Android 16-18, Wear OS 7, Health Connect 1.1/1.2, Expo SDK 58, RN 0.89, web View Transitions | Verified first-party: Apple PCC server model free to developers (application under 2M downloads), on-device image input with Vision tools, App Intents entity schemas, Declared Age Range obligations, HealthKit menopausal state; HC Training Plans and new device types, Android 18 direct permission intent, Live Updates (Wear OS 7 mirrors), Play Age Signals (Brazil first), SDK 58 R8 default and alarm notifications. Unverified: medical-device disclosure details, GymKit on iPhone, Visual Intelligence nutrition rating, Gentler Streak Siri. No iOS 27 adoption news for Hevy/Strong/MacroFactor; SDK 59 notes not published | PC-101..PC-120 |
 | 2026-12-07 (cycle 90) | Training loggers third pass: first-party pricing (App Store listings), Hevy API/MCP, watch apps, H2 2026 changelogs (Strong, Gravl, Boostcamp, Liftosaur, JEFIT, Alpha Progression), GitHub issues | Verified pricing for Hevy/Strong/Fitbod/JEFIT; Hevy MCP free with write tools; JEFIT Claude/ChatGPT connectors; social added by Boostcamp/Liftosaur/Gravl; Strong stores workout time zone; Fitbod watch timer pauses when dimmed (S). Pains: unilateral/per-hand load, assisted sets breaking importers, warm-up defaults, superset plate math, drop/myo blocks. Reddit still blocked. | TL-129..TL-145; TL-128 done; SP-003 source note corrected |
 | 2026-12-07 (cycle 93) | Nutrition third pass: first-party pricing (App Store listings), H2 2026 changelogs (Carbon, MFP, Cronometer, FatSecret, MacroFactor), forum and GitHub pain points, GLP-1/CGM/cycle trends, open food data | Verified pricing for 8 nutrition apps; Carbon and MacroFactor have no free tier, FatSecret paywalls water. New: Carbon weekly macro budget and serving-to-fill calculator, FatSecret flexible streaks, MFP pantry suggestions and GLP-1 Support, Cronometer pt-BR and Reduce Transparency. Pain points: wrong-day entries, partial days skewing TDEE, unit conversion, buried edits, cross-language search, no diary import. OFF API v3 recommended; TBCA needs a paid licence; health-platform CGM data is 3 h delayed and clipped | NU-134..NU-150 |
+| 2026-12-07 (cycle 96) | Health and wearables fourth pass: first-party pricing, H2 2026 launches, smartwatch strength UX and complaints, Brazilian scale/wearable voice, BIA/readiness/cycle/GLP-1 evidence | Verified Oura, Polar, Withings+, Apple Fitness+, Strava BR pricing; Withings paywalled health-platform sync for new accounts (Oct 2026) and redesigned weigh-in results; Apple Readiness (Series 12+), Whoop MotionTrace auto rep detection (Feb 2027), Oura Jet Lag/TTC; watch logging: Massiv offline and crown-by-plates, Double Tap unused by loggers. Brazil: dominant scale brands share only weight and body fat %, unit bugs (701.5 kg). Evidence: readiness validity uncertain (2025 review), no cycle-phase periodisation, GLP-1 protein >1.2 g/kg. Whoop/Google pricing 403, Reddit and pt-BR Play text unreachable | HW-120..HW-136 |
