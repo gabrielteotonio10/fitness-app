@@ -333,6 +333,24 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P2] [data] DQ-005: Food database does not exist yet; when N-001 lands, add the same quality test (duplicates, kcal vs macros Atwater check, per-100g sanity ranges, units).
 - [ ] [P2] [i18n] DQ-006: Exercise names and instructions are English only; add per-locale translation tables (pt-BR, es) and a coverage report script.
 
+### Nutrition research follow-ups, second pass (cycle 66; first-party pages mostly unreachable, pain points from competitor blogs and press; verify before marketing claims)
+
+- [ ] [P2] [nutrition] NU-117: Offline voice-first batch logging: on-device speech-to-text (en/pt-BR/es) turns a spoken list into editable rows matched against the local food pack; server AI optional (NU-109); user confirms each row. (Parity; voice is Gold/Premium at Cronometer and MyFitnessPal; cronometer.com/blog/cronometer-updates-whats-new-improved)
+- [ ] [P2] [nutrition] NU-118: Hidden-calorie prompts after photo or text logs: one tap for oil, butter, sauce, dressing; editable defaults shown as ranges from an offline rules table. (Leapfrog; Cronometer photo logging, cronometer.com/blog/photo-logging)
+- [ ] [P2] [nutrition] NU-119: Micronutrient depth, free: 40+ nutrients with RDA by age and sex, "limited data" flag where food data is incomplete, calcium/iron absorption note with citation. (Parity; Cronometer tracks up to 95 nutrients, Calcium Absorption Score on Gold)
+- [ ] [P2] [nutrition] NU-120: Missing-barcode capture of front/back product photos with on-device OCR into a custom food, working for non-Latin labels in all locales. Extends NU-102. (Leapfrog; MacroFactor 5.8.8, macrofactor.com/version-5-8-8, only 3 UI languages)
+- [ ] [P2] [nutrition] NU-121: Weekly meal planner from saved meals and recipes with daily macro totals and shared shopping list (text/CSV), offline, no store partner. (Parity; MyFitnessPal Premium+ with Instacart)
+- [ ] [P3] [ai] NU-122: Privacy-scrubbed summary copy (targets, 14-day averages, no name or photos) with preview before copying, for use in any assistant. (Original; Cronometer ChatGPT plugin is Gold-only and sends data to a third party)
+- [ ] [P2] [nutrition] NU-123: Transparent weekly target review: shows inputs (trend weight, adherence) and formula, accept/edit/ignore, manual mode, safe-floor check. Depends on NU-110. (Leapfrog; MacroFactor paywalls coached modes)
+- [ ] [P2] [nutrition] NU-124: Free fasting timer (presets, custom windows, history) and water goal by units, opt-in, no streak shaming, warning on long fasts; Watch and widget later. (Leapfrog; fasting is paid on MyFitnessPal)
+- [ ] [P2] [nutrition] NU-125: Photo-log range plus "weigh it to confirm" flow: kcal range with bias note, tap to add a weight and narrow it, low-calorie/keto meals widen uncertainty, evals measure bias. Merge with NU-111. (Original; NIH/ASN study via healio.com/news/primary-care/20260804, preliminary)
+- [ ] [P2] [product] NU-126: "What is free" ledger page and in-app list; no trial or billing code path, enforced by a test. (Original; paywalls and billing traps are the top complaint, ~29% of 1-3 star reviews in a vendor analysis, nutrola.app, medium evidence)
+- [ ] [P1] [nutrition] NU-127: Food-data trust tiers (lab, label, user) with "verified only" preference and offline error-flag queue synced later. Extends NU-103/NU-104. (Leapfrog; wrong crowdsourced data complaints)
+- [ ] [P1] [health] NU-128: Optional non-diagnostic screening-aware check-in; patterns like repeated very low targets or rapid-loss goals offer calm mode (NU-106), habit tracking and professional resources; data stays on device. Add only what NU-106 lacks. (Original; Frontiers in Nutrition 2026 and BMJ Public Health 2026, causality unproven)
+- [ ] [P2] [nutrition] NU-129: Regional food pack manager: choose country packs (TACO, CoFID, USDA), offline, licence shown, request missing foods. Check licences in THIRD_PARTY.md first. (Leapfrog; regional gaps)
+- [ ] [P3] [nutrition] NU-130: Restaurant meals as generic dishes with ranges, option to hide menu calories. (Original; BMJ Public Health 2026 menu-label study, kcl.ac.uk)
+- [ ] [P3] [ux] NU-131: One-time "what changed" card after major diary layout changes, with revert for one release. (Parity; redesign backlash, weak evidence)
+
 ## Done
 
 (Move finished items here with the commit hash.)

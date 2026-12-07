@@ -4,13 +4,13 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 66 (research, nutrition)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 65 done)
+- **Current task**: none (cycle 66 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 1 (accessibility; cycle 69)
-- **Next research focus**: nutrition (cycle 66; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: health and wearables (cycle 72; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -47,3 +47,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 64 shipped trainingAnalytics.ts (T-013 part 1). Cycle 65 build: workout tables + logging UI, or consent table. Cycle 66 research (nutrition).
 
 - Cycle 65 shipped csvImport.ts (T-011 part 1). Cycle 66 research (nutrition). Cycle 67 build: workout tables + logging UI, or consent table (both need Docker for pgTAP; no supabase/ dir exists yet).
+
+- Cycle 66 was research (nutrition second pass), no code. Cycle 67 build: workout tables + logging UI, or consent table. Cycle 69 audit area 1. Unverified: Lose It, YAZIO, FatSecret, Lifesum, Carbon pricing.

@@ -321,3 +321,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 65 (build, 2026-12-07)
 - T-011 part 1: pure csvImport.ts in packages/shared (CSV parser, Strong and Hevy parsers, lb/kg and UTC offset options, line-numbered warnings, duplicate-aware dry-run preview), 11 tests.
 - Checks green (shared: typecheck, lint, 191 tests). Next: cycle 66 research (nutrition); then logging UI or import UI.
+
+## Cycle 66 (research, nutrition second pass, 2026-12-07)
+- Two competitor-researcher agents: first-party pages (MacroFactor, Cronometer, MyFitnessPal verified; others 403) and pain points (vendor blogs, press, studies).
+- Added NU-117..NU-131 to the backlog and a COMPETITORS.md research-log row. No code changed.
+- Priorities: NU-127 (data trust tiers) and NU-128 (screening-aware check-in) P1. Next: cycle 67 build.
