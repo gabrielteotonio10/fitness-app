@@ -277,3 +277,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 55 (build, 2026-12-07)
 - N-005 part 1: pure nutritionTargets.ts in packages/shared (calorieTarget: goal, weekly loss rate, sex floors 1200/1500, no loss target under 18, aggressive-deficit warnings; macroSplit), 10 tests.
 - Checks green (shared: typecheck, lint, 126 tests). Next: workout tables + logging UI or consent table; cycle 57 audit area 9.
+
+## Cycle 56 (build, 2026-12-07)
+- N-006 part 1: pure adaptiveTdee.ts in packages/shared (maintenance = mean intake - trend rate * 7700, confidence blend with formula TDEE, held when under 10 logged days or 10-day weight span, 15% cap per update), 7 tests.
+- Note: EMA trend lags a steady slope, so the estimate is conservative. Checks green (shared: typecheck, lint, 133 tests).
+- Next: cycle 57 audit area 9 (data quality); workout tables + logging UI or consent table.

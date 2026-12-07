@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: adaptive calorie maintenance maths is ready (learns from your logged food and weight trend, shows how confident it is, and holds the standard estimate when there is not enough data).
+
 - Behind the scenes: calorie and macro targets are ready (goal-based, never below safe minimums, warnings for aggressive plans, no weight-loss targets for under-18s); no screen yet.
 
 - Behind the scenes: strength maths is ready (estimated one-rep max, training volume, and personal-record detection that ignores warm-ups); no screen yet.

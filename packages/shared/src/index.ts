@@ -8,3 +8,4 @@ export * from "./sync";
 export * from "./exercises";
 export * from "./strength";
 export * from "./nutritionTargets";
+export * from "./adaptiveTdee";
