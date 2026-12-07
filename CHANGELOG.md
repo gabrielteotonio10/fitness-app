@@ -7,6 +7,7 @@ from this file.
 
 - Accessibility: screen readers no longer meet a duplicate "Close" stop behind bottom sheets, sheets are announced as dialogs, and secondary buttons have a clearer outline.
 - Accessibility: bottom sheets skip their slide animation when the system asks for reduced motion, and number steppers are single adjustable controls for screen readers (swipe up or down to change the value).
+- Accessibility: form field errors are now announced once by screen readers and linked to their field, and text fields hint the right keyboard and autofill.
 
 - Behind the scenes: recovery maths is ready (your HRV, resting heart rate and sleep compared with your own 60-day baseline, and a readiness estimate that lists every input and is withheld until there is enough data); no screen yet.
 

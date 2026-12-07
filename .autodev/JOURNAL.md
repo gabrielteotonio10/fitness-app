@@ -357,3 +357,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 73 (build, a11y, 2026-12-07)
 - A11Y-004: Toast errors stay 10 s (toastDuration, tested), timer pauses on hover/focus, role alert removed (host live region announces once), decorative mark hidden.
 - Mobile typecheck, lint, tests green; not verified in browser (CH-003 pending). Next: cycle 74 build.
+
+## Cycle 74 (build, a11y)
+- A11Y-005: TextField error now announced once via live region (removed hint and announce call), aria-describedby, inputMode/autoComplete props, decorative glyphs hidden.
+- Mobile typecheck and lint green; not verified in browser (CH-003). Next: cycle 75 audit area 2.

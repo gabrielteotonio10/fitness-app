@@ -41,7 +41,7 @@ function ListRowImpl({ title, subtitle, value, onPress, selected }: Props) {
         {subtitle ? <Text style={[typography.caption, { color: colors.textMuted }]}>{subtitle}</Text> : null}
       </View>
       {value ? <Text style={[typography.body, { color: colors.textMuted }]}>{value}</Text> : null}
-      {selected ? <Text style={[typography.body, { color: colors.text }]} importantForAccessibility="no">✓</Text> : null}
+      {selected ? <Text style={[typography.body, { color: colors.text }]} importantForAccessibility="no" accessibilityElementsHidden aria-hidden>✓</Text> : null}
     </Pressable>
   );
 }

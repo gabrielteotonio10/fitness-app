@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { AccessibilityInfo, StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from "react-native";
+import { useId } from "react";
+import { StyleSheet, Text, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
 import { useFocusRing } from "./useFocusRing";
 import { useTheme } from "./theme";
@@ -10,14 +10,14 @@ interface Props {
   onChangeText: (text: string) => void;
   error?: string | undefined;
   keyboardType?: KeyboardTypeOptions;
+  inputMode?: TextInputProps["inputMode"];
+  autoComplete?: TextInputProps["autoComplete"];
 }
 
-export function TextField({ label, value, onChangeText, error, keyboardType }: Props) {
+export function TextField({ label, value, onChangeText, error, keyboardType, inputMode, autoComplete }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
   const { focused, handlers } = useFocusRing();
-  useEffect(() => {
-    if (error) AccessibilityInfo.announceForAccessibility(error);
-  }, [error]);
+  const errorId = useId();
   return (
     <View style={{ gap: spacing.xs }}>
       <Text importantForAccessibility="no" style={[typography.caption, { color: colors.textMuted }]}>{label}</Text>
@@ -25,10 +25,12 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
+        inputMode={inputMode}
+        autoComplete={autoComplete}
         {...handlers}
         accessibilityLabel={label}
-        accessibilityHint={error}
         aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
         placeholderTextColor={colors.textMuted}
         style={[
           styles.input,
@@ -44,8 +46,14 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
         ]}
       />
       {error ? (
-        <Text accessibilityLiveRegion="polite" style={[typography.caption, { color: colors.danger }]}>
-          {"⚠ "}
+        <Text
+          nativeID={errorId}
+          accessibilityLiveRegion="polite"
+          style={[typography.caption, { color: colors.danger }]}
+        >
+          <Text importantForAccessibility="no" accessibilityElementsHidden aria-hidden>
+            {"⚠ "}
+          </Text>
           {error}
         </Text>
       ) : null}
