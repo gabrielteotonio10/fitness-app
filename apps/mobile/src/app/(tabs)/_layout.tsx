@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { ColorValue } from "react-native";
 import { Tabs } from "expo-router";
-import { t } from "@/i18n";
+import { useT } from "@/i18n";
 import { useTheme } from "@/ui/theme";
 
 const MAX_CONTENT_WIDTH = 720;
@@ -19,6 +19,7 @@ function tabIcon(filled: IconName, outline: IconName) {
 }
 
 export default function TabsLayout() {
+  const t = useT();
   const { colors } = useTheme();
   return (
     <Tabs

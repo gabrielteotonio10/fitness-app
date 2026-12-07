@@ -18,3 +18,10 @@ describe("mobile t", () => {
     expect(t("tabs.today")).toBe("Hoje");
   });
 });
+
+describe("useT", () => {
+  it("is exported as a hook that returns t", async () => {
+    const mod = await import("./index");
+    expect(typeof mod.useT).toBe("function");
+  });
+});

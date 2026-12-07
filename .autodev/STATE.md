@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 22 (build)
+- **Cycle**: 23 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (next: U-003 side rail, F-005 Sheet, PF-002..005; Playwright check pending)
+- **Current task**: none (next: U-003 side rail, F-005 Sheet, PF-003..005; Playwright check pending)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations

@@ -67,3 +67,9 @@ export function useLocalePreference(): LocalePreference {
 export function t(key: StringKey, params?: Record<string, string | number>): string {
   return params ? instance.t(key, params) : instance.t(key);
 }
+
+/** Returns `t` and re-renders the caller when the language changes. Prefer this inside components. */
+export function useT(): typeof t {
+  useLocalePreference();
+  return t;
+}

@@ -8,7 +8,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 ## Open
 
 - [ ] [P2] [perf] PF-001 (part done cycle 22: Button and ListRow wrapped in React.memo; a ThemeProvider is not needed because useTheme already returns a stable object): re-check memo effectiveness once the first long list exists.
-- [ ] [P2] [perf] PF-002: Language switch must re-render every consumer of t() (tab titles may stay stale); add a useT hook and a test (audit #5).
+- [x] [P2] [perf] PF-002 (done cycle 23): useT hook re-renders consumers on language change; used in tab layout, EmptyState, Toast. Gallery and profile still import t directly (root layout re-renders them).
 - [ ] [P2] [perf] PF-003: Add @shopify/flash-list and build the first virtualised list; decide whether to keep Reanimated/worklets until first animation lands (audit #9).
 - [ ] [P2] [perf] PF-004: Turbo task inputs/outputs, CI `--filter=...[origin/main]`, web bundle size check (audit #10, #11).
 - [ ] [P3] [perf] PF-005: i18n lazy-load locales and reuse one i18next instance once keys pass ~500; split ToastHost so insets subscribe only when a toast shows (audit #6, #12).

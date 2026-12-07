@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { t } from "@/i18n";
+import { useT } from "@/i18n";
 import { useTheme } from "./theme";
 import { TOAST_DURATION_MS, toastStore, type ToastItem } from "./toastStore";
 
@@ -9,6 +9,7 @@ import { TOAST_DURATION_MS, toastStore, type ToastItem } from "./toastStore";
 export const showToast = toastStore.show;
 
 function ToastView({ item }: { item: ToastItem }) {
+  const t = useT();
   const { colors, spacing, radii, typography } = useTheme();
   useEffect(() => {
     const timer = setTimeout(() => toastStore.dismiss(item.id), TOAST_DURATION_MS);

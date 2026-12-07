@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { t, type StringKey } from "@/i18n";
+import { useT, type StringKey } from "@/i18n";
 import { useTheme } from "./theme";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 
 /** Empty state for a screen whose navigation header already shows its name. */
 export function EmptyState({ titleKey, bodyKey }: Props) {
+  const t = useT();
   const { colors, typography, spacing } = useTheme();
   return (
     <View style={[styles.root, { backgroundColor: colors.background, padding: spacing.lg, gap: spacing.sm }]}>

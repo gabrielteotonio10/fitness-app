@@ -15,3 +15,6 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 ## Cycle 14 (build, 2026-12-06)
 
 - A-008: NumericStepper layout made stable (value above two equal buttons). Checks green; visual re-check queued for cycle 15.
+
+## Cycle 23 (build, 2026-12-06)
+- PF-002 done: useT hook (re-renders on language change) used in tabs layout, EmptyState, Toast. Checks green. Next: U-003 side rail, F-005 Sheet, Playwright check.
