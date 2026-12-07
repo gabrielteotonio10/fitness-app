@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 90 (research, training loggers third pass)
+- **Cycle**: 90 (research, training loggers third pass, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 90 research (training loggers third pass, TL-128)
+- **Current task**: none (cycle 90 finished)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10): 5 (internationalisation; cycle 94). Area 4 done cycle 88. Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
-- **Next research focus**: training loggers (cycle 90; platform capabilities second pass done cycle 87, PC-101..120; 5.0 scan cycle 85 covered training loggers' exercise detail/PR patterns; store reviews/forums done cycle 84, RV-001..018; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: nutrition (cycle 93; training loggers third pass done cycle 90, TL-129..TL-145; platform capabilities second pass done cycle 87, PC-101..120; 5.0 scan cycle 85 covered training loggers' exercise detail/PR patterns; store reviews/forums done cycle 84, RV-001..018; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -86,3 +86,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 87 was research (new platform capabilities, no code; PC-101..PC-120: tiered AI incl. free Apple PCC, age-range gate PC-106 P1, Android Live Update rest timer PC-114 P1, SDK 58 release smoke test PC-116 P1). Cycle 88 audit area 4 (security; include PC-106/PC-107 compliance context). Cycle 89 build: XP-003 Train polish or XP-002 part 2.
 - Cycle 88 audit area 4 (security) done: no High findings; quick fixes shipped (consent fail-closed, sync row bounds + ADR-0003 amendment, API hardening, CI SHA pins + gitleaks checksum + pnpm audit, CSV import limits). Queued SEC-007 (rate limits), SEC-008 (httpx2 provenance, MCP/base-image pins), SEC-009 (CSV export formula injection); SEC-004 extended (web drafts in localStorage). 5.0 scan added SP-001..003. CI is unreadable here (no gh): next cycle with CI access should confirm the SHA-pinned workflows run. Cycle 89 build: XP-003 Train polish or XP-002 part 2. Cycle 90 research (training loggers).
 - Cycle 89 shipped XP-003 part 1 (card-based live workout, actions sheet, swipe-to-remove set, set completion pop + haptic, shared moveExercise, GestureHandlerRootView at root). 5.0 scan added XP-010..013. Cycle 90 research (training loggers). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast after set removal) or XP-010 ghost values. Visual flow script for an active workout: tmp/train-check.mjs is git-ignored; recreate from the cycle 89 journal idea if needed (drive Start workout, Add exercise, fill "Set 1, Reps").
+- Cycle 90 was research (training loggers third pass, no code; TL-128 done, TL-129..TL-145 added; P1: TL-131 per-hand/left-right load model, TL-132 assisted/weighted bodyweight sets). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast) or XP-010 ghost values; consider TL-131 before volume/PR analytics harden. Cycle 93 research (nutrition, 5.0 scans in between); cycle 94 audit area 5 (i18n).

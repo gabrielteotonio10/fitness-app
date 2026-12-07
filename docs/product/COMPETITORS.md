@@ -37,12 +37,19 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | Age assurance (Declared Age Range, Play Age Signals) | Platform requirement in some regions, Brazil first on Play | missing (PC-106) |
 | Android Live Updates rest timer, Health Connect training plans | Platform (Android 16, HC 1.1); Wear OS 7 mirrors Live Updates | missing (PC-111, PC-114) |
 | Siri questions about workouts and body metrics | Gentler Streak 5.13 (unverified) | missing (PC-105) |
+| Per-hand / left-right load model for unilateral lifts | Nobody (Hevy "investigating", July 2026); Liftosaur toggle buggy | missing (TL-131) |
+| Free MCP connector for ChatGPT/Claude with write tools | Hevy (free, V), JEFIT 17.4 (Claude, ChatGPT) | missing (TL-129, SP-003) |
+| Phone-free watch logging | Hevy, Strong, Boostcamp 270 (new); Fitbod companion only, timer pauses when dimmed | missing (W-001, TL-139) |
+| Equipment weight steps per gym, explained targets | Gravl 1.52 | partial (progression.ts; TL-136, XP-010) |
+| Friend comparisons / social | Boostcamp 268, Liftosaur 126, Gravl 1.54 (all Jul-Nov 2026) | missing (TL-137, relative and private) |
 
 ## Pricing snapshot (2026-12-06)
 
 - MyFitnessPal Premium: R$31.90/mo or R$162.90/yr, 7-day trial; paywalls barcode/meal scan, voice log, custom macros, ad-free, fasting, net carbs (verified, myfitnesspal.com/premium).
 - MacroFactor: $11.99/mo, $71.99/yr, 7-day trial, no free tier (App Store listing; verified). Workouts is a separate app.
 - Cronometer Gold, Yazio Pro, Lose It Premium, Lifesum: only competitor-blog figures (unverified, roughly $22 to $100/yr). FatSecret, Carbon, Tecnonutri not checked.
+
+- Training loggers, US App Store in-app purchase lists read 2026-12-07 (cycle 90; the store does not map price to plan): Hevy Pro $2.99-3.99/mo, $23.99/yr, $74.99 lifetime; Strong PRO $4.99/mo, $23.99-29.99/yr, $79.99-99.99 forever, free tier 3 custom routines; Fitbod Elite $12.99-15.99/mo, $79.99-95.99/yr; JEFIT Elite $12.99/mo, $34.99-69.99/yr. Hevy raw API key is Pro-only (snippet) but its MCP connector is free.
 
 ## UX patterns worth learning from
 
@@ -105,3 +112,4 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | 2026-12-07 (cycle 84) | App store reviews and forums: training and nutrition/health | Free-tier history and routine caps, rest timer silent in background, watch sync data loss (single anecdote), import unit/date shifts, MFP and Lose It paywalled scanners and ads, AI photo errors, Whoop cancellation friction. Sources mostly affiliate blogs (directional); Reddit unreachable. Added RV-001..018. |
 | 2026-12-07 (cycle 86) | 5.0 scan: Today/home dashboards (Whoop, Oura, MacroFactor, Apple Fitness, Gentler Streak, MyFitnessPal) | Score dials with time-of-day guidance (Whoop 2025, Oura Oct 2025); user-editable dashboard cards (MacroFactor, Apple; MFP Premium only); rest-aware streaks (Gentler Streak); warning: MFP April 2026 Today redesign buried the diary. Hevy/Fitbod/Cronometer/Bevel not covered in depth | XP-007..009 |
 | 2026-12-07 (cycle 87) | New platform capabilities: iOS 27/watchOS 27 (WWDC26), Android 16-18, Wear OS 7, Health Connect 1.1/1.2, Expo SDK 58, RN 0.89, web View Transitions | Verified first-party: Apple PCC server model free to developers (application under 2M downloads), on-device image input with Vision tools, App Intents entity schemas, Declared Age Range obligations, HealthKit menopausal state; HC Training Plans and new device types, Android 18 direct permission intent, Live Updates (Wear OS 7 mirrors), Play Age Signals (Brazil first), SDK 58 R8 default and alarm notifications. Unverified: medical-device disclosure details, GymKit on iPhone, Visual Intelligence nutrition rating, Gentler Streak Siri. No iOS 27 adoption news for Hevy/Strong/MacroFactor; SDK 59 notes not published | PC-101..PC-120 |
+| 2026-12-07 (cycle 90) | Training loggers third pass: first-party pricing (App Store listings), Hevy API/MCP, watch apps, H2 2026 changelogs (Strong, Gravl, Boostcamp, Liftosaur, JEFIT, Alpha Progression), GitHub issues | Verified pricing for Hevy/Strong/Fitbod/JEFIT; Hevy MCP free with write tools; JEFIT Claude/ChatGPT connectors; social added by Boostcamp/Liftosaur/Gravl; Strong stores workout time zone; Fitbod watch timer pauses when dimmed (S). Pains: unilateral/per-hand load, assisted sets breaking importers, warm-up defaults, superset plate math, drop/myo blocks. Reddit still blocked. | TL-129..TL-145; TL-128 done; SP-003 source note corrected |

@@ -157,3 +157,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - 5.0 scan (live logging UX): XP-010 ghost values + progression hint (P1), XP-011 mark set done from Live Activity/notification (P1), XP-012 swap scope + pinned note, XP-013 live muscle heatmap.
 - Checks green (shared 255, mobile 33, i18n 40; typecheck, lint). Playwright flow (start, add 2 exercises, log, complete, menu, move down) at 390/1440 in both themes, no page errors.
 - Next: cycle 90 research (training loggers); then XP-003 part 2 (drag to reorder, undo toast) or XP-010.
+
+## Cycle 90 (research, training loggers third pass)
+- Resumed after the cycle 90 start commit (clean tree); no code this cycle. Three competitor-researcher agents in parallel: first-party pricing/API/watch, H2 2026 changelogs, Reddit/GitHub pain points (Reddit still blocked; GitHub issues and App Store version histories read directly).
+- Verified pricing from App Store listings (Hevy, Strong, Fitbod, JEFIT); Strong free tier caps 3 routines. Hevy's MCP connector for ChatGPT/Claude is free with write tools (SP-003 rationale corrected); JEFIT shipped Claude and ChatGPT connectors.
+- Trends: social added by Boostcamp, Liftosaur, Gravl; Gravl explains target weights and uses per-gym weight steps; Strong stores workout time zones and has a rest Live Activity; Boostcamp shipped a watch app.
+- Pain points: unilateral/per-hand load, assisted sets breaking importers, warm-up defaults, superset plate math, drop/myo-rep blocks.
+- Added TL-129..TL-145 (P1: TL-131 load model, TL-132 assisted/weighted bodyweight); COMPETITORS.md matrix, pricing and log updated; TL-128 done.
+- Next: cycle 91 build (XP-003 part 2 or XP-010); cycle 93 research (nutrition).
