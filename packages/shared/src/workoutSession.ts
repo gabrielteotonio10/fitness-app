@@ -131,6 +131,26 @@ export function removeSet(s: WorkoutSession, exerciseEntryId: string, setId: str
   return mapExercise(s, exerciseEntryId, (e) => ({ ...e, sets: e.sets.filter((x) => x.id !== setId) }));
 }
 
+/**
+ * Puts a set back at `index` (clamped), used to undo a removal. Re-inserting a set whose id is
+ * already present returns the session unchanged, so a double undo cannot duplicate a set.
+ */
+export function insertSet(
+  s: WorkoutSession,
+  exerciseEntryId: string,
+  set: SessionSet,
+  index: number,
+): WorkoutSession {
+  assertOpen(s);
+  assertKnown(s, exerciseEntryId);
+  const entry = s.exercises.find((e) => e.id === exerciseEntryId);
+  if (!entry || entry.sets.some((x) => x.id === set.id)) return s;
+  return mapExercise(s, exerciseEntryId, (e) => {
+    const at = Math.max(0, Math.min(Number.isFinite(index) ? Math.trunc(index) : e.sets.length, e.sets.length));
+    return { ...e, sets: [...e.sets.slice(0, at), set, ...e.sets.slice(at)] };
+  });
+}
+
 /** Marks a set done (needs reps >= 1) at `at`; completing again keeps the first timestamp. */
 export function completeSet(
   s: WorkoutSession,
