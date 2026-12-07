@@ -291,3 +291,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 58 (build, 2026-12-07)
 - T-004 part 2: pure workoutSession.ts in packages/shared (immutable add/update/complete/remove set transitions, prefill from previous set, rest countdown, finish drops unfinished sets, summary), 8 tests.
 - Checks green (shared: typecheck, lint, 143 tests). Next: workout tables + logging UI using it, or consent table.
+
+## Cycle 59 (build, 2026-12-07)
+- T-004 part 3: pure workoutDraft.ts in packages/shared (versioned zod serialize/parse, null on corrupt, wrong version or finished session), 4 tests.
+- Checks green (shared: typecheck, lint, 147 tests). Next: cycle 60 research; then logging UI wiring drafts into localPrefs.

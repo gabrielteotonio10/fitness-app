@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: an in-progress workout can now be saved safely and restored if the app is closed, with protection against damaged data; no screen yet.
+
 - Behind the scenes: live workout logic is ready (add sets prefilled from your last set, mark them done, rest countdown, finish and summary); no screen yet.
 
 - Exercise library clean-up: a muscle is no longer listed as both main and supporting muscle in nine exercises, and automatic quality checks now guard the library.
