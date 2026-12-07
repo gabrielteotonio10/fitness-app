@@ -87,3 +87,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Findings: readiness scores are opaque and unvalidated, recovery is paywalled everywhere; smart-scale body fat is unreliable vs DEXA; Health Connect duplicates and SDNN vs RMSSD differences.
 - Added R-001..R-013 to the backlog, matrix rows and research log in COMPETITORS.md. No code changed.
 - Next: cycle 13 audit area 2 (UX, Playwright check A-007); next research focus Brazil and LatAm.
+
+## Cycle 13 (build, 2026-12-06)
+
+- Cycle table says N=13 is Build (the earlier note calling it an audit was wrong; audits are N%6==3: 15, 21...).
+- A-007 done: web export served locally and checked with Playwright at 390x844, dark (emulated colour scheme) and light. Both themes look right. Tip: call browser_emulate_media BEFORE the screenshot; the default is light.
+- Found a layout nit (stepper wraps unevenly), logged as A-008. Toast/Sheet (F-005) not started; cycle ended early on purpose.
