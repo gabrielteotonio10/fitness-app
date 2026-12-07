@@ -6,3 +6,4 @@ export * from "./consent";
 export * from "./bodySummary";
 export * from "./sync";
 export * from "./exercises";
+export * from "./strength";

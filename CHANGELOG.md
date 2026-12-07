@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: strength maths is ready (estimated one-rep max, training volume, and personal-record detection that ignores warm-ups); no screen yet.
+
 - Behind the scenes: the weight trend maths is ready (smoothed trend, a range instead of a single number, weekly change, and a clear "not enough data" state); no screen yet.
 
 - Behind the scenes: the privacy consent rules are ready (separate opt-ins for health data, AI and analytics, revocable, with an age check); no screen yet.

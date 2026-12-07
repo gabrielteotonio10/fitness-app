@@ -263,3 +263,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 52 (build, 2026-12-07)
 - B-002 part 1 / R-002 core: pure weightTrend in packages/shared (time-aware EMA, uncertainty band with noise floor, weekly rate only with 7+ day span, insufficient_data under 3 entries in 14 days), 11 tests.
 - Checks green (shared: typecheck, lint, 101 tests). Next: weight log storage + UI, SEC-001 consent table; cycle 54 research (Brazil and LatAm).
+
+## Cycle 53 (build, 2026-12-07)
+- T-004 part 1: pure strength.ts in packages/shared (Epley/Brzycki e1RM, volume load, ExerciseBests fold, PR detection: weight, e1RM, reps at weight, set volume; warm-ups and baseline sets never count; e1RM ignored above 12 reps), 15 tests.
+- Checks green (shared: typecheck, lint, 116 tests). Next: cycle 54 research (Brazil and LatAm); then workout tables + logging UI.
