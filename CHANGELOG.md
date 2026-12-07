@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Performance: the exercise picker now loads a small name index instead of the full exercise library, so the Train tab opens faster and uses less memory.
+
 - Performance: typing weights and reps in a workout is smoother because saves are batched (and still flushed when you finish a set or leave the app), and the rest timer stops ticking when it ends.
 
 - Training: the Train tab now lets you start a workout, add exercises, log weight and reps for each set and finish with a summary. Your workout is saved on the device after every change.

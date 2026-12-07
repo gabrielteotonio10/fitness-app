@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import seedJson from "../../data/exercises.seed.json";
+import indexJson from "../../data/exercises.index.json";
 import { collectExerciseCredits } from "./credits";
 import { parseExerciseSeed } from "./schema";
 import { buildExerciseIndex, normalizeText, searchExercises } from "./search";
@@ -49,5 +50,25 @@ describe("collectExerciseCredits", () => {
     expect(credits.length).toBeGreaterThan(0);
     expect(credits.reduce((n, c) => n + c.count, 0)).toBe(seed.length);
     expect(credits.every((c) => c.licence.length > 0)).toBe(true);
+  });
+});
+
+describe("slim exercise index", () => {
+  it("matches the full seed (regenerate with scripts/build-exercise-index.mjs)", () => {
+    const slim = seed.map((e) => ({
+      id: e.id,
+      name: e.name,
+      equipment: e.equipment,
+      primaryMuscles: e.primaryMuscles,
+      secondaryMuscles: e.secondaryMuscles,
+    }));
+    expect(indexJson).toEqual(slim);
+  });
+
+  it("searches the same as the full index", () => {
+    const slimIndex = buildExerciseIndex(indexJson as typeof seed);
+    expect(searchExercises(slimIndex, "bench", {}, 10).map((e) => e.id)).toEqual(
+      searchExercises(index, "bench", {}, 10).map((e) => e.id),
+    );
   });
 });

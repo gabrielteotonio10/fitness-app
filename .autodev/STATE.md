@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 81 (audit, performance)
+- **Cycle**: 82 (build, PERF-001)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 81 done)
+- **Current task**: none (cycle 82 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -77,3 +77,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 79 shipped the Train tab logging UI (features/training). Cycle 80 build: rest timer UI + previous performance inline, or consent table. Cycle 81 audit area 3 (performance; note the 950 KB exercise seed chunk).
 - Cycle 80 shipped RestTimer (T-004 part 5). Cycle 81 audit area 3 (performance). Previous performance inline needs workout tables.
 - Cycle 81 audit area 3 done (PERF-001..004; debounced draft writes shipped). Cycle 82 build: PERF-001 or consent table. Cycle 84 research.
+- Cycle 82 shipped PERF-001 (slim exercise index). Cycle 83 audit? no: 83 is audit area 4 (security, N%6==3 -> cycle 87 per rotation note); build next: consent table or PERF-002. Cycle 84 research (store reviews/forums).

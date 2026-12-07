@@ -11,7 +11,6 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [ux] UX-002: Desktop: side rail is 360 px wide and the 720 px content column is not centred in the remaining space (header band ends at content width); narrow rail to ~240 px or give it a collapsed icon mode. (audit cycle 75)
 - [ ] [P2] [ux] UX-003: Empty states (Today, Train, Nutrition) have no primary action; add a call-to-action button per empty state once the features exist. Bottom tab label font size 10-11 px is small; check at large dynamic type. (audit cycle 75)
 - [ ] [P3] [ux] UX-004: Selection lists (Sex, Activity level, Language) show only a check mark; add radio semantics visuals and a descriptive subtitle for activity levels. (audit cycle 75)
-- [ ] [P1] [perf] PERF-001: Exercise seed (1.07 MB JSON, 952 KB web train chunk) is zod-parsed synchronously on first use. Generate a slim index (id, name, tokens, ~70 KB) at build time, lazy `import()` it, load full records (instructions) only on the detail screen, warm on Train mount. (audit cycle 81)
 - [ ] [P2] [perf] PERF-002: Extract a memoised ExerciseCard on the Train tab (SetRow is memoised already); `useDeferredValue` + `useMemo` for picker search; Intl.Collator and empty-query fast path in `packages/shared/src/exercises/search.ts`; FlashList for picker and history. (audit cycle 81)
 - [ ] [P2] [perf] PERF-003: Break down the 1.13 MB web `entry` chunk (source-map-explorer); check Reanimated/worklets on web. Delete stale `apps/mobile/dist`. (audit cycle 81)
 - [ ] [P3] [perf] PERF-004: When sync outbox lands, batch set mutations instead of sending the full session per edit. (audit cycle 81)
@@ -407,6 +406,7 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 
 ## Done
 
+- [x] [P1] [perf] PERF-001: Exercise seed (1.07 MB JSON, 952 KB web train chunk) is zod-parsed synchronously on first use. Generate a slim index (id, name, tokens, ~70 KB) at build time, lazy `import()` it, load full records (instructions) only on the detail screen, warm on Train mount. (audit cycle 81) Done cycle 82: slim `exercises.index.json` (136 KB, `scripts/build-exercise-index.mjs`, staleness test) replaces the full seed on the Train tab, warmed on mount. Full records for the detail screen still to wire.
 (Move finished items here with the commit hash.)
 
 - [x] [P1] [infra] F-001: Monorepo with pnpm workspaces + Turborepo, apps/ and packages/ layout, `.editorconfig`, root scripts, Node/pnpm pinned. Acceptance: `pnpm install` and `pnpm turbo run typecheck lint test` work on Windows. (ADR-0002) Done cycle 2 (TS ~6.0.3 because typescript-eslint supports <6.1; Vitest 5, ESLint 10, Turbo 2.11).

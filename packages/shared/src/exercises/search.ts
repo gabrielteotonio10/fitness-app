@@ -1,5 +1,8 @@
 import type { Equipment, ExerciseSeed, Muscle } from "./schema";
 
+/** The fields search needs; a full seed record satisfies it, so a slim index can stand in. */
+export type ExerciseSummary = Pick<ExerciseSeed, "id" | "name" | "equipment" | "primaryMuscles" | "secondaryMuscles">;
+
 /** Lowercases, strips diacritics and punctuation so "Supino Inclinado" matches "supino inclinado". */
 export function normalizeText(input: string): string {
   return input
@@ -16,23 +19,23 @@ export interface ExerciseFilters {
   equipment?: Equipment;
 }
 
-export interface ExerciseIndexEntry {
-  exercise: ExerciseSeed;
+export interface ExerciseIndexEntry<T extends ExerciseSummary = ExerciseSummary> {
+  exercise: T;
   name: string;
   tokens: string[];
 }
 
-export type ExerciseIndex = readonly ExerciseIndexEntry[];
+export type ExerciseIndex<T extends ExerciseSummary = ExerciseSummary> = readonly ExerciseIndexEntry<T>[];
 
 /** Precomputes normalized names once so each keystroke only scans the index. */
-export function buildExerciseIndex(exercises: readonly ExerciseSeed[]): ExerciseIndex {
+export function buildExerciseIndex<T extends ExerciseSummary>(exercises: readonly T[]): ExerciseIndex<T> {
   return exercises.map((exercise) => {
     const name = normalizeText(exercise.name);
     return { exercise, name, tokens: name.split(" ").filter(Boolean) };
   });
 }
 
-function scoreEntry(entry: ExerciseIndexEntry, query: string, queryTokens: string[]): number {
+function scoreEntry(entry: ExerciseIndexEntry<ExerciseSummary>, query: string, queryTokens: string[]): number {
   if (entry.name === query) return 100;
   // Every query token must prefix some name token, otherwise no match.
   for (const q of queryTokens) {
@@ -51,15 +54,15 @@ function scoreEntry(entry: ExerciseIndexEntry, query: string, queryTokens: strin
  * optional muscle/equipment filters. Results are ranked, ties broken alphabetically.
  * An empty query returns all filtered exercises alphabetically.
  */
-export function searchExercises(
-  index: ExerciseIndex,
+export function searchExercises<T extends ExerciseSummary>(
+  index: ExerciseIndex<T>,
   query: string,
   filters: ExerciseFilters = {},
   limit = 50,
-): ExerciseSeed[] {
+): T[] {
   const q = normalizeText(query);
   const queryTokens = q.split(" ").filter(Boolean);
-  const scored: { entry: ExerciseIndexEntry; score: number }[] = [];
+  const scored: { entry: ExerciseIndexEntry<T>; score: number }[] = [];
   for (const entry of index) {
     const e = entry.exercise;
     if (filters.equipment && e.equipment !== filters.equipment) continue;

@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, Text } from "react-native";
 import { formatMass, formatNumber } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
-import { exerciseName, findExercises } from "@/features/training/exerciseCatalog";
+import { exerciseName, findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
 import { RestTimer } from "@/features/training/RestTimer";
 import { SetRow } from "@/features/training/SetRow";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
@@ -30,6 +30,9 @@ export default function Screen() {
   const { active, finished } = useWorkoutState();
   const [picker, setPicker] = useState(false);
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    warmExerciseCatalog();
+  }, []);
 
   const container = { backgroundColor: colors.background };
   const content = { padding: spacing.md, gap: spacing.md };

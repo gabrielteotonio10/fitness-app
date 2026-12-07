@@ -394,3 +394,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - performance-auditor measured web bundle 3.3 MB (entry 1.13 MB, train chunk 952 KB = exercise seed) and found sync seed parse, per-keystroke draft writes, no memo on SetRow, rest timer ticking after end.
 - Fixed: debounced draft persistence (400 ms, flush on every other transition and on app background, new test), memo SetRow, RestTimer interval stops when finished. Mobile typecheck, lint, tests green.
 - Queued PERF-001..004. Next: cycle 82 build (PERF-001 is a good P1 pick), cycle 84 research (store reviews/forums).
+
+## Cycle 82 (build, perf)
+- PERF-001: generated slim exercise index (880 entries, 136 KB) via scripts/build-exercise-index.mjs; search made generic over ExerciseSummary; Train catalog loads slim index lazily and warms on mount; test guards staleness.
+- Shared and mobile typecheck, lint, tests green. Follow-up: load full records on the exercise detail screen; PERF-002.
