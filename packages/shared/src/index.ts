@@ -13,3 +13,4 @@ export * from "./workoutSession";
 export * from "./workoutDraft";
 export * from "./plates";
 export * from "./progression";
+export * from "./trainingAnalytics";

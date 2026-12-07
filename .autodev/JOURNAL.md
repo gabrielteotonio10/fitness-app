@@ -313,3 +313,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Added eas.json, iOS privacy manifest and version fields in app.json, store listing text for en, pt-BR, es with a node test for App Store and Play length limits.
 - Wrote docs/release/STORE_READINESS.md with remaining gaps (icons, splash, screenshots, policy URLs, labels); owner needs added to NEEDS_HUMAN.
 - Node script tests green (9). Next: cycle 64 build.
+
+## Cycle 64 (build, 2026-12-07)
+- T-013 part 1: pure trainingAnalytics.ts in packages/shared (fractional sets per muscle by week, e1RM trend, weekly consistency with non-shaming in-progress week), 7 tests.
+- Checks green (shared: typecheck, lint, 180 tests). Next: cycle 65 build (workout tables + logging UI); cycle 66 research (nutrition).
