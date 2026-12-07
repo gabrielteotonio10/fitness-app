@@ -85,13 +85,20 @@ export class OutboxSyncEngine implements SyncEngine {
 
   private async pull(table: string, policy: MergePolicy): Promise<number> {
     const { local, remote } = this.opts;
-    const { rows, cursor } = await remote.pull(table, local.getCursor(table));
-    for (const incoming of rows) {
-      const existing = local.get(table, incoming.id);
-      const winner = mergeRow(policy, existing, incoming);
-      if (winner !== existing) local.applyRemote(winner);
+    let total = 0;
+    for (;;) {
+      const before = local.getCursor(table);
+      const { rows, cursor, hasMore } = await remote.pull(table, before);
+      for (const incoming of rows) {
+        const existing = local.get(table, incoming.id);
+        const winner = mergeRow(policy, existing, incoming);
+        if (winner !== existing) local.applyRemote(winner);
+      }
+      // The cursor is saved page by page, so an interrupted pull resumes where it stopped.
+      local.setCursor(table, cursor);
+      total += rows.length;
+      // A server that says "more" without moving the cursor would loop forever.
+      if (!hasMore || cursor === before) return total;
     }
-    local.setCursor(table, cursor);
-    return rows.length;
   }
 }

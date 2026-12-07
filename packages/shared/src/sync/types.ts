@@ -27,6 +27,8 @@ export interface PullResult {
   readonly rows: readonly SyncRow[];
   /** Opaque cursor to send on the next pull; unchanged when `rows` is empty. */
   readonly cursor: string;
+  /** True when more changes remain after `cursor`; the engine keeps pulling until false. */
+  readonly hasMore: boolean;
 }
 
 /** Server side. `push` must be idempotent: re-sending the same rows changes nothing. */

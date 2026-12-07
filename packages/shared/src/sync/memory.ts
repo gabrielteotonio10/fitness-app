@@ -48,7 +48,11 @@ export class MemoryRemote implements RemoteAdapter {
   /** When set, the next call rejects with this error (simulates a dropped connection). */
   failNext: Error | null = null;
 
-  constructor(private readonly policies: Readonly<Record<string, MergePolicy>>) {}
+  constructor(
+    private readonly policies: Readonly<Record<string, MergePolicy>>,
+    /** Maximum rows per pull page; unlimited when omitted. */
+    private readonly pageSize: number = Number.POSITIVE_INFINITY,
+  ) {}
 
   private policy(table: string): MergePolicy {
     return this.policies[table] ?? "last-writer-wins";
@@ -84,13 +88,15 @@ export class MemoryRemote implements RemoteAdapter {
       return Promise.reject(e instanceof Error ? e : new Error(String(e)));
     }
     const after = cursor === null ? 0 : Number(cursor);
-    const changed = [...this.rows.values()]
+    const all = [...this.rows.values()]
       .filter((e) => e.row.table === table && e.seq > after)
       .sort((x, y) => x.seq - y.seq);
+    const changed = all.slice(0, this.pageSize);
     const last = changed[changed.length - 1];
     return Promise.resolve({
       rows: changed.map((e) => e.row),
       cursor: last ? String(last.seq) : (cursor ?? "0"),
+      hasMore: all.length > changed.length,
     });
   }
 }

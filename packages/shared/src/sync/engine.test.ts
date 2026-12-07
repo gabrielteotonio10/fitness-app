@@ -203,4 +203,48 @@ describe("OutboxSyncEngine", () => {
     await other.engine.sync();
     expect(["s0", "s1", "s2", "s3"].every((id) => other.local.get("sets", id))).toBe(true);
   });
+
+  it("pages through a backlog larger than the remote page size", async () => {
+    const remote = new MemoryRemote(tables, 3);
+    const src = device("phone", remote, "2026-03-01T10:00:00Z");
+    for (let i = 0; i < 10; i++) src.engine.save("sets", `s${i}`, { reps: i });
+    await src.engine.sync();
+    const other = device("watch", remote, "2026-03-01T11:00:00Z");
+    const report = await other.engine.sync();
+    expect(report.pulled).toBe(10);
+    for (let i = 0; i < 10; i++) expect(other.local.get("sets", `s${i}`)).toBeDefined();
+  });
+
+  it("keeps the cursor of finished pages when a later page fails, then resumes", async () => {
+    const remote = new MemoryRemote(tables, 2);
+    const src = device("phone", remote, "2026-03-02T10:00:00Z");
+    for (let i = 0; i < 5; i++) src.engine.save("sets", `s${i}`, { reps: i });
+    await src.engine.sync();
+    const other = device("watch", remote, "2026-03-02T11:00:00Z");
+    const realPull = remote.pull.bind(remote);
+    let calls = 0;
+    remote.pull = async (table, cursor) => {
+      calls += 1;
+      if (calls === 3) throw new Error("network dropped");
+      return realPull(table, cursor);
+    };
+    await expect(other.engine.sync()).rejects.toThrow("network dropped");
+    expect(other.local.getCursor("sets")).toBe("4");
+    remote.pull = realPull;
+    const report = await other.engine.sync();
+    expect(report.pulled).toBe(1);
+    expect(other.local.get("sets", "s4")).toBeDefined();
+  });
+
+  it("stops if a server claims more data without advancing the cursor", async () => {
+    const remote = new MemoryRemote(tables);
+    const other = device("watch", remote, "2026-03-03T11:00:00Z");
+    let calls = 0;
+    remote.pull = () => {
+      calls += 1;
+      return Promise.resolve({ rows: [], cursor: "0", hasMore: true });
+    };
+    await other.engine.sync();
+    expect(calls).toBeLessThanOrEqual(tables ? Object.keys(tables).length * 2 : 0);
+  });
 });

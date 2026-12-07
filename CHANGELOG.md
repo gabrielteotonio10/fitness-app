@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: syncing now handles large amounts of data in pages and can resume after a dropped connection.
+
 - Your language, unit system and energy unit are now remembered between launches on iPhone and Android, not only on web.
 
 - Behind the scenes: on-device storage for offline data is built and tested; a saved entry and its pending upload are written together so nothing is lost if the app closes (not connected to screens yet).

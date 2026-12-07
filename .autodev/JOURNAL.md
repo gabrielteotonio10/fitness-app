@@ -205,3 +205,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - qa-test-engineer audit (read-only). Added tests: delete-vs-edit convergence both orders, tombstone clearing, partial push failure resume, unit/number-parsing edge cases. All pass.
 - Backlog QA-101..106 (sync pull pagination is the notable production risk, clock skew needs an ADR).
 - Next: cycle 40 build.
+
+## Cycle 40 (build, 2026-12-07)
+- QA-101: PullResult gained hasMore; OutboxSyncEngine pulls page by page and saves the cursor each page (resumable, guards against a stuck cursor); MemoryRemote has a page size. 3 new tests, all green.
+- Next: QA-102 clock-skew ADR, F-007 RemoteAdapter; cycle 41 build.
