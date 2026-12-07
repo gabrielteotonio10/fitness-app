@@ -407,3 +407,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Owner note mid-cycle (richer, more professional app) plus PROMPT/CLAUDE changes: XP-001..006 added as P1, T-007b/c from the 5.0 competitor scan (Hevy exercise performance, JEFIT/Fitbod body map, live PR).
 - Checks green (shared, i18n, mobile); Playwright screenshots of the detail screen at 390/1440 in both themes look right. Next: cycle 86 build XP-002 + XP-001.
 
+## Cycle 86 (build, design + experience bar)
+- Resumed: the first cycle-86 session stopped after its start commit with a clean tree, so this session finished cycle 86 instead of starting 87.
+- XP-002 part 1: motion kit in ui/ (ProgressRing via react-native-svg + Reanimated animatedProps, AnimatedNumber count-up with final value for screen readers, PressableCard spring + haptic, haptics helper, pure motion.ts with tests, gallery entry). Reduce motion is respected everywhere.
+- XP-001 part 1: Today tab is a card dashboard (greeting/date, hero workout ring from shared trainingDay() with 15 tests, animated stat cards, 4 next-action cards, layout follows content width). today.* keys in en/pt-BR/es.
+- CH-010: react-hooks rules-of-hooks and exhaustive-deps as lint errors (codebase was clean). CH-011 queued for the compiler rules.
+- 5.0 scan (Today dashboards): XP-007 customisable cards, XP-008 three-domain rings with time-of-day action, XP-009 rest-aware streaks.
+- Checks green (shared 245, mobile 32, i18n 40 tests; typecheck, lint); Playwright screenshots at 390/1440 in both themes look right. Next: cycle 87 research, cycle 88 security audit.

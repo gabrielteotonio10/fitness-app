@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 86 (build, XP-002 motion kit + XP-001 Today dashboard)
+- **Cycle**: 86 (build, XP-002 motion kit + XP-001 Today dashboard; done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: XP-002 motion kit (AnimatedNumber, ProgressRing, press feedback, haptics) + XP-001 Today card dashboard (cycle 86)
+- **Current task**: (none)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -81,4 +81,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 80 shipped RestTimer (T-004 part 5). Cycle 81 audit area 3 (performance). Previous performance inline needs workout tables.
 - Cycle 81 audit area 3 done (PERF-001..004; debounced draft writes shipped). Cycle 82 build: PERF-001 or consent table. Cycle 84 research.
 - Cycle 82 shipped PERF-001 (slim exercise index). Cycle 83 audit? no: 83 is audit area 4 (security, N%6==3 -> cycle 87 per rotation note); build next: consent table or PERF-002. Cycle 84 research (store reviews/forums).
+- Cycle 86 (second session; the first session stopped right after the start commit with a clean tree, so this one resumed cycle 86 instead of incrementing) shipped the motion kit (ProgressRing, AnimatedNumber, PressableCard, haptics, motion.ts) and the Today card dashboard (XP-001/002 part 1), plus CH-010 react-hooks lint. New deps: react-native-svg 15.16, expo-haptics ~58.0.8 (native, check the macOS CI job), eslint-plugin-react-hooks 7.1. 5.0 scan added XP-007..009. Cycle 87 research (new platform capabilities); cycle 88 audit area 4 (security); next build: XP-003 Train polish or XP-002 part 2 (shimmer, apply PressableCard/haptics to Train).
 - Cycle 85 shipped T-007 part 1 (exercise detail screen, shared findAlternatives, Chip/Reveal primitives) and fixed the Train tab hooks-order bug. Owner note handled: XP-001..006 are P1 and go first. Cycle 86 build: XP-002 motion kit + XP-001 Today dashboard (owner acceptance), or CH-010 react-hooks lint (small, do alongside). Cycle 87 research; cycle 88 audit area 4.
