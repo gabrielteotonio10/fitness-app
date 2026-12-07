@@ -2,7 +2,7 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 54 (research, Brazil and LatAm)
+- **Cycle**: 55 (build, N-005 part 1)
 - **Phase**: 0 (Foundation), in progress
 - **Current task**: none (cycle 54 research done; cycle 53 done: strength.ts PR detection in shared; next: workout tables + logging UI, weight log UI, consent table)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
@@ -38,6 +38,6 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Cycle 55 build. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
+- Cycle 56 build (cycle 55 shipped nutritionTargets.ts). Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
 - Playwright visual check of themes, gallery, body tab and side rail has been pending since cycle 5 (sandbox denied serving the export). Backlog CH-003 tracks it; try `npx playwright` with a static server started in the same command.
 - Next audit: area 9 (data quality) in cycle 57; next research: cycle 60.
