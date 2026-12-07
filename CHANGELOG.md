@@ -5,8 +5,7 @@ from this file.
 
 ## Unreleased
 
-
-## Unreleased
+- The app now follows your phone language (English, Portuguese-Brazil, Spanish) and uses a dark premium theme with a matching light theme.
 
 - Project planning complete: product research, architecture decisions and a prioritised roadmap. No user-facing features yet.
 

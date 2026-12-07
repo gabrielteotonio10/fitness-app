@@ -1,0 +1,4 @@
+{
+  "tabs": { "today": "Hoje", "train": "Treino", "nutrition": "Nutrição", "body": "Corpo", "profile": "Perfil" },
+  "placeholder": { "comingSoon": "{{name}} chega em breve." }
+}

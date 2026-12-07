@@ -35,3 +35,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - `expo export --platform web` succeeds; checked at 390x844 with Playwright (light only; dark theme comes with F-005).
 - Temporary `src/i18n/strings.ts` key lookup avoids hard-coded UI text until F-006 replaces it.
 - Next: F-005 design tokens, F-006 i18n, F-016 CI check.
+
+## Cycle 5 (build, 2026-12-06)
+
+- F-005 part 1: `@kinelo/design-tokens` (dark/light colours, spacing, radii, type, motion) with WCAG contrast helpers and AA tests for both themes; mobile `useTheme` and themed tabs.
+- F-006 part 1: `@kinelo/i18n` (i18next, en/pt-BR/es, locale resolution, Intl-based number parsing so "1,5" works, unit conversions, key-parity and placeholder tests); mobile uses expo-localization; temporary strings lookup removed.
+- Web export succeeds; visual check skipped (serve denied by sandbox), see STATE.
+- Next: base components + gallery, locale switcher, F-016.

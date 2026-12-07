@@ -4,7 +4,7 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 5 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: F-005 (tokens package + contrast tests), F-006 (i18n package, number parsing, key parity test)
+- **Current task**: none (next: F-005 part 2 base components + gallery, F-006 locale switcher, F-016 verify CI)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -40,3 +40,5 @@ Machine-readable enough for the next session; keep it short and current.
 
 - Phase 0 remaining, in order: F-002 CI, F-003 secrets, F-004 app shell (Expo SDK 58, check Context7/docs), F-005 tokens, F-006 i18n. F-001 done; packages/shared exists with brand.ts. Cycle 3 is an Audit (area 1, accessibility) but there is little UI yet: audit what exists, then keep building.
 - Cycle 2 is a Build cycle (N=2); cycle 3 is an Audit cycle (area 1).
+
+- Cycle 5: Playwright visual check of the new themes NOT done (the sandbox denied serving the export in background). Do it next cycle: `expo export --platform web`, serve `dist`, screenshot dark and light at 390x844.

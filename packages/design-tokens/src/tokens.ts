@@ -1,0 +1,66 @@
+export interface ColorTheme {
+  background: string;
+  surface: string;
+  surfaceRaised: string;
+  border: string;
+  text: string;
+  textMuted: string;
+  accent: string;
+  onAccent: string;
+  success: string;
+  warning: string;
+  danger: string;
+}
+
+export const colors = {
+  dark: {
+    background: "#0B0C0F",
+    surface: "#14161B",
+    surfaceRaised: "#1D2027",
+    border: "#2C303A",
+    text: "#F4F5F7",
+    textMuted: "#A3A9B6",
+    accent: "#3DDC97",
+    onAccent: "#04130C",
+    success: "#4ADE80",
+    warning: "#FBBF24",
+    danger: "#FF6B6B",
+  },
+  light: {
+    background: "#F6F7F9",
+    surface: "#FFFFFF",
+    surfaceRaised: "#EEF0F4",
+    border: "#C9CED8",
+    text: "#101217",
+    textMuted: "#4A5160",
+    accent: "#0B7A4B",
+    onAccent: "#FFFFFF",
+    success: "#15803D",
+    warning: "#92580A",
+    danger: "#C62828",
+  },
+} as const satisfies Record<"dark" | "light", ColorTheme>;
+
+export type ThemeName = keyof typeof colors;
+
+/** 8-pt grid with a 4 half-step. */
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
+export const radii = { sm: 8, md: 12, lg: 20, pill: 999 } as const;
+
+export const typography = {
+  caption: { fontSize: 13, lineHeight: 18, fontWeight: "400" },
+  body: { fontSize: 16, lineHeight: 24, fontWeight: "400" },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: "700" },
+  display: { fontSize: 34, lineHeight: 40, fontWeight: "700" },
+  /** Large tabular numerals for weights and macros. */
+  numeric: { fontSize: 44, lineHeight: 48, fontWeight: "700", tabularNums: true },
+} as const;
+
+export const motion = {
+  durationFast: 120,
+  durationBase: 220,
+  spring: { damping: 18, stiffness: 220, mass: 1 },
+} as const;
+
+/** Minimum touch target (Apple HIG 44pt, Material 48dp: use the larger). */
+export const minTouchTarget = 48;
