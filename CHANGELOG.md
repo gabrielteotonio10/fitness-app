@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: the engine that will keep your data safe offline and sync it across devices is in place and tested (not connected to the app yet).
+
 - You can now choose metric or imperial units and calories or kilojoules in Profile; the body profile form and its results follow your choice.
 
 - Translation fixes: the BMI result reads naturally in every language, numbers in steppers follow the chosen language, and screen reader labels are translated.

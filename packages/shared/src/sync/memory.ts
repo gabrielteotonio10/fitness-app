@@ -1,0 +1,96 @@
+import { mergeRow } from "./merge";
+import type {
+  LocalStore,
+  MergePolicy,
+  OutboxEntry,
+  PullResult,
+  RemoteAdapter,
+  SyncRow,
+} from "./types";
+
+const key = (table: string, id: string): string => `${table}/${id}`;
+
+/** In-memory LocalStore used by tests and as the reference for the SQLite adapter. */
+export class MemoryLocalStore implements LocalStore {
+  private rows = new Map<string, SyncRow>();
+  private queue: OutboxEntry[] = [];
+  private nextSeq = 1;
+  private cursors = new Map<string, string>();
+
+  write(row: SyncRow): void {
+    this.rows.set(key(row.table, row.id), row);
+    this.queue.push({ seq: this.nextSeq++, row });
+  }
+  get(table: string, id: string): SyncRow | undefined {
+    return this.rows.get(key(table, id));
+  }
+  outbox(limit: number): readonly OutboxEntry[] {
+    return this.queue.slice(0, limit);
+  }
+  ackOutbox(throughSeq: number): void {
+    this.queue = this.queue.filter((e) => e.seq > throughSeq);
+  }
+  getCursor(table: string): string | null {
+    return this.cursors.get(table) ?? null;
+  }
+  setCursor(table: string, cursor: string): void {
+    this.cursors.set(table, cursor);
+  }
+  applyRemote(row: SyncRow): void {
+    this.rows.set(key(row.table, row.id), row);
+  }
+}
+
+/** In-memory server: applies the same merge policy and numbers changes for cursors. */
+export class MemoryRemote implements RemoteAdapter {
+  private rows = new Map<string, { row: SyncRow; seq: number }>();
+  private seq = 0;
+  /** When set, the next call rejects with this error (simulates a dropped connection). */
+  failNext: Error | null = null;
+
+  constructor(private readonly policies: Readonly<Record<string, MergePolicy>>) {}
+
+  private policy(table: string): MergePolicy {
+    return this.policies[table] ?? "last-writer-wins";
+  }
+
+  private maybeFail(): void {
+    if (this.failNext) {
+      const err = this.failNext;
+      this.failNext = null;
+      throw err;
+    }
+  }
+
+  push(rows: readonly SyncRow[]): Promise<void> {
+    try {
+      this.maybeFail();
+    } catch (e) {
+      return Promise.reject(e instanceof Error ? e : new Error(String(e)));
+    }
+    for (const row of rows) {
+      const k = key(row.table, row.id);
+      const current = this.rows.get(k);
+      const winner = mergeRow(this.policy(row.table), current?.row, row);
+      if (winner !== current?.row) this.rows.set(k, { row: winner, seq: ++this.seq });
+    }
+    return Promise.resolve();
+  }
+
+  pull(table: string, cursor: string | null): Promise<PullResult> {
+    try {
+      this.maybeFail();
+    } catch (e) {
+      return Promise.reject(e instanceof Error ? e : new Error(String(e)));
+    }
+    const after = cursor === null ? 0 : Number(cursor);
+    const changed = [...this.rows.values()]
+      .filter((e) => e.row.table === table && e.seq > after)
+      .sort((x, y) => x.seq - y.seq);
+    const last = changed[changed.length - 1];
+    return Promise.resolve({
+      rows: changed.map((e) => e.row),
+      cursor: last ? String(last.seq) : (cursor ?? "0"),
+    });
+  }
+}

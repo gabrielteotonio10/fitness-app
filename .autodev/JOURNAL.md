@@ -185,3 +185,5 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 34 (build, 2026-12-07)
 - I18N-001: i18n package gained UnitPreference, formatMass/Height/Volume/Energy (Intl unit style, kJ option) and input converters with tests; mobile unit store (web persistence only) and Units/Energy pickers on Profile.
 - Body form now has unit-aware labels, feet and inches fields in imperial, and energy shown in kcal or kJ; keys added in en, pt-BR, es. Checks green. Next: cycle 35 build; Playwright visual check still pending; cycle 39 audit area 6.
+
+- Cycle 35 (build): F-009 part 1, sync engine core in shared (ADR-0003), 11 tests. Follow-up: expo-sqlite adapter, Supabase RemoteAdapter after F-007.

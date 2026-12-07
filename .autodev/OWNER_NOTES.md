@@ -18,3 +18,7 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 
 ## Cycle 23 (build, 2026-12-06)
 - PF-002 done: useT hook (re-renders on language change) used in tabs layout, EmptyState, Toast. Checks green. Next: U-003 side rail, F-005 Sheet, Playwright check.
+
+## Cycle 35 (build, 2026-12-07)
+- F-009 part 1: pure sync core in packages/shared/src/sync (outbox engine, append-only and last-writer-wins merge, tombstones, in-memory adapters) with 11 simulated-device tests.
+- Checks green. Next: expo-sqlite LocalStore adapter; Playwright visual check still pending; cycle 39 audit area 6.
