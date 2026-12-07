@@ -218,3 +218,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents: changelogs/features and complaints/data quality. Sources thin (competitor blogs, no store or Reddit text); prices unverified.
 - Added NU-101..NU-116 (OFF ODbL separation, label OCR, calm mode, provenance chip, sanity checker, GLP-1 mode, photo calibration). Research-log row added.
 - No code changed. Next: cycle 43 build (F-007 RemoteAdapter or QA-103/104); cycle 45 audit area 7.
+
+## Cycle 43 (build, 2026-12-07)
+- QA-103: zod `syncRowSchema`/`parseSyncRow`; engine skips malformed pulled rows; property-style merge tests (commutative, idempotent, associative).
+- QA-104 part: `resilient` KeyValueStore now returns the session value after a failed durable write; regression test.
+- Checks green. Remaining QA-104: corrupt-JSON and reopen tests for SqliteLocalStore. Next: F-007 RemoteAdapter; cycle 45 audit area 7.

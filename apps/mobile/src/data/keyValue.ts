@@ -40,10 +40,13 @@ export function resilient(primary: KeyValueStore): KeyValueStore {
   const memory = new MemoryKeyValue();
   return {
     get(key) {
+      // A value set this session wins: the durable write may have failed, leaving a stale primary.
+      const local = memory.get(key);
+      if (local !== null) return local;
       try {
-        return primary.get(key) ?? memory.get(key);
+        return primary.get(key);
       } catch {
-        return memory.get(key);
+        return null;
       }
     },
     set(key, value) {

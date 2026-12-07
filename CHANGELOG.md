@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: syncing now ignores malformed data from the server instead of stopping, and a failed save of a setting no longer brings back the old value.
+
 - Planning: nutrition research refreshed the roadmap (label scanning, calm mode, food data provenance, medication mode); nothing to try yet.
 
 - Behind the scenes: a phone with a wrong clock can no longer overwrite your newer data when syncing.

@@ -1,4 +1,5 @@
 import { MAX_CLOCK_SKEW_MS, mergeRow } from "./merge";
+import { parseSyncRow } from "./schema";
 import type {
   LocalStore,
   MergePolicy,
@@ -89,7 +90,10 @@ export class OutboxSyncEngine implements SyncEngine {
     for (;;) {
       const before = local.getCursor(table);
       const { rows, cursor, hasMore } = await remote.pull(table, before);
-      for (const incoming of rows) {
+      for (const raw of rows) {
+        // Malformed server rows are skipped so one bad row cannot block the whole table.
+        const incoming = parseSyncRow(raw);
+        if (!incoming) continue;
         const existing = local.get(table, incoming.id);
         const winner = mergeRow(
           policy,

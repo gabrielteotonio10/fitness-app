@@ -46,3 +46,23 @@ describe("key-value stores", () => {
     expect(resilient(p).get("a")).toBe("primary");
   });
 });
+
+describe("resilient staleness", () => {
+  it("prefers the session value when a durable write failed", () => {
+    const store = new Map<string, string>([["a", "old"]]);
+    let failWrites = true;
+    const primary = {
+      get: (k: string) => store.get(k) ?? null,
+      set: (k: string, v: string) => {
+        if (failWrites) throw new Error("disk full");
+        store.set(k, v);
+      },
+    };
+    const kv = resilient(primary);
+    expect(kv.get("a")).toBe("old");
+    kv.set("a", "new");
+    expect(kv.get("a")).toBe("new");
+    failWrites = false;
+    expect(resilient(primary).get("a")).toBe("old");
+  });
+});
