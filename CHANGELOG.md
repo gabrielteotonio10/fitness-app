@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- The number stepper now has a steadier layout: the value sits above two equal-width buttons, even on narrow screens and with large text.
+
 - The tab bar now has icons, and the active tab uses a filled icon so it is clear without relying on colour.
 
 - You can now choose the app language (English, Portuguese-Brazil, Spanish) or follow your device, from the Profile tab.

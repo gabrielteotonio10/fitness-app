@@ -93,3 +93,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Cycle table says N=13 is Build (the earlier note calling it an audit was wrong; audits are N%6==3: 15, 21...).
 - A-007 done: web export served locally and checked with Playwright at 390x844, dark (emulated colour scheme) and light. Both themes look right. Tip: call browser_emulate_media BEFORE the screenshot; the default is light.
 - Found a layout nit (stepper wraps unevenly), logged as A-008. Toast/Sheet (F-005) not started; cycle ended early on purpose.
+
+## Cycle 14 (build, 2026-12-06)
+- A-008 done: NumericStepper now shows the value on top and two equal-width buttons below, so layout is stable at 390px and large font scales.
+- Typecheck, lint, tests green. Playwright check of the new layout not done; do it in cycle 15 (UX audit).
+- Toast/Sheet (F-005) still open; cycle kept short on purpose.

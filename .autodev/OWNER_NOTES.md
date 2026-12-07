@@ -11,3 +11,7 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 
 ## Handled
 
+
+## Cycle 14 (build, 2026-12-06)
+
+- A-008: NumericStepper layout made stable (value above two equal buttons). Checks green; visual re-check queued for cycle 15.

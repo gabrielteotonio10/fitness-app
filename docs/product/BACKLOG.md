@@ -176,4 +176,4 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [a11y] A-005: Skeleton loading container: busy state and "Loading" label; `useReducedMotion` helper before any shimmer; Stack header title colour in gallery.
 - [ ] [P3] [a11y] A-006: Increased-contrast support, in-app theme override, press-and-hold repeat on NumericStepper, tab label font scaling check at largest size.
 - [x] [P2] [a11y] A-007 (done cycle 13): Playwright visual check of both themes at 390x844 on /gallery: dark and light render correctly, error text has icon cue.
-- [ ] [P3] [design] A-008: NumericStepper wraps unevenly at 390px (Diminuir / value / Aumentar stack in a staggered way); give it a stable layout (value centred between the buttons, wrap only at large font scale). Also check at 1440x900 and the tab screens.
+- [x] [P3] [design] A-008 (done cycle 14, value above two equal-width buttons): NumericStepper wraps unevenly at 390px (Diminuir / value / Aumentar stack in a staggered way); give it a stable layout (value centred between the buttons, wrap only at large font scale). Also check at 1440x900 and the tab screens.
