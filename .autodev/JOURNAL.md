@@ -366,3 +366,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Added scripts/visual-check.mjs (CH-003): serves the web export in-process and screenshots 6 routes x phone/desktop x dark/light; playwright added as root devDependency.
 - Reviewed screenshots directly (no subagent): fixed clipped bottom tab labels and the saturated blue active rail item; UX-001..004 queued.
 - Mobile typecheck, lint, tests green. Next: cycle 76 build.
+
+## Cycle 76 (build, a11y)
+- A11Y-006 part 1: useDocumentLocale sets html lang and dir from the active locale on web. Mobile typecheck, lint, tests green; not browser-verified.
+- Next: cycle 77 build (workout tables/logging UI), cycle 78 research (Brazil/LatAm).

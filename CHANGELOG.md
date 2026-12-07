@@ -117,3 +117,5 @@ from this file.
 - Planning only: no user-facing changes. The roadmap gained items for reliable health-data sync, a sync status screen, free full data export and a safer mode for users who hide numbers.
 
 - Toasts: error messages stay visible longer, pause while hovered or focused, and are announced once by screen readers.
+
+- Web: the page language and text direction now follow the app language.

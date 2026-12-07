@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 75 (audit, UX)
+- **Cycle**: 76 (build, a11y)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 75 done)
+- **Current task**: none (cycle 76 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -67,3 +67,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 74 shipped A11Y-005 (TextField error announced once, describedby, inputMode/autoComplete; ListRow glyph hidden). Cycle 75 audit area 2 (UX). Cycle 76 build: workout tables/logging UI or A11Y-006.
 
 - Cycle 75 audit area 2 done (UX): visual-check script works (needs `npx playwright install chromium` once), tab bar label clipping and rail active colour fixed, UX-001..004 in backlog. Cycle 76 build: workout tables/logging UI or A11Y-006. Cycle 78 research (Brazil/LatAm).
+
+- Cycle 76 shipped html lang/dir (A11Y-006 part 1). Cycle 77 build: workout tables/logging UI or rest of A11Y-006. Cycle 78 research (Brazil/LatAm).
