@@ -4,12 +4,12 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 69 (audit, accessibility)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 69 audit area 1 (accessibility): run auditor, fix findings
+- **Current task**: none (cycle 69 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 1 (accessibility; cycle 69)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 2 (UX and visual; cycle 75)
 - **Next research focus**: health and wearables (cycle 72; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -53,3 +53,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 67 shipped nutritionDiary.ts (N-003/N-007 part 1). Cycle 68 build: workout tables + logging UI, consent table, or diary UI. Cycle 69 audit area 1 (accessibility).
 
 - Cycle 68 shipped recovery.ts (R-005/R-006/R-007 core). Cycle 69 audit area 1 (accessibility). Cycle 70 build: workout tables + logging UI, consent table, or diary UI.
+
+- Cycle 69 audit area 1 done: A11Y-001..008 in backlog (reduce motion and Sheet focus are P1). Cycle 70 build: A11Y-001/003 or workout tables/logging UI. Cycle 72 research (health and wearables).

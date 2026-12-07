@@ -27,13 +27,18 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.root}>
         <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("common.close")}
+          accessible={false}
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+          focusable={false}
           onPress={onClose}
           style={[StyleSheet.absoluteFill, { backgroundColor: SCRIM }]}
         />
         <View
           accessibilityViewIsModal
+          accessibilityRole="none"
+          role="dialog"
+          aria-modal
           accessibilityLabel={title}
           style={[
             styles.sheet,

@@ -35,7 +35,7 @@ function ButtonImpl({ label, onPress, variant = "primary", disabled = false, acc
           backgroundColor: bg,
           borderRadius: radii.md,
           borderWidth: 2,
-          borderColor: focused ? colors.focusRing : variant === "secondary" ? colors.border : "transparent",
+          borderColor: focused ? colors.focusRing : variant === "secondary" ? colors.borderStrong : "transparent",
           paddingHorizontal: spacing.lg,
           opacity: !disabled && pressed ? 0.85 : 1,
         },

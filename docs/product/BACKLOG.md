@@ -7,6 +7,14 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
+- [ ] [P1] [a11y] A11Y-001: Reduce motion: add `useReducedMotion` hook in `ui/`; Sheet uses animationType none/fade when on; gate `motion.spring` tokens. (audit cycle 69, WCAG 2.3.3)
+- [ ] [P1] [a11y] A11Y-002: Sheet focus management: move focus to title on open, restore to opener on close, Escape on web. (audit cycle 69, WCAG 2.4.3)
+- [ ] [P1] [a11y] A11Y-003: NumericStepper: drop adjustsFontSizeToFit, add adjustable role, accessibilityValue and increment/decrement actions; cap large numerals at ~1.3 via maxFontSizeMultiplier; Button vertical padding for large text; test at 200% in gallery. (audit cycle 69)
+- [ ] [P2] [a11y] A11Y-004: Toast: errors persist until dismissed (or >=10 s), pause timer on focus/hover, remove double live region/role alert. (audit cycle 69)
+- [ ] [P2] [a11y] A11Y-005: TextField error announced once (not hint + live region + announce); add accessibilityErrorMessage, aria-describedby, autoComplete/inputMode. Hide decorative glyphs with accessibilityElementsHidden/aria-hidden too (Toast, ListRow). (audit cycle 69)
+- [ ] [P2] [a11y] A11Y-006: Set `<html lang>`/`dir` from active locale on web; I18nManager RTL; Skeleton aria-busy with Loading label; high-contrast mode; tab labels at 200%; haptics opt-out. (audit cycle 69)
+- [ ] [P2] [a11y] A11Y-007: Requirements for upcoming UI: charts, muscle map and macro rings need text/table alternative and non-colour cues; rest timer needs live-region announcements and an extend control. (audit cycle 69)
+- [ ] [P3] [a11y] A11Y-008: Note: auditor line numbers were off (files are shorter than cited); re-verify each item against code before fixing. Visual check by Playwright still pending (CH-003).
 - [ ] [P2] [code-health] CH-001: Create `apps/mobile/src/features/<area>` folders (CLAUDE.md convention); screens in `app/` stay thin. `(tabs)/body.tsx` (141 lines) holds form state and logic: move to `features/body`. Shared modules consent, profile, exercises have no consumer in mobile yet; wire them as features land. (audit cycle 51)
 - [ ] [P2] [code-health] CH-002: Seed `exercises.seed.json` (880 records) must not be bundled in the JS entry: load lazily or import into SQLite on first run; measure bundle impact before wiring. (audit cycle 51)
 - [ ] [P2] [qa] CH-003: Playwright visual check pending since cycle 5 (themes, gallery, body tab, side rail at 1440/390). Make a script `scripts/visual-check.mjs` that exports web, serves it and screenshots in one process so the sandbox restriction on background servers does not matter. (audit cycle 51)

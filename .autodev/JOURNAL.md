@@ -334,3 +334,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 68 (build, 2026-12-07)
 - R-005/R-006/R-007 core: pure recovery.ts in packages/shared (7d vs 60d robust-z baselines, readiness with every input, weight and deviation, withheld under 14 baseline days, SDNN and RMSSD separate), 14 tests.
 - Checks green (shared: typecheck, lint, 221 tests). Next: cycle 69 audit area 1 (accessibility).
+
+## Cycle 69 (audit, accessibility, 2026-12-07)
+- accessibility-auditor reviewed tokens and ui primitives; contrast passes AA in both themes. Its cited line numbers were wrong, so claims were re-checked in code.
+- Fixed: Sheet scrim no longer a second Close stop, Sheet exposed as dialog, secondary Button uses borderStrong. Typecheck and lint green (mobile).
+- Added A11Y-001..008 to the backlog (reduce motion, focus management, stepper semantics are P1). Next: cycle 70 build.
