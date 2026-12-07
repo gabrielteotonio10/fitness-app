@@ -7,7 +7,28 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 
 ## New
 
-(write here)
+### 2026-12-07: Make the app far richer and more professional (HIGH PRIORITY, owner)
+
+The current app feels too simple and plain. Raise the bar so it is clearly better than every
+app in this niche (Hevy, Strong, Fitbod, MacroFactor, MyFitnessPal, Cronometer, Apple Fitness,
+Whoop, Oura). Turn this into P1 backlog items and work on them before lower-priority features:
+
+1. **More features**: keep adding the functionality competitors have (parity) and improve it.
+   Every cycle looks at what competitors ship and adds similar or better features.
+2. **Rich UI**: card-based layouts (hero cards, stat cards, progress rings, streak and PR
+   cards, insight cards, carousels), charts with interaction (scrub, tooltips, range switch),
+   sections with real hierarchy, illustrations and empty states with personality.
+3. **Animations and interactions**: spring transitions, shared-element transitions, animated
+   numbers and rings, skeleton shimmer, swipe actions, long-press menus, drag to reorder,
+   pull to refresh, haptics, confetti on PRs, set-completion feedback, celebratory moments.
+   Everything respects reduce motion.
+4. **Polish**: consistent spacing, typography and iconography; dark and light themes that look
+   premium; no placeholder-looking screens. Verify with screenshots (Playwright) every UI cycle.
+5. **Research constantly**: see PROMPT.md 5.0 (competitor scan every cycle).
+
+Acceptance: a first-time user opening the Today tab sees a lively, card-based dashboard with
+animated rings and clear next actions, not a plain list.
+
 
 ## Handled
 

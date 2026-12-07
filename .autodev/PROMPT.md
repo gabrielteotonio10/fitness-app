@@ -97,11 +97,30 @@ Let `N` be the new cycle number.
 |---|---|
 | `N == 1` | **Bootstrap**: research + architecture + full backlog (section 5.1) |
 | Open backlog items < 20 | **Research** (5.3), then build if the cycle still has room |
-| `N % 6 == 0` | **Research**: market and competitor intelligence (5.3) |
-| `N % 6 == 3` | **Audit**: next area in the audit rotation (5.4) |
+| `N % 3 == 0` | **Research**: market and competitor intelligence (5.3) |
+| `N % 6 == 4` | **Audit**: next area in the audit rotation (5.4) |
 | otherwise | **Build** (5.2) |
 
 ## 5. Execute
+
+### 5.0 Competitor scan and experience bar (every cycle that is not pure research)
+
+Before choosing the work, spend a small, bounded effort on this:
+
+1. Launch ONE `competitor-researcher` subagent (rotating focus, see 5.3) asking for the 3 best
+   recent features or UX patterns, with sources. Add the worthwhile ones to the backlog as
+   Parity or Leapfrog items, then pick work as usual.
+2. **Experience bar.** The product must look and feel better than every app in its niche, not
+   merely work. Each UI slice must include, where they apply: card-based layout with clear
+   hierarchy, meaningful animation (springs, shared transitions, animated numbers and rings,
+   skeleton shimmer), micro-interactions (haptics, swipe actions, long-press menus, drag to
+   reorder, pull to refresh), celebratory moments (PRs, streaks, goals), charts you can scrub,
+   and illustrated empty states. All of it respects reduce motion and stays accessible.
+3. Before committing UI work, take Playwright screenshots (390x844 and 1440x900, both themes)
+   and fix anything that looks plain, cramped or inconsistent. "Plain list of text rows" is a
+   defect: turn it into cards, rings, charts or visuals.
+4. Prefer fewer, polished screens over many bare ones. When a feature is functionally done but
+   looks basic, add a UX polish item to the backlog (P1) and do it soon.
 
 ### 5.1 Bootstrap (first cycle only)
 

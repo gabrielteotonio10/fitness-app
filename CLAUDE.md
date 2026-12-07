@@ -127,6 +127,15 @@ design system on phone, tablet and web; no new warnings.
   `i18n`, `a11y`, `design`).
 - Commit and push directly to `main`, only after the quality gates pass. Never force-push.
 
+## Experience bar (owner requirement)
+
+The app must feel better than every competitor in its niche (Hevy, Strong, Fitbod, MacroFactor,
+MyFitnessPal, Cronometer, Apple Fitness, Whoop, Oura). That means card-based dashboards with
+animated rings and numbers, interactive charts, spring and shared-element transitions, haptics,
+swipe actions, long-press menus, drag to reorder, celebratory moments (PRs, streaks, goals),
+illustrated empty states and consistent premium styling in both themes. Plain text lists are a
+defect. Competitor research runs every cycle (PROMPT.md 5.0); copy ideas, never assets.
+
 ## Design language (summary; details in the spec)
 
 Dark premium by default (light theme also fully supported): near-black layered surfaces, one
