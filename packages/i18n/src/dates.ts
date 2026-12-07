@@ -29,11 +29,13 @@ export function weekdayName(isoWeekday: number, locale: string, width: "narrow" 
   return new Intl.DateTimeFormat(locale, { weekday: width, timeZone: "UTC" }).format(d);
 }
 
-export type DurationStyle = "clock" | "units";
+export type DurationStyle = "clock" | "units" | "long";
 
 /**
  * Formats a duration in seconds. "clock" gives 0:45, 12:05 or 1:02:03 (used for timers);
- * "units" gives "1 h 2 min" / "45 s" through Intl unit formatting (used in summaries).
+ * "units" gives "1 h 2 min" / "45 s" through Intl unit formatting (used in summaries);
+ * "long" spells units out ("1 minute 30 seconds") for screen-reader labels, where "1:30"
+ * could be heard as a time of day.
  * Negative and non-finite input is clamped to 0; fractions are rounded down.
  */
 export function formatDuration(seconds: number, locale: string, style: DurationStyle = "units"): string {
@@ -47,8 +49,9 @@ export function formatDuration(seconds: number, locale: string, style: DurationS
     return h > 0 ? `${plain(h)}:${two(m)}:${two(s)}` : `${plain(m)}:${two(s)}`;
   }
   const unit = (value: number, u: "hour" | "minute" | "second") =>
-    new Intl.NumberFormat(locale, { style: "unit", unit: u, unitDisplay: "short" }).format(value);
+    new Intl.NumberFormat(locale, { style: "unit", unit: u, unitDisplay: style === "long" ? "long" : "short" }).format(value);
   if (h > 0) return m > 0 ? `${unit(h, "hour")} ${unit(m, "minute")}` : unit(h, "hour");
+  if (style === "long" && m > 0) return s > 0 ? `${unit(m, "minute")} ${unit(s, "second")}` : unit(m, "minute");
   if (m > 0) return s > 0 && m < 10 ? `${unit(m, "minute")} ${unit(s, "second")}` : unit(m, "minute");
   return unit(s, "second");
 }

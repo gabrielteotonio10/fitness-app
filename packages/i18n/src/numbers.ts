@@ -40,3 +40,9 @@ export function parseLocalizedNumber(input: string, locale: string): number | nu
 export function formatNumber(value: number, locale: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(locale, options).format(value);
 }
+
+/** "A, B and C" / "A, B e C" / "A, B y C" via Intl.ListFormat, with a comma join as fallback. */
+export function formatList(items: readonly string[], locale: string, type: "conjunction" | "unit" = "conjunction"): string {
+  if (typeof Intl.ListFormat !== "function") return items.join(", ");
+  return new Intl.ListFormat(locale, { style: "long", type }).format(items);
+}

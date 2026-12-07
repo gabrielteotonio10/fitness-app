@@ -4,7 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import ReanimatedSwipeable, { type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, type SharedValue } from "react-native-reanimated";
 import { minTouchTarget, motion } from "@kinelo/design-tokens";
-import { formatNumber, kgToLb, lbToKg, parseLocalizedNumber, type UnitSystem } from "@kinelo/i18n";
+import { formatNumber, kgToLb, lbToKg, massUnitLabel, parseLocalizedNumber, type UnitSystem } from "@kinelo/i18n";
 import type { SessionSet } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
 import { haptics } from "@/ui/haptics";
@@ -48,7 +48,8 @@ export const SetRow = memo(function SetRow({ entryId, set, index, system }: Prop
   const [reps, setReps] = useState(set.reps > 0 ? String(set.reps) : "");
   const [problem, setProblem] = useState(false);
   const done = set.completedAt !== undefined;
-  const unit = system === "imperial" ? "lb" : "kg";
+  // Spoken form ("quilogramas") so screen readers do not spell out "k g".
+  const unit = massUnitLabel(system, currentLocale(), "long");
   const n = index + 1;
   const scale = useSharedValue(1);
   const checkStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));

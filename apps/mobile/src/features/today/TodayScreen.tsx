@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useRouter, type Href } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { formatNumber, kgToLb, type UnitSystem } from "@kinelo/i18n";
+import { formatNumber, formatTrainingVolume } from "@kinelo/i18n";
 import { dayPeriod, startOfLocalDay, trainingDay } from "@kinelo/shared";
 import { currentLocale, useT, type StringKey } from "@/i18n";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
@@ -29,16 +29,6 @@ function useNow(ms: number, enabled: boolean): number {
   return now;
 }
 
-/** Training volume rounded to whole kg or lb (volume is a big number; decimals are noise). */
-function formatVolume(kg: number, system: UnitSystem, locale: string): string {
-  const imperial = system === "imperial";
-  return formatNumber(imperial ? kgToLb(kg) : kg, locale, {
-    style: "unit",
-    unit: imperial ? "pound" : "kilogram",
-    unitDisplay: "short",
-    maximumFractionDigits: 0,
-  });
-}
 
 const ACTIONS: readonly { key: "train" | "food" | "body" | "profile"; icon: IconName; href: Href }[] = [
   { key: "train", icon: "barbell", href: "/train" },
@@ -70,7 +60,7 @@ export function TodayScreen() {
 
   const fmtInt = (n: number) => formatNumber(Math.round(n), locale);
   const fmtPercent = (n: number) => formatNumber(n, locale, { style: "percent", maximumFractionDigits: 0 });
-  const fmtVolume = (n: number) => formatVolume(n, system, locale);
+  const fmtVolume = (n: number) => formatTrainingVolume(n, system, locale);
   const fmtMinutes = (n: number) =>
     formatNumber(Math.floor(n), locale, { style: "unit", unit: "minute", unitDisplay: "short" });
 
@@ -107,7 +97,7 @@ export function TodayScreen() {
           <Text style={[typography.body, { color: colors.textMuted }]}>
             {day.status === "idle"
               ? t("today.idleBody")
-              : t("today.setsOf", { done: fmtInt(day.completedSets), planned: fmtInt(day.plannedSets) })}
+              : t("today.setsOf", { count: day.plannedSets, done: fmtInt(day.completedSets), planned: fmtInt(day.plannedSets) })}
           </Text>
         </View>
       </View>
@@ -151,7 +141,7 @@ export function TodayScreen() {
                       style={[styles.stat, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md, gap: spacing.xs }]}
                     >
                       <Ionicons name={s.icon} size={20} color={colors.accent} />
-                      <AnimatedNumber value={s.value} format={s.format} numberOfLines={1} style={[typography.title, { color: colors.text }]} />
+                      <AnimatedNumber value={s.value} format={s.format} numberOfLines={1} adjustsFontSizeToFit style={[typography.title, { color: colors.text }]} />
                       <Text numberOfLines={1} style={[typography.caption, { color: colors.textMuted }]}>{t(s.key)}</Text>
                     </View>
                   </Reveal>

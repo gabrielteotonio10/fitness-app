@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { formatNumber } from "@kinelo/i18n";
+import { formatDuration, formatNumber } from "@kinelo/i18n";
 import { restRemainingSeconds, type WorkoutSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
 import { Button } from "@/ui/Button";
@@ -19,10 +19,7 @@ function latestCompletion(s: WorkoutSession): number | undefined {
   return latest;
 }
 
-function clock(seconds: number): string {
-  const locale = currentLocale();
-  return `${formatNumber(Math.floor(seconds / 60), locale)}:${formatNumber(seconds % 60, locale, { minimumIntegerDigits: 2 })}`;
-}
+const clock = (seconds: number) => formatDuration(seconds, currentLocale(), "clock");
 
 /**
  * Rest countdown shown after a set is completed. The countdown is derived from the session
@@ -51,12 +48,12 @@ export function RestTimer({ session }: { session: WorkoutSession }) {
 
   return (
     <Card>
-      <View accessibilityRole="timer" accessibilityLabel={t("workout.restTimer", { time: clock(remaining) })}>
+      <View accessibilityRole="timer" accessibilityLabel={t("workout.restTimer", { time: formatDuration(remaining, currentLocale(), "long") })}>
         <Text style={[typography.caption, { color: colors.textMuted }]}>{t("workout.rest")}</Text>
         <Text style={[typography.title, { color: colors.text, fontVariant: ["tabular-nums"] }]}>{clock(remaining)}</Text>
       </View>
       <Button
-        label={t("workout.restExtend", { seconds: REST_EXTEND_SECONDS })}
+        label={t("workout.restExtend", { value: formatNumber(REST_EXTEND_SECONDS, currentLocale(), { style: "unit", unit: "second", unitDisplay: "short" }) })}
         variant="secondary"
         onPress={() => setExtra({ key, seconds: extension + REST_EXTEND_SECONDS })}
       />

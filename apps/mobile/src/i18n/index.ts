@@ -10,7 +10,11 @@ type Paths<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Paths<T[K], `${P}${K}.`>;
 }[keyof T & string];
 
-export type StringKey = Paths<Messages>;
+type PluralSuffix = "_zero" | "_one" | "_two" | "_few" | "_many" | "_other";
+/** Plural keys (`setsOf_one`, `setsOf_other`) are called by their base name plus `count`. */
+type StripPlural<K extends string> = K extends `${infer B}${PluralSuffix}` ? B : K;
+
+export type StringKey = StripPlural<Paths<Messages>>;
 
 const STORAGE_KEY = "kinelo.localePreference";
 

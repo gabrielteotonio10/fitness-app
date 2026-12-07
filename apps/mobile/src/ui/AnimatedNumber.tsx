@@ -10,13 +10,15 @@ interface Props {
   durationMs?: number;
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
+  /** Shrink long values (e.g. "12.346 kg" in pt-BR) instead of truncating them. */
+  adjustsFontSizeToFit?: boolean;
 }
 
 /**
  * Number that counts up to `value` when it mounts or changes. Screen readers get only the final
  * value; under reduce motion the value is shown at once.
  */
-function AnimatedNumberImpl({ value, format, durationMs = 700, style, numberOfLines }: Props) {
+function AnimatedNumberImpl({ value, format, durationMs = 700, style, numberOfLines, adjustsFontSizeToFit }: Props) {
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(0);
   const shownRef = useRef(0);
@@ -42,7 +44,7 @@ function AnimatedNumberImpl({ value, format, durationMs = 700, style, numberOfLi
   }, [value, durationMs, reduced]);
 
   return (
-    <Text style={[{ fontVariant: ["tabular-nums"] }, style]} numberOfLines={numberOfLines} accessibilityLabel={format(value)}>
+    <Text style={[{ fontVariant: ["tabular-nums"] }, style]} numberOfLines={numberOfLines} adjustsFontSizeToFit={adjustsFontSizeToFit} minimumFontScale={adjustsFontSizeToFit ? 0.7 : undefined} accessibilityLabel={format(value)}>
       {format(shown)}
     </Text>
   );

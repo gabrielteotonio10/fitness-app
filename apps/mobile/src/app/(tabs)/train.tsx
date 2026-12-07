@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
-import { formatMass, formatNumber } from "@kinelo/i18n";
+import { formatDuration, formatNumber, formatTrainingVolume } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
 import { findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
@@ -18,11 +18,8 @@ import { TextField } from "@/ui/TextField";
 import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
-function formatDuration(seconds: number): string {
-  const locale = currentLocale();
-  const m = Math.floor(seconds / 60);
-  const s = formatNumber(seconds % 60, locale, { minimumIntegerDigits: 2 });
-  return `${formatNumber(m, locale)}:${s}`;
+function formatClock(seconds: number): string {
+  return formatDuration(seconds, currentLocale(), "clock");
 }
 
 export default function Screen() {
@@ -49,10 +46,10 @@ export default function Screen() {
       <ScrollView style={container} contentContainerStyle={content}>
         <Text style={[typography.title, { color: colors.text }]} accessibilityRole="header">{t("workout.summary")}</Text>
         <Card>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.duration", { value: formatDuration(s.durationSeconds) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.exercises", { count: formatNumber(s.exerciseCount, locale) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.sets", { count: formatNumber(s.completedSets, locale) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.volume", { value: formatMass(s.volumeKg, system, locale) })}</Text>
+          <Text style={[typography.body, { color: colors.text }]}>{t("workout.duration", { value: formatClock(s.durationSeconds) })}</Text>
+          <Text style={[typography.body, { color: colors.text }]}>{t("workout.exercises", { value: formatNumber(s.exerciseCount, locale) })}</Text>
+          <Text style={[typography.body, { color: colors.text }]}>{t("workout.sets", { value: formatNumber(s.completedSets, locale) })}</Text>
+          <Text style={[typography.body, { color: colors.text }]}>{t("workout.volume", { value: formatTrainingVolume(s.volumeKg, system, locale) })}</Text>
         </Card>
         <Button label={t("workout.dismiss")} onPress={() => workoutStore.dismissSummary()} />
       </ScrollView>

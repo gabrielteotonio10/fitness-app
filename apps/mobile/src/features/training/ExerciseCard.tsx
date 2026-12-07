@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { minTouchTarget } from "@kinelo/design-tokens";
-import { formatNumber, type UnitSystem } from "@kinelo/i18n";
+import { formatNumber, massUnitLabel, type UnitSystem } from "@kinelo/i18n";
 import type { SessionExercise } from "@kinelo/shared";
 import { currentLocale, useT, type StringKey } from "@/i18n";
 import { Button } from "@/ui/Button";
@@ -45,7 +45,7 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
   const summary = exerciseSummary(entry.exerciseId);
   const done = entry.sets.filter((s) => s.completedAt !== undefined).length;
   const total = entry.sets.length;
-  const unit = system === "imperial" ? "lb" : "kg";
+  const unit = massUnitLabel(system, locale);
   const chips = summary
     ? [
         ...summary.primaryMuscles.map((m) => ({ m, accent: true })),
@@ -127,7 +127,7 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
           progress={total === 0 ? 0 : done / total}
           size={48}
           stroke={5}
-          accessibilityLabel={t("workout.setsProgress", { done: formatNumber(done, locale), total: formatNumber(total, locale) })}
+          accessibilityLabel={t("workout.setsProgress", { count: total, done: formatNumber(done, locale), total: formatNumber(total, locale) })}
         >
           <Text style={[typography.caption, styles.ringText, { color: colors.text }]}>
             {`${formatNumber(done, locale)}/${formatNumber(total, locale)}`}
@@ -153,10 +153,10 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
 
       {total > 0 ? (
         <View style={[styles.columns, { gap: spacing.sm }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          <Text style={[typography.caption, styles.colText, { width: SET_BADGE_WIDTH, color: colors.textMuted }]}>{t("workout.setColumn")}</Text>
-          <Text style={[typography.caption, styles.colText, styles.flex, { color: colors.textMuted }]}>{unit}</Text>
-          <Text style={[typography.caption, styles.colText, styles.flex, { color: colors.textMuted }]}>{t("workout.reps")}</Text>
-          <Text style={[typography.caption, styles.colText, { width: SET_CHECK_WIDTH, color: colors.textMuted }]}>{t("workout.doneColumn")}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.caption, styles.colText, { width: SET_BADGE_WIDTH, color: colors.textMuted }]}>{t("workout.setColumn")}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.caption, styles.colText, styles.flex, { color: colors.textMuted }]}>{unit}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.caption, styles.colText, styles.flex, { color: colors.textMuted }]}>{t("workout.reps")}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.caption, styles.colText, { width: SET_CHECK_WIDTH, color: colors.textMuted }]}>{t("workout.doneColumn")}</Text>
         </View>
       ) : null}
       {entry.sets.map((set, i) => (

@@ -83,3 +83,16 @@ export function weightInputToKg(value: number, system: UnitSystem): number {
 export function heightInputToCm(system: UnitSystem, metricCm: number, feet: number, inches: number): number {
   return system === "imperial" ? inToCm(feet * 12 + inches) : metricCm;
 }
+
+/** Training volume (sum of load x reps) in whole kg or lb: decimals are noise at this scale. */
+export function formatTrainingVolume(kg: number, system: UnitSystem, locale: string): string {
+  return system === "imperial" ? unitFormat(kgToLb(kg), "pound", locale, 0) : unitFormat(kg, "kilogram", locale, 0);
+}
+
+/** Weight unit for a column header ("kg", "lb") and its spoken form ("quilogramas") for screen readers. */
+export function massUnitLabel(system: UnitSystem, locale: string, display: "short" | "long" = "short"): string {
+  const unit = system === "imperial" ? "pound" : "kilogram";
+  if (display === "short") return unitSymbol(unit, locale);
+  const parts = new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).formatToParts(2);
+  return parts.filter((p) => p.type === "unit").map((p) => p.value).join("").trim();
+}

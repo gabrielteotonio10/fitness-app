@@ -14,15 +14,18 @@ function get(o: unknown, path: string): string {
 }
 
 describe("translation resources", () => {
-  const base = keys(resources.en).sort();
+  // Plural categories differ by language (pt and es also have "many"), so compare base names.
+  const PLURAL = /_(zero|one|two|few|many|other)$/;
+  const baseNames = (l: (typeof SUPPORTED_LOCALES)[number]) => [...new Set(keys(resources[l]).map((k) => k.replace(PLURAL, "")))].sort();
   it.each(SUPPORTED_LOCALES)("%s has exactly the keys of en", (l) => {
-    expect(keys(resources[l]).sort()).toEqual(base);
+    expect(baseNames(l)).toEqual(baseNames("en"));
   });
   it.each(SUPPORTED_LOCALES)("%s keeps placeholders and has no empty values", (l) => {
-    for (const k of base) {
+    const enOther = (k: string) => (PLURAL.test(k) ? k.replace(PLURAL, "_other") : k);
+    for (const k of keys(resources[l])) {
       const v = get(resources[l], k);
       expect(v.trim(), `${l}:${k}`).not.toBe("");
-      expect(placeholders(v), `${l}:${k}`).toEqual(placeholders(get(resources.en, k)));
+      expect(placeholders(v), `${l}:${k}`).toEqual(placeholders(get(resources.en, enOther(k))));
     }
   });
   it("translates through i18next", () => {
@@ -152,5 +155,28 @@ describe("QA edge cases (cycle 39)", () => {
     for (const bad of ["", "abc", "1e3", "--1", "1,,5", "Infinity"]) {
       expect(parseLocalizedNumber(bad, "en")).toBeNull();
     }
+  });
+});
+
+import { formatList, formatTrainingVolume, massUnitLabel } from "./index";
+describe("cycle 94 i18n helpers", () => {
+  it("formats training volume in whole units", () => {
+    expect(formatTrainingVolume(12345.6, "metric", "pt-BR")).toBe("12.346 kg");
+    expect(formatTrainingVolume(1000, "imperial", "en")).toBe("2,205 lb");
+  });
+  it("gives short and spoken mass units", () => {
+    expect(massUnitLabel("metric", "en")).toBe("kg");
+    expect(massUnitLabel("imperial", "en")).toBe("lb");
+    expect(massUnitLabel("metric", "pt-BR", "long")).toBe("quilogramas");
+    expect(massUnitLabel("imperial", "es", "long")).toBe("libras");
+  });
+  it("joins lists per locale", () => {
+    expect(formatList(["A", "B", "C"], "en")).toBe("A, B, and C");
+    expect(formatList(["A", "B", "C"], "pt-BR")).toBe("A, B e C");
+    expect(formatList(["A", "B"], "es")).toBe("A y B");
+  });
+  it("selects plural forms by count", () => {
+    expect(createI18n("en").t("today.setsOf", { count: 1, done: "1", planned: "1" })).toBe("1 of 1 set done");
+    expect(createI18n("pt-BR").t("today.setsOf", { count: 4, done: "2", planned: "4" })).toBe("2 de 4 séries feitas");
   });
 });

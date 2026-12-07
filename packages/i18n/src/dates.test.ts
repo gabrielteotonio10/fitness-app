@@ -86,3 +86,11 @@ describe("plural parity", () => {
     }
   });
 });
+
+describe("long durations for screen readers", () => {
+  it("spells units out", () => {
+    expect(formatDuration(90, "en", "long")).toBe("1 minute 30 seconds");
+    expect(formatDuration(60, "pt-BR", "long")).toBe("1 minuto");
+    expect(formatDuration(5, "es", "long")).toBe("5 segundos");
+  });
+});
