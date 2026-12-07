@@ -58,7 +58,7 @@ jobs:
       - if: steps.has.outputs.ok == 'true'
         working-directory: apps/api
         run: |
-          uv sync
+          uv sync --locked
           uv run ruff check
           uv run pyright
           uv run pytest

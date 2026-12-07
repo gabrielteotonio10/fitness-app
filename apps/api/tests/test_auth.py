@@ -89,3 +89,32 @@ def test_me_rejects_alg_none(client: TestClient) -> None:
     claims = {"sub": "x", "aud": "authenticated", "iss": ISS, "exp": 9999999999}
     token = jwt.PyJWT().encode(claims, "", algorithm="none")  # pyright: ignore[reportArgumentType]
     assert client.get("/v1/me", headers=bearer(token)).status_code == 401
+
+
+def test_unconfigured_auth_answers_503() -> None:
+    app = create_app()
+    app.dependency_overrides[get_settings] = lambda: Settings(supabase_url="")
+    app.dependency_overrides[get_key_resolver] = lambda: FixedResolver(PRIVATE.public_key())
+    res = TestClient(app).get("/v1/me", headers={"Authorization": "Bearer x"})
+    assert res.status_code == 503
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["proj.supabase.co", "http://proj.supabase.co", "ftp://proj.supabase.co", "https://"],
+)
+def test_rejects_insecure_or_relative_supabase_url(url: str) -> None:
+    with pytest.raises(ValueError):
+        Settings(supabase_url=url)
+
+
+def test_allows_https_and_local_http() -> None:
+    assert Settings(supabase_url="https://proj.supabase.co").issuer == ISS
+    assert Settings(supabase_url="http://127.0.0.1:54321").supabase_url
+
+
+def test_docs_disabled_by_default() -> None:
+    app = create_app()
+    client = TestClient(app)
+    assert client.get("/docs").status_code == 404
+    assert client.get("/openapi.json").status_code == 404

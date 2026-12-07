@@ -18,8 +18,16 @@ class Me(BaseModel):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Fitness API", version="0.1.0")
-    origins = get_settings().cors_origins
+    settings = get_settings()
+    docs = settings.api_docs_enabled
+    app = FastAPI(
+        title="Fitness API",
+        version="0.1.0",
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
+    )
+    origins = settings.cors_origins
     if origins:
         app.add_middleware(
             CORSMiddleware,

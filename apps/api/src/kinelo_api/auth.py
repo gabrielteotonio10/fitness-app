@@ -28,7 +28,11 @@ class KeyResolver(Protocol):
 
 class JwksKeyResolver:
     def __init__(self, url: str) -> None:
-        self._client = PyJWKClient(url, cache_keys=True, timeout=5)
+        # Cached key set (10 min) and a cooldown so tokens with unknown `kid`s cannot make us
+        # refetch the JWKS on every request (audit cycle 88).
+        self._client = PyJWKClient(
+            url, cache_keys=True, lifespan=600, cooldown_duration=60, timeout=5
+        )
 
     def resolve(self, token: str) -> Any:
         return self._client.get_signing_key_from_jwt(token).key
@@ -71,6 +75,10 @@ def current_user(
         detail="invalid_token",
         headers={"WWW-Authenticate": "Bearer"},
     )
+    if not settings.auth_configured:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="auth_not_configured"
+        )
     if credentials is None:
         raise unauthorized
     try:

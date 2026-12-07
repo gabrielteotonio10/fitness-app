@@ -1,8 +1,24 @@
 """Settings read from environment variables (see the root .env.example)."""
 
 from functools import lru_cache
+from urllib.parse import urlparse
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def _check_url(value: str) -> str:
+    """Empty is allowed (auth then answers 503); otherwise https, or http only for localhost."""
+    if not value:
+        return value
+    parsed = urlparse(value)
+    if not parsed.hostname:
+        raise ValueError("must be an absolute URL")
+    if parsed.scheme == "https" or (parsed.scheme == "http" and parsed.hostname in _LOCAL_HOSTS):
+        return value
+    raise ValueError("must use https (http is allowed only for localhost)")
 
 
 class Settings(BaseSettings):
@@ -13,6 +29,17 @@ class Settings(BaseSettings):
     supabase_jwks_url: str = ""
     supabase_jwt_audience: str = "authenticated"
     api_cors_origins: str = ""
+    # Interactive docs (/docs, /redoc, /openapi.json) are off unless explicitly enabled.
+    api_docs_enabled: bool = False
+
+    @field_validator("supabase_url", "supabase_jwks_url")
+    @classmethod
+    def _valid_url(cls, value: str) -> str:
+        return _check_url(value.strip())
+
+    @property
+    def auth_configured(self) -> bool:
+        return bool(self.supabase_url or self.supabase_jwks_url)
 
     @property
     def jwks_url(self) -> str:
