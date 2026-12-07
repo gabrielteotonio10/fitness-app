@@ -246,3 +246,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents (changelogs; complaints/privacy/regulation). Both used search snippets only; findings flagged unverified.
 - Added W-101..W-116 to the backlog (wellness-claims guardrail, open export, free cited AI coach, privacy ledger, E2E sync ADR, explainable sleep score, training-aware recovery). Research-log row added to COMPETITORS.md.
 - No code changed. Next: cycle 49 build (T-001 part 2 or SEC-001).
+
+## Cycle 49 (build, 2026-12-07)
+- T-001 part 2 / T-006 part 1: pure exercise search (normalised, token-prefix, ranked, muscle/equipment filters) and credits grouping in packages/shared, 6 new tests.
+- Checks green (shared: typecheck, lint, 80 tests). Next: mobile wiring and exercise list UI; SEC-001; cycle 51 audit area 8.
