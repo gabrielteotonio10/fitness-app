@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 90 (research, training loggers third pass, done)
+- **Cycle**: 91 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 90 finished)
+- **Current task**: XP-003 part 2 (undo toast after removing a set, then drag to reorder exercises)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
