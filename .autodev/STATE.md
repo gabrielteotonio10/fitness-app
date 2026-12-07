@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 42 (research, nutrition)
+- **Cycle**: 43 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 42 research nutrition done; next: cycle 43 audit area 7 dependencies... see rotation; F-007 RemoteAdapter pending)
+- **Current task**: QA-103 (zod validation of sync rows at boundary + property tests) and QA-104 (KeyValueStore stale-read tests)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
