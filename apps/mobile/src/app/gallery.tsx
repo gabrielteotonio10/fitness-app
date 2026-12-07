@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { Stack } from "expo-router";
-import { t } from "@/i18n";
+import { currentLocale, t } from "@/i18n";
 import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { ListRow } from "@/ui/ListRow";
@@ -12,15 +12,19 @@ import { Skeleton, SkeletonGroup } from "@/ui/Skeleton";
 import { TextField } from "@/ui/TextField";
 import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
+import { AnimatedNumber } from "@/ui/AnimatedNumber";
+import { PressableCard } from "@/ui/PressableCard";
+import { ProgressRing } from "@/ui/ProgressRing";
 
 export default function Gallery() {
   const { colors, spacing, typography } = useTheme();
   const [name, setName] = useState("");
   const [weight, setWeight] = useState(80);
+  const [sample, setSample] = useState(0.62);
   const [sheetOpen, setSheetOpen] = useState(false);
   const rows = Array.from({ length: 1000 }, (_, i) => i + 1);
 const noop = () => undefined;
-  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading" | "list" | "toasts" | "sheets") => (
+  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading" | "list" | "toasts" | "sheets" | "motion") => (
     <Text accessibilityRole="header" style={[typography.title, { color: colors.text }]}>
       {t(`gallery.${key}`)}
     </Text>
@@ -96,6 +100,21 @@ const noop = () => undefined;
         <Card>
           {heading("sheets")}
           <Button label={t("gallery.openSheet")} onPress={() => setSheetOpen(true)} />
+        </Card>
+        <Card>
+          {heading("motion")}
+          <ProgressRing progress={sample} accessibilityLabel={t("gallery.ringLabel")}>
+            <AnimatedNumber
+              value={sample}
+              format={(n) => new Intl.NumberFormat(currentLocale(), { style: "percent" }).format(n)}
+              style={[typography.title, { color: colors.text }]}
+            />
+          </ProgressRing>
+          <Button label={t("gallery.shuffle")} variant="secondary" onPress={() => setSample(Math.round(Math.random() * 100) / 100)} />
+          <PressableCard accessibilityLabel={`${t("gallery.cardTitle")}, ${t("gallery.cardBody")}`} onPress={noop}>
+            <Text style={[typography.body, { color: colors.text, fontWeight: "700" }]}>{t("gallery.cardTitle")}</Text>
+            <Text style={[typography.caption, { color: colors.textMuted }]}>{t("gallery.cardBody")}</Text>
+          </PressableCard>
         </Card>
         </ScrollView>
         <Sheet visible={sheetOpen} onClose={() => setSheetOpen(false)} title={t("gallery.sheetTitle")}>

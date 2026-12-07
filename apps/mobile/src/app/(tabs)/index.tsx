@@ -1,5 +1,5 @@
-import { EmptyState } from "@/ui/EmptyState";
+import { TodayScreen } from "@/features/today/TodayScreen";
 
 export default function Screen() {
-  return <EmptyState titleKey="empty.today.title" bodyKey="empty.today.body" />;
+  return <TodayScreen />;
 }

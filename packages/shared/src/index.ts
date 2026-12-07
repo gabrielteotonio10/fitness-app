@@ -17,3 +17,4 @@ export * from "./trainingAnalytics";
 export * from "./csvImport";
 export * from "./nutritionDiary";
 export * from "./recovery";
+export * from "./todaySummary";

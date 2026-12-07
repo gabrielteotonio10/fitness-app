@@ -55,7 +55,12 @@
     "sheets": "Painéis",
     "openSheet": "Abrir painel",
     "sheetTitle": "Cronômetro de descanso",
-    "sheetBody": "Painéis sobem para escolhas pontuais. Toque fora ou use o botão de fechar para dispensar."
+    "sheetBody": "Painéis sobem para escolhas pontuais. Toque fora ou use o botão de fechar para dispensar.",
+    "motion": "Movimento",
+    "ringLabel": "Progresso de exemplo",
+    "shuffle": "Sortear valor",
+    "cardTitle": "Cartão pressionável",
+    "cardBody": "Mola ao pressionar, vibração leve"
   },
   "settings": {
     "language": "Idioma",
@@ -215,6 +220,50 @@
     "mechanic": {
       "compound": "Composto",
       "isolation": "Isolado"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Bom dia",
+      "afternoon": "Boa tarde",
+      "evening": "Boa noite"
+    },
+    "heroTitle": "Treino de hoje",
+    "ringLabel": "Progresso do treino",
+    "status": {
+      "idle": "Nenhum treino hoje ainda",
+      "active": "Treino em andamento",
+      "done": "Treino concluído"
+    },
+    "setsOf": "{{done}} de {{planned}} séries feitas",
+    "idleBody": "Comece um treino vazio e adicione exercícios no caminho. Tudo fica salvo neste aparelho.",
+    "start": "Começar treino",
+    "continue": "Continuar treino",
+    "review": "Ver resumo",
+    "stats": {
+      "title": "Hoje em números",
+      "sets": "Séries",
+      "volume": "Volume",
+      "time": "Tempo"
+    },
+    "next": {
+      "title": "Próximos passos",
+      "train": {
+        "title": "Treinar",
+        "body": "Registre séries, repetições e descanso"
+      },
+      "food": {
+        "title": "Registrar refeição",
+        "body": "Calorias, macros e micronutrientes"
+      },
+      "body": {
+        "title": "Check-in",
+        "body": "Peso e medidas corporais"
+      },
+      "profile": {
+        "title": "Suas preferências",
+        "body": "Unidades, idioma e metas"
+      }
     }
   }
 }

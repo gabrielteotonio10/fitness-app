@@ -55,7 +55,12 @@
     "sheets": "Sheets",
     "openSheet": "Open sheet",
     "sheetTitle": "Rest timer",
-    "sheetBody": "Sheets slide up for focused choices. Tap outside or use the close button to dismiss."
+    "sheetBody": "Sheets slide up for focused choices. Tap outside or use the close button to dismiss.",
+    "motion": "Motion",
+    "ringLabel": "Sample progress",
+    "shuffle": "Shuffle value",
+    "cardTitle": "Pressable card",
+    "cardBody": "Springs on press, taps a light haptic"
   },
   "settings": {
     "language": "Language",
@@ -215,6 +220,50 @@
     "mechanic": {
       "compound": "Compound",
       "isolation": "Isolation"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "heroTitle": "Today's training",
+    "ringLabel": "Workout progress",
+    "status": {
+      "idle": "No workout yet today",
+      "active": "Workout in progress",
+      "done": "Workout complete"
+    },
+    "setsOf": "{{done}} of {{planned}} sets done",
+    "idleBody": "Start an empty workout and add exercises as you go. Everything is saved on this device.",
+    "start": "Start workout",
+    "continue": "Continue workout",
+    "review": "See summary",
+    "stats": {
+      "title": "Today in numbers",
+      "sets": "Sets",
+      "volume": "Volume",
+      "time": "Time"
+    },
+    "next": {
+      "title": "Next up",
+      "train": {
+        "title": "Train",
+        "body": "Log sets, reps and rest"
+      },
+      "food": {
+        "title": "Log a meal",
+        "body": "Calories, macros and micronutrients"
+      },
+      "body": {
+        "title": "Check in",
+        "body": "Weight and body measurements"
+      },
+      "profile": {
+        "title": "Your settings",
+        "body": "Units, language and goals"
+      }
     }
   }
 }

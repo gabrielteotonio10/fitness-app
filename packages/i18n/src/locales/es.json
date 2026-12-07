@@ -55,7 +55,12 @@
     "sheets": "Paneles",
     "openSheet": "Abrir panel",
     "sheetTitle": "Temporizador de descanso",
-    "sheetBody": "Los paneles suben para elecciones puntuales. Toca fuera o usa el botón de cerrar para descartarlos."
+    "sheetBody": "Los paneles suben para elecciones puntuales. Toca fuera o usa el botón de cerrar para descartarlos.",
+    "motion": "Movimiento",
+    "ringLabel": "Progreso de ejemplo",
+    "shuffle": "Valor aleatorio",
+    "cardTitle": "Tarjeta pulsable",
+    "cardBody": "Rebota al pulsar, vibración ligera"
   },
   "settings": {
     "language": "Idioma",
@@ -215,6 +220,50 @@
     "mechanic": {
       "compound": "Compuesto",
       "isolation": "Aislado"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "heroTitle": "Entrenamiento de hoy",
+    "ringLabel": "Progreso del entrenamiento",
+    "status": {
+      "idle": "Aún no hay entrenamiento hoy",
+      "active": "Entrenamiento en curso",
+      "done": "Entrenamiento completado"
+    },
+    "setsOf": "{{done}} de {{planned}} series hechas",
+    "idleBody": "Empieza un entrenamiento vacío y añade ejercicios sobre la marcha. Todo se guarda en este dispositivo.",
+    "start": "Empezar entrenamiento",
+    "continue": "Continuar entrenamiento",
+    "review": "Ver resumen",
+    "stats": {
+      "title": "Hoy en números",
+      "sets": "Series",
+      "volume": "Volumen",
+      "time": "Tiempo"
+    },
+    "next": {
+      "title": "Siguientes pasos",
+      "train": {
+        "title": "Entrenar",
+        "body": "Registra series, repeticiones y descanso"
+      },
+      "food": {
+        "title": "Registrar comida",
+        "body": "Calorías, macros y micronutrientes"
+      },
+      "body": {
+        "title": "Registro corporal",
+        "body": "Peso y medidas corporales"
+      },
+      "profile": {
+        "title": "Tus ajustes",
+        "body": "Unidades, idioma y objetivos"
+      }
     }
   }
 }
