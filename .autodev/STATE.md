@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 51 (audit, code health)
+- **Cycle**: 52 (build, B-002 part 1)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 51 audit done; cycle 50 done: SEC-001 part 1 consent model in shared; next: consent table + RLS (needs Docker for pgTAP), consent UI, SQLite load wiring for exercises; cycle 51 audit area 8)
+- **Current task**: none (cycle 52 done: weightTrend pure logic in shared; next: weight log table + UI, consent table, exercise list wiring)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -38,6 +38,6 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Cycle 52 build. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
+- Cycle 53 build (cycle 54 is research). Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
 - Playwright visual check of themes, gallery, body tab and side rail has been pending since cycle 5 (sandbox denied serving the export). Backlog CH-003 tracks it; try `npx playwright` with a static server started in the same command.
 - Next audit: area 9 (data quality) in cycle 57; next research: Brazil and LatAm in cycle 54.

@@ -259,3 +259,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Checks green (12 turbo tasks). No TODO/FIXME, ts-ignore, eslint-disable or `any` in sources. Largest file 250 lines (a test).
 - Findings: mobile has no features/ folders yet and body.tsx holds logic; shared modules consent/profile/exercises unused by mobile; 880-record seed must stay out of the JS bundle; visual checks pending since cycle 5.
 - Added CH-001..CH-004 to the backlog; tidied STATE.md (stale per-cycle notes removed). No code changed.
+
+## Cycle 52 (build, 2026-12-07)
+- B-002 part 1 / R-002 core: pure weightTrend in packages/shared (time-aware EMA, uncertainty band with noise floor, weekly rate only with 7+ day span, insufficient_data under 3 entries in 14 days), 11 tests.
+- Checks green (shared: typecheck, lint, 101 tests). Next: weight log storage + UI, SEC-001 consent table; cycle 54 research (Brazil and LatAm).

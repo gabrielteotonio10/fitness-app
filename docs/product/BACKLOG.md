@@ -94,7 +94,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 ### Phase 3: Body and health
 
 - [ ] [P1] [health] B-001 (part 1 done cycle 29: packages/shared body.ts with BMI + WHO category, Mifflin-St Jeor, Katch-McArdle, TDEE, LBM, FFMI, waist-to-height, 25 tests; part 2 done cycle 31: zod profile schema in shared with minimum-age and under-18 weight-loss rules; part 3 done cycle 32: bodySummary in shared + Body tab form with estimates and disclaimers, in-memory only; remaining: persistence via F-009, Playwright check): Profile and calculations (BMI with limits, BMR Mifflin-St Jeor/Katch-McArdle, TDEE, FFMI, waist-to-height) with cited formulas and exhaustive tests.
-- [ ] [P1] [health] B-002: Weight log with EMA trend and weekly rate; hide-weight option.
+- [ ] [P1] [health] B-002 (part 1 done cycle 52: pure weightTrend in shared: time-aware EMA, band, weekly rate, insufficient-data rule; remaining: weight_logs table + sync, log UI with chart, hide-weight): Weight log with EMA trend and weekly rate; hide-weight option.
 - [ ] [P1] [health] B-003: HealthAdapter interface over HealthKit and Health Connect, per-type permissions, mocked tests. (ADR-0004)
 - [ ] [P1] [health] B-004: Body composition import and trends (weight, body fat, lean mass) with uncertainty ranges.
 - [ ] [P1] [health] B-005: Body measurements with charts, custom sites.
@@ -168,7 +168,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 ### Health and wearables research follow-ups (cycle 12)
 
 - [ ] [P1] [health] R-001: Source-aware import with de-duplication: store source app per sample, apply user source priority, upsert by record ID / client record ID, duplicate fixtures in tests. Acceptance: re-import of duplicated fixtures yields one record. (Parity; Health Connect docs, extends B-003/B-010)
-- [ ] [P1] [health] R-002: Trend weight with confidence band and weekly-rate readout; band widens with sparse logs; "not enough data" under 3 entries in 14 days. (Parity; extends B-002; weight-trend app behaviour unverified)
+- [ ] [P1] [health] R-002 (core logic done cycle 52 in weightTrend.ts; UI remaining): Trend weight with confidence band and weekly-rate readout; band widens with sparse logs; "not enough data" under 3 entries in 14 days. (Parity; extends B-002; weight-trend app behaviour unverified)
 - [ ] [P1] [health] R-003: Body fat shown as a range with a method label (bioimpedance/manual) and a 7-reading trend headline, never a single number. Acceptance: no single-reading headline. (Leapfrog; JMIR 2021 smart scales vs DEXA, pubmed 33929337; extends B-004)
 - [ ] [P1] [health] R-004: Eating-disorder-aware UX: hide weight, body fat, BMI and calories, no shaming copy, no red for weight change, gentle check-in with professional resources on extreme goals, floors and under-18 limits enforced in code. (Parity/responsible product; competitor behaviour unverified)
 - [ ] [P1] [health] R-005: Baseline-aware HRV/RHR/sleep cards (7d vs 60d median and spread) with confidence band; no composite score until 14 nights of data; low-confidence and sensor-gap states. (Parity + Original; opaque unvalidated scores, gadgetsandwearables 2026-09-21; extends B-008)
