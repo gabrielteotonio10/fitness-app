@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 9 (audit: accessibility)
+- **Cycle**: 9 (audit: accessibility, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 9 audit area 1 (accessibility): run accessibility-auditor, fix findings, backlog the rest
+- **Current task**: none (next: A-001 focus ring, A-007 Playwright check, F-005 Toast/Sheet; cycle 10 build, cycle 12 research: health and wearables)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 1 (a11y; do it at cycle 9 once UI exists)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 2 (UX and visual polish; needs Playwright check)
 - **Next research focus**: health and wearables (nutrition + new platform capabilities done in cycle 6; X-004 part 2 still open: Reddit/store reviews were unreachable)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)

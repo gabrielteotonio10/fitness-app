@@ -18,9 +18,9 @@ export function ListRow({ title, subtitle, value, onPress, selected }: Props) {
     <Pressable
       onPress={onPress}
       disabled={!onPress}
-      accessibilityRole={onPress ? "button" : "text"}
+      accessibilityRole={onPress ? (selected === undefined ? "button" : "radio") : "text"}
       accessibilityLabel={label}
-      accessibilityState={selected === undefined ? undefined : { selected }}
+      accessibilityState={selected === undefined ? undefined : { selected, checked: selected }}
       style={[styles.row, { paddingVertical: spacing.sm, gap: spacing.md }]}
     >
       <View style={styles.flex}>

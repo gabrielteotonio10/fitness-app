@@ -150,3 +150,13 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 - [x] [P1] [infra] F-002: CI (Linux js/secrets/api/supabase jobs, api+supabase auto-enable when dirs exist; macOS iOS job path-filtered, enabled once apps/mobile exists). Done cycle 3. Not yet verified green: no `gh` here, check next cycle via owner/GitHub UI.
 - [x] [P1] [infra] F-003: Secret hygiene: root `.env.example`, dependency-free `scripts/secret-scan.mjs` pre-commit hook (`.githooks`, wired via `prepare`), gitleaks in CI, tests. Seeded fake key verified blocked. Done cycle 3. Per-app `.env.example` come with each app.
+
+### Accessibility audit follow-ups (cycle 9)
+
+- [ ] [P1] [a11y] A-001: Visible focus ring (2px, 3:1) for Button, ListRow, TextField on web/keyboard; add `focusRing` token. (WCAG 2.4.7/2.4.11)
+- [ ] [P1] [a11y] A-002: Tab bar icons plus non-colour active indicator; verify labels update on locale change. (WCAG 1.4.1)
+- [ ] [P2] [a11y] A-003: Profile language list: radiogroup + "Language" heading, per-row `lang`, announce on change.
+- [ ] [P2] [a11y] A-004: Add `required` prop to TextField, web label association; replace the text check glyph in ListRow with an icon.
+- [ ] [P2] [a11y] A-005: Skeleton loading container: busy state and "Loading" label; `useReducedMotion` helper before any shimmer; Stack header title colour in gallery.
+- [ ] [P3] [a11y] A-006: Increased-contrast support, in-app theme override, press-and-hold repeat on NumericStepper, tab label font scaling check at largest size.
+- [ ] [P2] [a11y] A-007: Run the Playwright visual + a11y check of both themes (pending since cycle 5).

@@ -30,17 +30,16 @@ export function NumericStepper({
   return (
     <View
       style={[styles.row, { gap: spacing.md }]}
-      accessible
-      accessibilityRole="adjustable"
-      accessibilityLabel={label}
-      accessibilityValue={{ min, max: Number.isFinite(max) ? max : undefined, now: value, text: formatValue(value) }}
-      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
-      onAccessibilityAction={(e) => {
-        onChange(clamp(value + (e.nativeEvent.actionName === "increment" ? step : -step)));
-      }}
+      accessibilityRole="none"
     >
       <Button label={decrementLabel} variant="secondary" onPress={() => onChange(clamp(value - step))} disabled={value <= min} />
-      <Text style={[typography.numeric, styles.value, { color: colors.text, fontVariant: ["tabular-nums"] }]}>
+      <Text
+        accessibilityLabel={`${label}: ${formatValue(value)}`}
+        accessibilityLiveRegion="polite"
+        maxFontSizeMultiplier={1.4}
+        adjustsFontSizeToFit
+        numberOfLines={1}
+        style={[typography.numeric, styles.value, { color: colors.text, fontVariant: ["tabular-nums"] }]}>
         {formatValue(value)}
       </Text>
       <Button label={incrementLabel} variant="secondary" onPress={() => onChange(clamp(value + step))} disabled={value >= max} />
@@ -49,6 +48,6 @@ export function NumericStepper({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  value: { minWidth: 96, textAlign: "center" },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center" },
+  value: { minWidth: 96, flexShrink: 1, textAlign: "center" },
 });

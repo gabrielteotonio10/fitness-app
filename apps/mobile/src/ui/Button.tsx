@@ -21,7 +21,6 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
       style={({ pressed }) => [
@@ -40,5 +39,5 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
 }
 
 const styles = StyleSheet.create({
-  base: { minHeight: minTouchTarget, alignItems: "center", justifyContent: "center" },
+  base: { minHeight: minTouchTarget, minWidth: minTouchTarget, alignItems: "center", justifyContent: "center" },
 });

@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from "react-native";
+import { useEffect } from "react";
+import { AccessibilityInfo, StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
 import { useTheme } from "./theme";
 
@@ -12,14 +13,19 @@ interface Props {
 
 export function TextField({ label, value, onChangeText, error, keyboardType }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
+  useEffect(() => {
+    if (error) AccessibilityInfo.announceForAccessibility(error);
+  }, [error]);
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text style={[typography.caption, { color: colors.textMuted }]}>{label}</Text>
+      <Text importantForAccessibility="no" style={[typography.caption, { color: colors.textMuted }]}>{label}</Text>
       <TextInput
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
         accessibilityLabel={label}
+        accessibilityHint={error}
+        aria-invalid={Boolean(error)}
         placeholderTextColor={colors.textMuted}
         style={[
           styles.input,
@@ -27,7 +33,7 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
           {
             color: colors.text,
             backgroundColor: colors.surfaceRaised,
-            borderColor: error ? colors.danger : colors.border,
+            borderColor: error ? colors.danger : colors.borderStrong,
             borderRadius: radii.md,
             paddingHorizontal: spacing.md,
           },
@@ -35,6 +41,7 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
       />
       {error ? (
         <Text accessibilityLiveRegion="polite" style={[typography.caption, { color: colors.danger }]}>
+          {"⚠ "}
           {error}
         </Text>
       ) : null}

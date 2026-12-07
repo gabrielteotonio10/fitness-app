@@ -62,3 +62,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - F-006 part 2: `LocalePreference` (system or forced locale) in `@kinelo/i18n`, runtime switching in mobile via `useSyncExternalStore`, language picker on Profile, ListRow `selected` state.
 - Tests added for preference logic and runtime switching; typecheck, lint, tests green.
 - Not done: durable native persistence (F-017), Toast/Sheet, Playwright visual check.
+
+## Cycle 9 (audit: accessibility, 2026-12-06)
+
+- accessibility-auditor reviewed mobile UI and tokens (code only, web build not run).
+- Fixed: `borderStrong` token (3:1) for inputs, light success/warning/danger darkened to pass 4.5:1 on raised surfaces (new tests); TextField error association, announcement and non-colour cue; NumericStepper no longer hides its buttons (wraps, caps font scale); Button min width and no duplicate label; radio role for single-select ListRow; PlaceholderScreen no longer collapses into one element.
+- Backlogged A-001..A-007 (focus ring, tab icons, language radiogroup, etc.). Typecheck, lint, tests green.

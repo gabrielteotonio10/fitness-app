@@ -1,5 +1,4 @@
 import { StyleSheet, Text, View } from "react-native";
-import { BRAND } from "@kinelo/shared";
 import { t, type StringKey } from "@/i18n";
 import { useTheme } from "./theme";
 
@@ -8,8 +7,6 @@ export function PlaceholderScreen({ titleKey }: { titleKey: StringKey }) {
   return (
     <View
       style={[styles.root, { backgroundColor: colors.background, padding: spacing.lg, gap: spacing.sm }]}
-      accessible
-      accessibilityLabel={BRAND.name}
     >
       <Text style={[typography.display, { color: colors.text }]} accessibilityRole="header">
         {t(titleKey)}

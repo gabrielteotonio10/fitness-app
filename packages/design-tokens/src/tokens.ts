@@ -3,6 +3,8 @@ export interface ColorTheme {
   surface: string;
   surfaceRaised: string;
   border: string;
+  /** Boundary of interactive controls: at least 3:1 (WCAG 1.4.11). */
+  borderStrong: string;
   text: string;
   textMuted: string;
   accent: string;
@@ -18,6 +20,7 @@ export const colors = {
     surface: "#14161B",
     surfaceRaised: "#1D2027",
     border: "#2C303A",
+    borderStrong: "#6B7280",
     text: "#F4F5F7",
     textMuted: "#A3A9B6",
     accent: "#3DDC97",
@@ -31,13 +34,14 @@ export const colors = {
     surface: "#FFFFFF",
     surfaceRaised: "#EEF0F4",
     border: "#C9CED8",
+    borderStrong: "#6B7384",
     text: "#101217",
     textMuted: "#4A5160",
     accent: "#0B7A4B",
     onAccent: "#FFFFFF",
-    success: "#15803D",
-    warning: "#92580A",
-    danger: "#C62828",
+    success: "#136F36",
+    warning: "#7F4D08",
+    danger: "#B71C1C",
   },
 } as const satisfies Record<"dark" | "light", ColorTheme>;
 

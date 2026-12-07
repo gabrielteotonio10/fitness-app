@@ -14,3 +14,5 @@ from this file.
 - Project planning complete: product research, architecture decisions and a prioritised roadmap. No user-facing features yet.
 
 - App shell with Today, Train, Nutrition, Body and Profile tabs (placeholders) runs on web, iOS and Android.
+
+- Accessibility: stronger input borders, clearer form errors, better screen-reader behaviour for steppers and the language list.
