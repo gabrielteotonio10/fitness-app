@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: a phone with a wrong clock can no longer overwrite your newer data when syncing.
+
 - Behind the scenes: syncing now handles large amounts of data in pages and can resume after a dropped connection.
 
 - Your language, unit system and energy unit are now remembered between launches on iPhone and Android, not only on web.
