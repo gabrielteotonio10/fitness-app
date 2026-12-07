@@ -42,3 +42,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - F-006 part 1: `@kinelo/i18n` (i18next, en/pt-BR/es, locale resolution, Intl-based number parsing so "1,5" works, unit conversions, key-parity and placeholder tests); mobile uses expo-localization; temporary strings lookup removed.
 - Web export succeeds; visual check skipped (serve denied by sandbox), see STATE.
 - Next: base components + gallery, locale switcher, F-016.
+
+## Cycle 6 (research, 2026-12-06)
+
+- Two competitor-researcher agents: nutrition pricing/reviews and new platform capabilities.
+- MFP and MacroFactor pricing verified first-party; others only via competitor blogs (marked unverified). Reddit and store reviews unreachable.
+- Added X-009..X-020 (SDK 58 migration risks, libSQL removal check, NativeTabs, App Intents, on-device AI, free-forever parity, trust badges, training-aware targets).
+- No application code changed. Next: base components + gallery, locale switcher, X-009/X-010.

@@ -122,11 +122,23 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [integrations] X-001: Strava and Apple Health / Health Connect workout export, opt-in. (Hevy)
 - [ ] [P3] [social] X-002: Privacy-safe friends and challenges. (Smart Fit social tab)
 - [ ] [P3] [social] X-003: Trainer/coach sharing via link.
-- [ ] [P2] [research] X-004: First-party verification of competitor pricing and first-hand review/forum sentiment (Reddit, store reviews); cycle 6 focus.
+- [ ] [P2] [research] X-004 (part 1 done cycle 6: MFP/MacroFactor pricing verified, rest unverified; remaining: Cronometer, Yazio, Lose It, FatSecret, Carbon, Tecnonutri pricing, Reddit and store reviews first-hand): First-party verification of competitor pricing and first-hand review/forum sentiment (Reddit, store reviews); cycle 6 focus.
 - [ ] [P2] [research] X-005: Sync engine review: re-evaluate self-hosted PowerSync once data volume and conflicts are measured. (ADR-0003)
 - [ ] [P3] [web] X-006: Web dashboard for planning and analytics.
 - [ ] [P3] [i18n] X-007: Add fr, de, it locales and an RTL-readiness check.
 - [ ] [P2] [data] X-008: Confirm licences in writing: TACO (NEPA), Open Food Facts caching, wger per-entry variants; update THIRD_PARTY.md.
+- [ ] [P1] [arch] X-009: SDK 58 migration checklist: iOS 27 scene lifecycle (SceneDelegate) vs `@bacons/apple-targets`, R8 keep rules for health libs, RN 0.88 removed `InteractionManager`/Modal props, expo-router server-output default vs static web export, expo-localization no longer forces RTL, notifications shown in foreground by default. Acceptance: each item verified or ticketed. (platform research cycle 6, expo.dev/changelog/sdk-58)
+- [ ] [P1] [arch] X-010: ADR addendum: expo-sqlite removed libSQL sync in SDK 58; confirm ADR-0003 (custom outbox) does not depend on it; adopt `interruptSync()` and web FTS (`configureWeb`) for food search. (platform research cycle 6)
+- [ ] [P2] [mobile] X-011: Evaluate Expo Router stable NativeTabs (`expo-router/native-tabs`) for the five tabs (Liquid Glass, VoiceOver, Dynamic Type). (Leapfrog; expo.dev/blog/expo-router-sdk-58-even-more-native)
+- [ ] [P2] [watch] X-012: Siri/Shortcuts via `expo-app-intents` (alpha) behind our own interface: log water, log weight, start workout, offline. (Parity with W-006, brought forward)
+- [ ] [P2] [ai] X-013: On-device Apple Foundation Models for private workout feedback and weekly summaries, server Claude as fallback; needs a custom native module and eligibility check. (Leapfrog: privacy)
+- [ ] [P3] [nutrition] X-014: Barcode scan from a gallery photo or screenshot, on-device (iOS Vision, Android ML Kit), no network. (Leapfrog)
+- [ ] [P2] [health] X-015: Health Connect 1.1 history and background reads on first sync; import Exercise Routes. (Android; android-developers.googleblog.com 2025-11)
+- [ ] [P2] [health] X-016: HealthKit workout zones (watchOS/iOS 27) for HR/power zones on watch and phone; test real-device HR sample bug reported on watchOS 27.0.1 (unverified). (W-002 input)
+- [ ] [P1] [nutrition] X-017: Parity, free forever: intermittent fasting timer, net-carbs mode, macros in g or %, multi-day copy logging, food insights. All paywalled in MyFitnessPal Premium. (MFP premium page, verified)
+- [ ] [P2] [nutrition] X-018: Food data trust badges: per-entry source (lab, brand label, user) and automatic outlier flags (e.g. banana at 27 kcal). Original idea. (mynetdiary scorecards, unverified)
+- [ ] [P2] [nutrition] X-019: Training-aware targets: nudge calories/protein from logged volume and recovery. Original idea, unique to a combined app.
+- [ ] [P3] [web] X-020: "Free forever" public page listing what will never be paywalled. (price-increase and paywall complaints)
 
 ## Done
 

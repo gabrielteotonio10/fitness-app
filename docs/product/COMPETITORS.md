@@ -29,6 +29,14 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | AI health coach (paid) | Google Health Premium, Garmin Connect+ | missing (A-002) |
 | Strength readiness from sets | Whoop (announced for 2027) | missing (B-009) |
 | Watch workout HR zones + phone mirroring | Apple Fitness (new HealthKit APIs, 2026) | missing (W-002) |
+| Fasting timer, net carbs, custom macro goals, voice log, multi-day logging | MyFitnessPal Premium (paywalled, first-party), Cronometer Gold | missing (X-017) |
+| Siri/Shortcuts actions, Android widgets, on-device AI | Platform capabilities (Expo SDK 58, iOS 27) | missing (X-011..X-016) |
+
+## Pricing snapshot (2026-12-06)
+
+- MyFitnessPal Premium: R$31.90/mo or R$162.90/yr, 7-day trial; paywalls barcode/meal scan, voice log, custom macros, ad-free, fasting, net carbs (verified, myfitnesspal.com/premium).
+- MacroFactor: $11.99/mo, $71.99/yr, 7-day trial, no free tier (App Store listing; verified). Workouts is a separate app.
+- Cronometer Gold, Yazio Pro, Lose It Premium, Lifesum: only competitor-blog figures (unverified, roughly $22 to $100/yr). FatSecret, Carbon, Tecnonutri not checked.
 
 ## UX patterns worth learning from
 
@@ -44,6 +52,7 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 - Scale companion apps are weak (data locked in, poor advice) (Engadget, Tom's Guide).
 - pt-BR: decimal comma parsed wrongly in some trackers; thin LatAm food coverage in Yazio and Cronometer (competitor blogs, unverified).
 - Coach apps (MFit) restrict a student to one professional; old workouts cannot be edited (Reclame Aqui).
+- Paywall upsell is about 29% of 1-3 star reviews of tracker apps (unstar.app, aggregator); crowdsourced entries wrong (banana at 27 kcal) and AI photo errors of hundreds of kcal (mynetdiary scorecards); MFP redesign backlash and forced logouts; unpredictable promo pricing (Lifesum, Lose It).
 - No Reddit sentiment was reachable; first-hand reviews are a research gap.
 
 ## Opportunities (Leapfrog)
@@ -71,3 +80,4 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | Date | Focus | Key findings | Backlog items added |
 |---|---|---|---|
 | 2026-12-06 | Bootstrap: training, nutrition, health, Brazil/LatAm | See sections above; exercise/food licence constraints in ADR-0005 | ~90 items, see BACKLOG.md |
+| 2026-12-06 (cycle 6) | Nutrition pricing/reviews; new platform capabilities (Expo SDK 58, iOS/watchOS 27, Health Connect 1.1) | MFP and MacroFactor pricing verified; most others only via competitor blogs; SDK 58 breaking changes flagged | X-009..X-020 |
