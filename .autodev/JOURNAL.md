@@ -132,3 +132,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - performance-auditor reviewed startup, theme, i18n, components, bundle, turbo. Startup path is lean.
 - Fixed: Ionicons imported directly (avoids exporting 19 icon fonts on web), stable useTheme object, NumericStepper Intl.NumberFormat hoisted.
 - Logged PF-001..PF-005. Not measured on device; web export sizes only.
+
+## Cycle 22 (build, 2026-12-06)
+- PF-001 part: Button and ListRow wrapped in React.memo; ThemeProvider judged unnecessary (useTheme is already stable).
+- Typecheck, lint, tests green. Short cycle; next: U-003 side rail, F-005 Sheet, Playwright check.

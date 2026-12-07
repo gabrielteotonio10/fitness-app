@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
 import { useFocusRing } from "./useFocusRing";
@@ -12,7 +13,7 @@ interface Props {
   selected?: boolean;
 }
 
-export function ListRow({ title, subtitle, value, onPress, selected }: Props) {
+function ListRowImpl({ title, subtitle, value, onPress, selected }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
   const { focused, handlers } = useFocusRing();
   const label = [title, subtitle, value].filter(Boolean).join(", ");
@@ -44,6 +45,8 @@ export function ListRow({ title, subtitle, value, onPress, selected }: Props) {
     </Pressable>
   );
 }
+
+export const ListRow = memo(ListRowImpl);
 
 const styles = StyleSheet.create({
   row: { minHeight: minTouchTarget, flexDirection: "row", alignItems: "center" },
