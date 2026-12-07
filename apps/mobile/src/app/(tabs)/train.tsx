@@ -1,15 +1,13 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
-import { formatDuration, formatNumber, formatTrainingVolume } from "@kinelo/i18n";
-import { summarizeSession } from "@kinelo/shared";
-import { currentLocale, useT } from "@/i18n";
+import { useT } from "@/i18n";
 import { findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
 import { ExerciseCard } from "@/features/training/ExerciseCard";
 import { RestTimer } from "@/features/training/RestTimer";
+import { WorkoutSummary } from "@/features/training/WorkoutSummary";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
 import { useUnitPreference } from "@/units";
 import { Button } from "@/ui/Button";
-import { Card } from "@/ui/Card";
 import { EmptyState } from "@/ui/EmptyState";
 import { ListRow } from "@/ui/ListRow";
 import { haptics } from "@/ui/haptics";
@@ -18,15 +16,11 @@ import { TextField } from "@/ui/TextField";
 import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
-function formatClock(seconds: number): string {
-  return formatDuration(seconds, currentLocale(), "clock");
-}
-
 export default function Screen() {
   const t = useT();
   const { colors, typography, spacing } = useTheme();
   const { system } = useUnitPreference();
-  const { active, finished } = useWorkoutState();
+  const { active, finished, finishedPlannedSets } = useWorkoutState();
   const [picker, setPicker] = useState(false);
   const [query, setQuery] = useState("");
   // Hooks must run on every render, before the early returns below (Rules of Hooks).
@@ -40,19 +34,13 @@ export default function Screen() {
   const content = { padding: spacing.md, gap: spacing.md };
 
   if (finished) {
-    const s = summarizeSession(finished, finished.endedAt ?? Date.now());
-    const locale = currentLocale();
     return (
-      <ScrollView style={container} contentContainerStyle={content}>
-        <Text style={[typography.title, { color: colors.text }]} accessibilityRole="header">{t("workout.summary")}</Text>
-        <Card>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.duration", { value: formatClock(s.durationSeconds) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.exercises", { value: formatNumber(s.exerciseCount, locale) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.sets", { value: formatNumber(s.completedSets, locale) })}</Text>
-          <Text style={[typography.body, { color: colors.text }]}>{t("workout.volume", { value: formatTrainingVolume(s.volumeKg, system, locale) })}</Text>
-        </Card>
-        <Button label={t("workout.dismiss")} onPress={() => workoutStore.dismissSummary()} />
-      </ScrollView>
+      <WorkoutSummary
+        session={finished}
+        plannedSets={finishedPlannedSets}
+        system={system}
+        onDone={() => workoutStore.dismissSummary()}
+      />
     );
   }
 

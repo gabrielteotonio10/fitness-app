@@ -1,5 +1,5 @@
 import {
-  addExercise, addSet, completeSet, finishSession, insertExercise, insertSet, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
+  addExercise, addSet, completeSet, countSets, finishSession, insertExercise, insertSet, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
   serializeWorkoutDraft, startSession, uncompleteSet, updateSet, WORKOUT_DRAFT_KEY,
   type SessionExercise, type SessionSet, type SetType, type WorkoutSession,
 } from "@kinelo/shared";
@@ -13,6 +13,8 @@ export interface WorkoutState {
   readonly active: WorkoutSession | null;
   /** The last finished session, kept for the summary until dismissed. */
   readonly finished: WorkoutSession | null;
+  /** Sets the finished session had before unfinished ones were dropped (0 when none). */
+  readonly finishedPlannedSets: number;
 }
 
 export interface WorkoutStoreDeps {
@@ -27,7 +29,7 @@ export interface WorkoutStoreDeps {
  * Invalid transitions (for example completing a set with 0 reps) leave the state unchanged.
  */
 export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
-  let state: WorkoutState = { active: parseWorkoutDraft(prefs.get(WORKOUT_DRAFT_KEY)), finished: null };
+  let state: WorkoutState = { active: parseWorkoutDraft(prefs.get(WORKOUT_DRAFT_KEY)), finished: null, finishedPlannedSets: 0 };
   const listeners = new Set<() => void>();
 
   let pending: ReturnType<typeof setTimeout> | null = null;
@@ -69,7 +71,7 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       return () => listeners.delete(listener);
     },
     start(): void {
-      if (!state.active) commit({ active: startSession(newId(), now()), finished: null });
+      if (!state.active) commit({ active: startSession(newId(), now()), finished: null, finishedPlannedSets: 0 });
     },
     addExercise(exerciseId: string): string | null {
       const id = newId();
@@ -112,7 +114,7 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       const before = state.active;
       if (!before) return null;
       try {
-        commit({ active: null, finished: finishSession(before, now()) });
+        commit({ active: null, finished: finishSession(before, now()), finishedPlannedSets: countSets(before) });
       } catch {
         return null;
       }
@@ -121,7 +123,7 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
     /** Drops the running session; returns it so Undo can bring it back, or null when none ran. */
     discard(): WorkoutSession | null {
       const before = state.active;
-      commit({ active: null, finished: null });
+      commit({ active: null, finished: null, finishedPlannedSets: 0 });
       return before;
     },
     /**
@@ -130,11 +132,11 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
      */
     restoreSession(session: WorkoutSession): boolean {
       if (state.active) return state.active.id === session.id;
-      commit({ active: session, finished: null });
+      commit({ active: session, finished: null, finishedPlannedSets: 0 });
       return true;
     },
     dismissSummary(): void {
-      commit({ ...state, finished: null });
+      commit({ ...state, finished: null, finishedPlannedSets: 0 });
     },
   };
 }

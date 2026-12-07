@@ -72,6 +72,7 @@ describe("workoutStore", () => {
     store.finish();
     expect(store.getState().active).toBeNull();
     expect(store.getState().finished?.exercises[0]?.sets).toHaveLength(1);
+    expect(store.getState().finishedPlannedSets).toBe(2);
     expect(make(prefs).store.getState().active).toBeNull();
   });
 
@@ -162,7 +163,7 @@ describe("workoutStore", () => {
     const before = store.finish();
     expect(store.getState().finished?.exercises).toHaveLength(0);
     expect(store.restoreSession(before as never)).toBe(true);
-    expect(store.getState()).toEqual({ active: before, finished: null });
+    expect(store.getState()).toEqual({ active: before, finished: null, finishedPlannedSets: 0 });
   });
 
   it("never overwrites a newer session on undo", () => {
