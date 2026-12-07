@@ -68,3 +68,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - accessibility-auditor reviewed mobile UI and tokens (code only, web build not run).
 - Fixed: `borderStrong` token (3:1) for inputs, light success/warning/danger darkened to pass 4.5:1 on raised surfaces (new tests); TextField error association, announcement and non-colour cue; NumericStepper no longer hides its buttons (wraps, caps font scale); Button min width and no duplicate label; radio role for single-select ListRow; PlaceholderScreen no longer collapses into one element.
 - Backlogged A-001..A-007 (focus ring, tab icons, language radiogroup, etc.). Typecheck, lint, tests green.
+
+## Cycle 10 (build, 2026-12-06)
+
+- Found real Supabase secrets in the uncommitted `.env.example`: moved them to the git-ignored `.env`, restored placeholders in `.env.example`. Owner should consider rotating the keys, since they were pasted into a tracked file (never committed or pushed).
+- A-001: `focusRing` token (3:1 on all surfaces, both themes, tested) and `useFocusRing` drawn on Button, ListRow, TextField.
+- Typecheck, lint, tests green. Playwright visual check still pending.

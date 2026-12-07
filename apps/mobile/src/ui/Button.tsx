@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
+import { useFocusRing } from "./useFocusRing";
 import { useTheme } from "./theme";
 
 export type ButtonVariant = "primary" | "secondary" | "danger";
@@ -14,12 +15,14 @@ interface Props {
 
 export function Button({ label, onPress, variant = "primary", disabled = false, accessibilityHint }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
+  const { focused, handlers } = useFocusRing();
   const bg = variant === "primary" ? colors.accent : variant === "danger" ? colors.danger : colors.surfaceRaised;
   const fg = variant === "secondary" ? colors.text : variant === "danger" ? colors.background : colors.onAccent;
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      {...handlers}
       accessibilityRole="button"
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
@@ -28,6 +31,8 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
         {
           backgroundColor: bg,
           borderRadius: radii.md,
+          borderWidth: 2,
+          borderColor: focused ? colors.focusRing : "transparent",
           paddingHorizontal: spacing.lg,
           opacity: disabled ? 0.4 : pressed ? 0.85 : 1,
         },

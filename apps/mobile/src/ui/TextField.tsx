@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AccessibilityInfo, StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
+import { useFocusRing } from "./useFocusRing";
 import { useTheme } from "./theme";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 
 export function TextField({ label, value, onChangeText, error, keyboardType }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
+  const { focused, handlers } = useFocusRing();
   useEffect(() => {
     if (error) AccessibilityInfo.announceForAccessibility(error);
   }, [error]);
@@ -23,6 +25,7 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
+        {...handlers}
         accessibilityLabel={label}
         accessibilityHint={error}
         aria-invalid={Boolean(error)}
@@ -33,7 +36,8 @@ export function TextField({ label, value, onChangeText, error, keyboardType }: P
           {
             color: colors.text,
             backgroundColor: colors.surfaceRaised,
-            borderColor: error ? colors.danger : colors.borderStrong,
+            borderColor: error ? colors.danger : focused ? colors.focusRing : colors.borderStrong,
+            borderWidth: focused ? 2 : 1,
             borderRadius: radii.md,
             paddingHorizontal: spacing.md,
           },

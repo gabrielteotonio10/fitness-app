@@ -16,3 +16,4 @@ from this file.
 - App shell with Today, Train, Nutrition, Body and Profile tabs (placeholders) runs on web, iOS and Android.
 
 - Accessibility: stronger input borders, clearer form errors, better screen-reader behaviour for steppers and the language list.
+- Keyboard focus is now clearly visible on buttons, list rows and text fields.

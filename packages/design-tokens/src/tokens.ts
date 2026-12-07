@@ -5,6 +5,8 @@ export interface ColorTheme {
   border: string;
   /** Boundary of interactive controls: at least 3:1 (WCAG 1.4.11). */
   borderStrong: string;
+  /** Keyboard focus indicator: at least 3:1 against every surface (WCAG 2.4.11, 1.4.11). */
+  focusRing: string;
   text: string;
   textMuted: string;
   accent: string;
@@ -21,6 +23,7 @@ export const colors = {
     surfaceRaised: "#1D2027",
     border: "#2C303A",
     borderStrong: "#6B7280",
+    focusRing: "#8AB4FF",
     text: "#F4F5F7",
     textMuted: "#A3A9B6",
     accent: "#3DDC97",
@@ -35,6 +38,7 @@ export const colors = {
     surfaceRaised: "#EEF0F4",
     border: "#C9CED8",
     borderStrong: "#6B7384",
+    focusRing: "#1D4ED8",
     text: "#101217",
     textMuted: "#4A5160",
     accent: "#0B7A4B",

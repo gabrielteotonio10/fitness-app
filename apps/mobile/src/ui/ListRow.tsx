@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { minTouchTarget } from "@kinelo/design-tokens";
+import { useFocusRing } from "./useFocusRing";
 import { useTheme } from "./theme";
 
 interface Props {
@@ -12,16 +13,27 @@ interface Props {
 }
 
 export function ListRow({ title, subtitle, value, onPress, selected }: Props) {
-  const { colors, spacing, typography } = useTheme();
+  const { colors, radii, spacing, typography } = useTheme();
+  const { focused, handlers } = useFocusRing();
   const label = [title, subtitle, value].filter(Boolean).join(", ");
   return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
+      {...handlers}
       accessibilityRole={onPress ? (selected === undefined ? "button" : "radio") : "text"}
       accessibilityLabel={label}
       accessibilityState={selected === undefined ? undefined : { selected, checked: selected }}
-      style={[styles.row, { paddingVertical: spacing.sm, gap: spacing.md }]}
+      style={[
+        styles.row,
+        {
+          paddingVertical: spacing.sm,
+          gap: spacing.md,
+          borderRadius: radii.md,
+          borderWidth: 2,
+          borderColor: focused ? colors.focusRing : "transparent",
+        },
+      ]}
     >
       <View style={styles.flex}>
         <Text style={[typography.body, { color: colors.text }]}>{title}</Text>
