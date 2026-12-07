@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- You can now choose metric or imperial units and calories or kilojoules in Profile; the body profile form and its results follow your choice.
+
 - Translation fixes: the BMI result reads naturally in every language, numbers in steppers follow the chosen language, and screen reader labels are translated.
 
 - The Body tab now has a body profile form that estimates BMI, resting energy and daily energy use, always labelled as estimates (not saved yet).

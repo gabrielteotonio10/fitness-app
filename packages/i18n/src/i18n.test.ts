@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   SUPPORTED_LOCALES, resources, resolveLocale, parseLocalizedNumber, formatNumber,
-  cmToFeetInches, kgToLb, lbToKg, defaultUnitSystem, isRtl, createI18n,
+  cmToFeetInches, formatMass, formatHeight, formatVolume, formatEnergy, weightInputToKg, heightInputToCm, isUnitSystem, isEnergyUnit, unitSymbol, kgToLb, lbToKg, defaultUnitSystem, isRtl, createI18n,
 } from "./index";
 
 function keys(o: unknown, prefix = ""): string[] {
@@ -79,6 +79,29 @@ describe("units", () => {
   it("converts height", () => {
     expect(cmToFeetInches(180)).toEqual({ feet: 5, inches: 11 });
     expect(cmToFeetInches(182.9)).toEqual({ feet: 6, inches: 0 });
+  });
+  it("formats mass, height, volume and energy per system", () => {
+    expect(formatMass(80, "metric", "en")).toBe("80 kg");
+    expect(formatMass(80, "imperial", "en")).toBe("176.4 lb");
+    expect(formatMass(72.5, "metric", "pt-BR")).toBe("72,5 kg");
+    expect(formatHeight(180, "metric", "en")).toBe("180 cm");
+    expect(formatHeight(180, "imperial", "en")).toBe("5 ft 11 in");
+    expect(formatVolume(500, "imperial", "en")).toBe("17 fl oz");
+    expect(formatEnergy(2000, "kcal", "en")).toBe("2,000 kcal");
+    expect(formatEnergy(2000, "kj", "en")).toBe("8,368 kJ");
+  });
+  it("converts typed input back to storage units", () => {
+    expect(weightInputToKg(176.4, "imperial")).toBeCloseTo(80.01, 1);
+    expect(weightInputToKg(80, "metric")).toBe(80);
+    expect(heightInputToCm("imperial", 0, 5, 11)).toBeCloseTo(180.34, 2);
+    expect(heightInputToCm("metric", 175, 0, 0)).toBe(175);
+  });
+  it("validates stored preferences and exposes symbols", () => {
+    expect(isUnitSystem("imperial")).toBe(true);
+    expect(isUnitSystem("x")).toBe(false);
+    expect(isEnergyUnit("kj")).toBe(true);
+    expect(unitSymbol("kilogram", "en")).toBe("kg");
+    expect(unitSymbol("pound", "en")).toBe("lb");
   });
   it("defaults by region", () => {
     expect(defaultUnitSystem("US")).toBe("imperial");

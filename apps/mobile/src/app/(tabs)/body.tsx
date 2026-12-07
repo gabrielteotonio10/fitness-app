@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ScrollView, Text } from "react-native";
-import { formatNumber, parseLocalizedNumber } from "@kinelo/i18n";
+import { formatEnergy, formatNumber, heightInputToCm, parseLocalizedNumber, unitSymbol, weightInputToKg } from "@kinelo/i18n";
 import { summarizeBody, type BodySummary } from "@kinelo/shared";
 import { currentLocale, useT, type StringKey } from "@/i18n";
+import { useUnitPreference } from "@/units";
 import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { ListRow } from "@/ui/ListRow";
@@ -26,7 +27,10 @@ const ISSUE_KEYS: Record<string, StringKey> = {
 export default function Screen() {
   const t = useT();
   const { colors, typography, spacing } = useTheme();
+  const units = useUnitPreference();
+  const imperial = units.system === "imperial";
   const [height, setHeight] = useState("");
+  const [inches, setInches] = useState("");
   const [weight, setWeight] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [sex, setSex] = useState<Sex>("male");
@@ -41,8 +45,13 @@ export default function Screen() {
       {
         birthDate: birthDate.trim(),
         sex,
-        heightCm: parseLocalizedNumber(height, locale) ?? Number.NaN,
-        weightKg: parseLocalizedNumber(weight, locale) ?? Number.NaN,
+        heightCm: heightInputToCm(
+          units.system,
+          parseLocalizedNumber(height, locale) ?? Number.NaN,
+          parseLocalizedNumber(height, locale) ?? Number.NaN,
+          inches.trim() === "" ? 0 : (parseLocalizedNumber(inches, locale) ?? Number.NaN),
+        ),
+        weightKg: weightInputToKg(parseLocalizedNumber(weight, locale) ?? Number.NaN, units.system),
         activityLevel: activity,
         goal,
       },
@@ -71,8 +80,15 @@ export default function Screen() {
         {t("bodyProfile.title")}
       </Text>
       <Card>
-        <TextField label={t("bodyProfile.height")} value={height} onChangeText={setHeight} keyboardType="decimal-pad" error={err("heightCm")} />
-        <TextField label={t("bodyProfile.weight")} value={weight} onChangeText={setWeight} keyboardType="decimal-pad" error={err("weightKg")} />
+        {imperial ? (
+          <>
+            <TextField label={t("bodyProfile.withUnit", { label: t("bodyProfile.height"), unit: t("bodyProfile.feet") })} value={height} onChangeText={setHeight} keyboardType="number-pad" error={err("heightCm")} />
+            <TextField label={t("bodyProfile.inches")} value={inches} onChangeText={setInches} keyboardType="decimal-pad" />
+          </>
+        ) : (
+          <TextField label={t("bodyProfile.withUnit", { label: t("bodyProfile.height"), unit: unitSymbol("centimeter", locale) })} value={height} onChangeText={setHeight} keyboardType="decimal-pad" error={err("heightCm")} />
+        )}
+        <TextField label={t("bodyProfile.withUnit", { label: t("bodyProfile.weight"), unit: unitSymbol(imperial ? "pound" : "kilogram", locale) })} value={weight} onChangeText={setWeight} keyboardType="decimal-pad" error={err("weightKg")} />
         <TextField label={t("bodyProfile.birthDate")} value={birthDate} onChangeText={setBirthDate} keyboardType="numbers-and-punctuation" error={err("birthDate")} />
       </Card>
       <Text style={heading} accessibilityRole="header">{t("bodyProfile.sex")}</Text>
@@ -106,10 +122,10 @@ export default function Screen() {
               : t("bodyProfile.bmi", { value: formatNumber(summary.bmi, locale, { maximumFractionDigits: 1 }) })}
           </Text>
           <Text style={[typography.body, { color: colors.text }]}>
-            {t("bodyProfile.bmr", { kcal: formatNumber(summary.bmrKcal, locale) })}
+            {t("bodyProfile.bmr", { energy: formatEnergy(summary.bmrKcal, units.energy, locale) })}
           </Text>
           <Text style={[typography.body, { color: colors.text }]}>
-            {t("bodyProfile.tdee", { kcal: formatNumber(summary.tdeeKcal, locale) })}
+            {t("bodyProfile.tdee", { energy: formatEnergy(summary.tdeeKcal, units.energy, locale) })}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>
             {t("bodyProfile.margin", { percent: formatNumber(summary.energyMarginPercent, locale) })}

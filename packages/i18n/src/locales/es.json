@@ -60,12 +60,18 @@
   "settings": {
     "language": "Idioma",
     "languageSystem": "Idioma del dispositivo",
-    "languageHint": "Elige el idioma de la app"
+    "languageHint": "Elige el idioma de la app",
+    "units": "Unidades",
+    "unitsMetric": "Métrico (kg, cm)",
+    "unitsImperial": "Imperial (lb, pies, pulg)",
+    "energy": "Energía",
+    "energyKcal": "Calorías (kcal)",
+    "energyKj": "Kilojulios (kJ)"
   },
   "bodyProfile": {
     "title": "Perfil corporal",
-    "height": "Altura (cm)",
-    "weight": "Peso (kg)",
+    "height": "Altura",
+    "weight": "Peso",
     "birthDate": "Fecha de nacimiento (AAAA-MM-DD)",
     "sex": "Sexo usado en las estimaciones de calorías",
     "male": "Hombre",
@@ -84,8 +90,8 @@
     "calculate": "Calcular",
     "results": "Tus estimaciones",
     "bmi": "IMC: {{value}}",
-    "bmr": "Gasto en reposo: unas {{kcal}} kcal/día",
-    "tdee": "Gasto diario: unas {{kcal}} kcal/día",
+    "bmr": "Gasto en reposo: unas {{energy}}/día",
+    "tdee": "Gasto diario: unas {{energy}}/día",
     "margin": "Son estimaciones y pueden variar un {{percent}}% en tu caso. No son consejo médico.",
     "bmiLimits": "El IMC ignora la masa muscular, la edad y la forma del cuerpo; úsalo solo como referencia aproximada.",
     "cat_underweight": "Por debajo del rango habitual en adultos",
@@ -98,7 +104,10 @@
     "err_weight_loss_not_allowed_for_minors": "Los objetivos de pérdida de peso no están disponibles para menores de 18 años.",
     "err_invalid": "Revisa este valor.",
     "notSaved": "Aún sin guardar: el almacenamiento llega con la capa de datos sin conexión.",
-    "bmiWithCategory": "IMC: {{value}} ({{category}})"
+    "bmiWithCategory": "IMC: {{value}} ({{category}})",
+    "withUnit": "{{label}} ({{unit}})",
+    "feet": "Pies",
+    "inches": "Pulgadas"
   },
   "common": {
     "close": "Cerrar",

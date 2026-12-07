@@ -7,7 +7,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
-- [ ] [P1] [i18n] I18N-001: Unit preference (metric/imperial, kJ) store plus `formatUnit` via Intl.NumberFormat unit style; make body form labels unit-free and convert input/output. (i18n audit cycle 33)
+- [x] [P1] [i18n] I18N-001 (done cycle 34: UnitPreference store on Profile, formatMass/Height/Volume/Energy via Intl, kJ option, body form converts input and output; follow-ups: persist in F-009, imperial gallery demo, ft-in input uses two fields): Unit preference (metric/imperial, kJ).
 - [ ] [P2] [i18n] I18N-002: RTL readiness: call I18nManager.allowRTL/forceRTL on locale change, supportsRtl in app config, dir/lang on web, tab rail position by start side (_layout.tsx tabBarPosition). (audit 33)
 - [ ] [P2] [i18n] I18N-003: Replace "Date of birth (YYYY-MM-DD)" free text with a native date picker or locale-aware placeholder. (audit 33)
 - [ ] [P2] [i18n] I18N-004: Localised native strings (iOS InfoPlist permission prompts, display name, Android strings) via expo-localization plugin. (audit 33)

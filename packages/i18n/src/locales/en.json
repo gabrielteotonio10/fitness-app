@@ -60,12 +60,18 @@
   "settings": {
     "language": "Language",
     "languageSystem": "Device language",
-    "languageHint": "Choose the app language"
+    "languageHint": "Choose the app language",
+    "units": "Units",
+    "unitsMetric": "Metric (kg, cm)",
+    "unitsImperial": "Imperial (lb, ft, in)",
+    "energy": "Energy",
+    "energyKcal": "Calories (kcal)",
+    "energyKj": "Kilojoules (kJ)"
   },
   "bodyProfile": {
     "title": "Body profile",
-    "height": "Height (cm)",
-    "weight": "Weight (kg)",
+    "height": "Height",
+    "weight": "Weight",
     "birthDate": "Date of birth (YYYY-MM-DD)",
     "sex": "Sex used for calorie estimates",
     "male": "Male",
@@ -84,8 +90,8 @@
     "calculate": "Calculate",
     "results": "Your estimates",
     "bmi": "BMI: {{value}}",
-    "bmr": "Resting energy: about {{kcal}} kcal/day",
-    "tdee": "Daily energy use: about {{kcal}} kcal/day",
+    "bmr": "Resting energy: about {{energy}}/day",
+    "tdee": "Daily energy use: about {{energy}}/day",
     "margin": "These are estimates and can differ by about {{percent}}% for you. They are not medical advice.",
     "bmiLimits": "BMI ignores muscle mass, age and body shape, so treat it as a rough guide only.",
     "cat_underweight": "Below the usual adult range",
@@ -98,7 +104,10 @@
     "err_weight_loss_not_allowed_for_minors": "Weight-loss goals are not available under 18.",
     "err_invalid": "Check this value.",
     "notSaved": "Not saved yet: storage arrives with the offline data layer.",
-    "bmiWithCategory": "BMI: {{value}} ({{category}})"
+    "bmiWithCategory": "BMI: {{value}} ({{category}})",
+    "withUnit": "{{label}} ({{unit}})",
+    "feet": "Feet",
+    "inches": "Inches"
   },
   "common": {
     "close": "Close",

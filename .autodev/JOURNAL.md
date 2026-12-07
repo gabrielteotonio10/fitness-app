@@ -181,3 +181,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 33 (audit area 5 i18n, 2026-12-07)
 - i18n-reviewer audit: en/pt-BR/es key parity is complete. Fixed: BMI sentence now one key (no concatenation), margin percent formatted via Intl, NumericStepper uses the app locale and a translated a11y label, shared close/dismiss keys moved from gallery.* to common.*.
 - Added I18N-001..007 to the backlog (units preference, RTL, date picker, native strings, date/duration formatters, text expansion). Checks green. Next audit: area 6 at cycle 39.
+
+## Cycle 34 (build, 2026-12-07)
+- I18N-001: i18n package gained UnitPreference, formatMass/Height/Volume/Energy (Intl unit style, kJ option) and input converters with tests; mobile unit store (web persistence only) and Units/Energy pickers on Profile.
+- Body form now has unit-aware labels, feet and inches fields in imperial, and energy shown in kcal or kJ; keys added in en, pt-BR, es. Checks green. Next: cycle 35 build; Playwright visual check still pending; cycle 39 audit area 6.
