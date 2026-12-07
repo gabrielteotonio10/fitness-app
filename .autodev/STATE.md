@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 92 (build, done)
+- **Cycle**: 93 (research, nutrition third pass, in progress)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 92 finished)
+- **Current task**: cycle 93 research (nutrition third pass): update COMPETITORS.md and add NU-134+ backlog items
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
