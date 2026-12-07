@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 67 (build)
+- **Cycle**: 68 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 67 done)
+- **Current task**: none (cycle 68 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -51,3 +51,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 66 was research (nutrition second pass), no code. Cycle 67 build: workout tables + logging UI, or consent table. Cycle 69 audit area 1. Unverified: Lose It, YAZIO, FatSecret, Lifesum, Carbon pricing.
 
 - Cycle 67 shipped nutritionDiary.ts (N-003/N-007 part 1). Cycle 68 build: workout tables + logging UI, consent table, or diary UI. Cycle 69 audit area 1 (accessibility).
+
+- Cycle 68 shipped recovery.ts (R-005/R-006/R-007 core). Cycle 69 audit area 1 (accessibility). Cycle 70 build: workout tables + logging UI, consent table, or diary UI.
