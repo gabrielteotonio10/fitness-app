@@ -27,3 +27,5 @@ from this file.
 
 - Accessibility: stronger input borders, clearer form errors, better screen-reader behaviour for steppers and the language list.
 - Keyboard focus is now clearly visible on buttons, list rows and text fields.
+
+- Disabled and danger buttons now have clearer, higher-contrast colours in both themes.

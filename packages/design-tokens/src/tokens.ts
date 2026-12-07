@@ -14,6 +14,11 @@ export interface ColorTheme {
   success: string;
   warning: string;
   danger: string;
+  /** Text on a danger-coloured fill: at least 4.5:1. */
+  onDanger: string;
+  /** Disabled controls: exempt from WCAG contrast but kept legible (3:1) instead of using opacity. */
+  disabledBg: string;
+  disabledFg: string;
 }
 
 export const colors = {
@@ -31,6 +36,9 @@ export const colors = {
     success: "#4ADE80",
     warning: "#FBBF24",
     danger: "#FF6B6B",
+    onDanger: "#1A0505",
+    disabledBg: "#23262E",
+    disabledFg: "#8B91A0",
   },
   light: {
     background: "#F6F7F9",
@@ -46,6 +54,9 @@ export const colors = {
     success: "#136F36",
     warning: "#7F4D08",
     danger: "#B71C1C",
+    onDanger: "#FFFFFF",
+    disabledBg: "#E3E6EC",
+    disabledFg: "#5F6677",
   },
 } as const satisfies Record<"dark" | "light", ColorTheme>;
 

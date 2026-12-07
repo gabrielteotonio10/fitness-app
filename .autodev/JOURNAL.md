@@ -119,3 +119,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Added L-101..L-108 to the backlog and a research-log row in COMPETITORS.md. No code changed.
 - Store reviews were unreadable and pricing is unverified. Next research focus: app store reviews and forums.
 - Next: cycle 19 build (U-003 side rail, U-004 tokens, F-005 Toast/Sheet; Playwright check pending).
+
+## Cycle 19 (build, 2026-12-06)
+- U-004 done: onDanger, disabledBg, disabledFg tokens (both themes, contrast tests); Button no longer uses opacity for disabled.
+- Typecheck, lint, tests green. Short cycle on purpose; next: U-003 side rail, F-005 Toast/Sheet, Playwright check.

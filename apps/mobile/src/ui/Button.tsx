@@ -16,8 +16,10 @@ interface Props {
 export function Button({ label, onPress, variant = "primary", disabled = false, accessibilityHint }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
   const { focused, handlers } = useFocusRing();
-  const bg = variant === "primary" ? colors.accent : variant === "danger" ? colors.danger : colors.surfaceRaised;
-  const fg = variant === "secondary" ? colors.text : variant === "danger" ? colors.background : colors.onAccent;
+  const enabledBg = variant === "primary" ? colors.accent : variant === "danger" ? colors.danger : colors.surfaceRaised;
+  const enabledFg = variant === "secondary" ? colors.text : variant === "danger" ? colors.onDanger : colors.onAccent;
+  const bg = disabled ? colors.disabledBg : enabledBg;
+  const fg = disabled ? colors.disabledFg : enabledFg;
   return (
     <Pressable
       onPress={onPress}
@@ -34,7 +36,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
           borderWidth: 2,
           borderColor: focused ? colors.focusRing : variant === "secondary" ? colors.border : "transparent",
           paddingHorizontal: spacing.lg,
-          opacity: disabled ? 0.4 : pressed ? 0.85 : 1,
+          opacity: !disabled && pressed ? 0.85 : 1,
         },
       ]}
     >
