@@ -120,6 +120,8 @@ design system on phone, tablet and web; no new warnings.
   `packages/shared` with exhaustive unit tests and cited formulas.
 - Database: snake_case, `id uuid`, `created_at`/`updated_at`, soft delete where sync needs it,
   RLS on every table, indexes for every foreign key and common filter.
+- Commits are authored by the repository owner only: never add `Co-Authored-By: Claude` or
+  "Generated with Claude Code" lines to commits or PRs (enforced by `.githooks/commit-msg`).
 - Conventional Commits: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `chore`, `ci`,
   `build`, with a scope (`training`, `nutrition`, `health`, `ai`, `watch`, `web`, `api`, `db`,
   `i18n`, `a11y`, `design`).
