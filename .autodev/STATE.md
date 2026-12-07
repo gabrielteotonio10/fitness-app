@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 93 (research, done)
+- **Cycle**: 94 (audit area 5, i18n, in progress)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 93 finished)
+- **Current task**: cycle 94 audit area 5 (i18n): run i18n-reviewer, fix quick wins, queue the rest
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
