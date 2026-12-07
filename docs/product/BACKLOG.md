@@ -236,6 +236,25 @@ Evidence is low confidence: both agents used search snippets only and read no pa
 - [ ] [P3] [nutrition] L-121: Request written permission from AESAN/BEDCA and UNLu (ARGENFOODS); store replies in docs. Needs owner; add to NEEDS_HUMAN if pursued.
 - [ ] [P3] [research] L-122: Third pass still needed: gym ecosystem (TotalPass/Wellhub, Bluefit, Smart Fit, Tecnofit), pt-BR store reviews, SMAE and TCAC and Chilean tables, Yuka in Brazil (reported launch, 700k products claim unchecked), Sportlife/Runtastic in LatAm. Use WebFetch-capable agents and read pages.
 
+### Brazil and LatAm research follow-ups, third pass (cycle 78; gym ecosystem and food-table licences; V = page read, S = snippet only, verify before marketing claims)
+
+- [ ] [P1] [nutrition] L-129: Licence register rows in docs/THIRD_PARTY.md for TACO, TCAC, SMAE and INTA tables: owner, terms URL, permission email, status; nothing is seeded unless status is "cleared". Extends L-109/L-110. TACO copy says reproduction allowed with citation (S, USP copy; NEPA pages 404); TCAC page is "all rights reserved" (V, icbf.gov.co); SMAE is a commercial book (S).
+- [ ] [P1] [nutrition] L-130: Seed TACO with a "TACO 4ed, NEPA/Unicamp" source badge and citation screen, only after NEPA confirms by email (add to NEEDS_HUMAN). Depends on L-129. (Parity)
+- [ ] [P2] [ai] L-131: AI coach guardrails for Resolucao CFN 856/2026 (S): never presents as a nutritionist or "consulta", no before/after imagery, pt-BR "tool, not a nutrition professional" copy. Extends L-111. (Leapfrog)
+- [ ] [P2] [compliance] L-132: Regulatory watch: read the CFN fiscalization guide (24/11/2026, contents unread), the CFN AI/apps working group output (created 15/10/2026, V) and ANPD health-data guidance; record the effect on app copy.
+- [ ] [P2] [training] L-133: Gym workout-sheet import wizard (paste text, CSV, or photo/OCR of a "ficha de treino") with pt-BR exercise aliases, preview before save, offline except OCR. Merges with L-119. (Leapfrog; Tecnofit-style gym apps keep loads inside the gym account, S)
+- [ ] [P2] [data] L-134: Portable history export (CSV/JSON) plus a short guide for moving gym-app data in. Complements L-103 and TL-127. (Leapfrog)
+- [ ] [P2] [onboarding] L-135: Position as a free complement to TotalPass/Wellhub: optional "my gym network" field and on-device gym check-in log, no partner API; benefit-aware copy without upsell nags. Extends L-102. (V: both are employer-benefit marketplaces, not trackers)
+- [ ] [P2] [nutrition] L-136: On-device NOVA and Nutri-Score hint on barcode scans from Open Food Facts data, labelled as estimate, no brand rankings, ODbL attribution. Extends L-113. (Parity; Yuka launched in Brazil July 2026, S)
+- [ ] [P2] [nutrition] L-137: Sanity warning when a food's kcal disagrees with its macros (4/4/9 with tolerance). (Original; Tecnonutri wrong default dishes, S)
+- [ ] [P2] [health] L-138: Weight-entry timestamps are immutable across edit, import and sync, with a test. (Pain point; Tecnonutri rewrote history dates, S)
+- [ ] [P2] [privacy] L-139: "No ad or attribution SDKs" proof screen listing every third-party SDK. (Leapfrog; Tecnonutri Android ships AppsFlyer/Facebook/AdMob per Exodus, S)
+- [ ] [P3] [health] L-140: Manual body-composition entry templates for gym exam reports (Smart Body style) with source and uncertainty tags. Extends B-015. (V: smartfit.com.br)
+- [ ] [P3] [nutrition] L-141: Portion-equivalents view by food group built from our own data, not copied from SMAE. (Original)
+- [ ] [P3] [social] L-142: Account-free training-buddy sharing by QR. (Original)
+- [ ] [P3] [research] L-143: Retry pages that failed in cycle 78 (Reclame Aqui 403, Tecnofit timeout, OFF 503, Yuka PDF, Minsal 403, store reviews) via Playwright or mirrors; also Strava, Runtastic and Sportlife in LatAm. Closes L-122 only partly.
+- Cycle 78 facts (V): TotalPass 12 tiers R$0 to R$699.90, 40k+ gyms; Wellhub 11 plans R$0 to R$779.99; Smart Fit Fit R$99.90 and Black R$159.90 with 12-month commitment, Smart R$119.90 no commitment, one gym.
+
 ### Store reviews and forums research follow-ups (cycle 24)
 
 Evidence is low to medium confidence: Reddit threads were not retrievable; sources are blogs and aggregators, many from competitors.

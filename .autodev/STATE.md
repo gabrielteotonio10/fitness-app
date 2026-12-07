@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 77 (build, a11y)
+- **Cycle**: 78 (research, Brazil and LatAm third pass)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 77 done)
+- **Current task**: none (cycle 78 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 3 (performance; cycle 81)
-- **Next research focus**: Brazil and LatAm third pass (cycle 78; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: app store reviews and forums (cycle 84; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -71,3 +71,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 76 shipped html lang/dir (A11Y-006 part 1). Cycle 77 build: workout tables/logging UI or rest of A11Y-006. Cycle 78 research (Brazil/LatAm).
 
 - Cycle 77 shipped native RTL flag (I18nManager) and SkeletonGroup (A11Y-006 part 2; I18N-002 partly: tab rail by start side remains). Cycle 78 research (Brazil/LatAm). Cycle 79 build: workout tables/logging UI.
+
+- Cycle 78 was research (Brazil/LatAm third pass, no code; L-129..L-143). Cycle 79 build: workout tables/logging UI. Cycle 81 audit area 3 (performance).

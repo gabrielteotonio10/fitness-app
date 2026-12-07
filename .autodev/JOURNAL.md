@@ -374,3 +374,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 77 (build, a11y)
 - A11Y-006 part 2: SkeletonGroup (busy, Loading label, 3 locales) and native RTL flag via I18nManager in useDocumentLocale.
 - Mobile and i18n typecheck, lint, tests green; not device-verified. Next: cycle 78 research (Brazil/LatAm).
+
+## Cycle 78 (research, Brazil and LatAm third pass)
+- Two competitor-researcher agents: gym ecosystem (TotalPass, Wellhub, Smart Fit verified; Tecnofit, Yuka snippet-only) and food-table licences plus CFN 856 regulation. Reclame Aqui, OFF, Minsal blocked.
+- Added L-129..L-143 to the backlog, COMPETITORS.md log row, and a NEEDS_HUMAN item (email NEPA for TACO). No code changed.
+- Next: cycle 79 build.

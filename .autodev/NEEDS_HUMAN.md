@@ -22,3 +22,6 @@ and puts secrets only in untracked `.env` files or GitHub Actions secrets.
 | [ ] | Written permission/confirmation from NEPA/UNICAMP for using TACO inside the app (taco@unicamp.br) | TACO has no open licence | Reply summary in OWNER_NOTES.md |
 
 - (cycle 63) EAS: Expo account, `eas init` project id, Apple Developer and Google Play accounts, signing credentials. Trademark check of "Kinelo".
+
+## Cycle 78: food table permissions (low urgency)
+- Email NEPA/Unicamp (taco@unicamp.br) asking to confirm TACO 4th ed. reuse with citation in a free app; keep the reply in docs/. Needed before L-130. Same for ICBF (TCAC) and INTA (Chile) if those locales are pursued.
