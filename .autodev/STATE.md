@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 92 (build, in progress)
+- **Cycle**: 92 (build, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: XP-014 part 1 (undo toast for remove exercise and discard workout, reusing the action toast)
+- **Current task**: none (cycle 92 finished)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -88,3 +88,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 89 shipped XP-003 part 1 (card-based live workout, actions sheet, swipe-to-remove set, set completion pop + haptic, shared moveExercise, GestureHandlerRootView at root). 5.0 scan added XP-010..013. Cycle 90 research (training loggers). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast after set removal) or XP-010 ghost values. Visual flow script for an active workout: tmp/train-check.mjs is git-ignored; recreate from the cycle 89 journal idea if needed (drive Start workout, Add exercise, fill "Set 1, Reps").
 - Cycle 90 was research (training loggers third pass, no code; TL-128 done, TL-129..TL-145 added; P1: TL-131 per-hand/left-right load model, TL-132 assisted/weighted bodyweight sets). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast) or XP-010 ghost values; consider TL-131 before volume/PR analytics harden. Cycle 93 research (nutrition, 5.0 scans in between); cycle 94 audit area 5 (i18n).
 - Cycle 91 shipped XP-003 part 2a (undo toast after removing a set; action toasts in ui/toastStore + Toast). 5.0 scan added XP-014 (undo everywhere + Recently deleted, P1) and XP-015. Cycle 92 build: XP-014 part 1 (undo for remove exercise/discard reuses the action toast), XP-010 ghost values, or TL-131 load model; drag to reorder still open in XP-003. Cycle 93 research (nutrition); cycle 94 audit area 5 (i18n).
+- Cycle 92 shipped XP-014 part 1 (undo toasts for remove exercise, finish, discard; shared insertExercise; store finish/discard return the prior session, restoreSession refuses to overwrite a newer one) and fixed the stale Train empty-state copy. 5.0 scan (nutrition) added NU-132 (P1 usual-food suggestions), NU-133; screenshots added XP-016 (P1 summary celebration card) and UX-005 (toast overlaps bottom actions). Flow script tmp/undo2-check.mjs (git-ignored). Cycle 93 research (nutrition third pass; avoid duplicating NU-132/133). Cycle 94 audit area 5 (i18n). Next build: XP-016, XP-010 ghost values, TL-131 load model, or XP-003 drag to reorder.

@@ -173,3 +173,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Playwright flow (tmp/undo-check.mjs, git-ignored; swipe starts on the set badge, not an input) at 390/1440 in both themes: 4 sets -> 3 -> undo -> 4, values intact, no page errors.
 - 5.0 scan (post-workout): XP-014 undo everywhere + Recently deleted (P1), XP-015 per-muscle recovery estimate (P2), Hevy share cards reinforce T-008.
 - Drag to reorder deferred (stays in XP-003). Next: cycle 92 build (XP-014 part 1 or XP-010/TL-131), cycle 93 research (nutrition).
+
+## Cycle 92 (build, XP-014 part 1)
+- Shared insertExercise (clamped, idempotent, refuses finished sessions; 3 tests). Store removeExercise returns {entry, index}; finish/discard return the prior session; restoreExercise/restoreSession undo them (3 tests; restoreSession refuses when a different session is running).
+- ExerciseCard "Remove exercise" and the Train Finish/Discard buttons show action toasts with Undo (haptics: tap, success on finish, selection on undo). New i18n keys exerciseRemoved/workoutDiscarded/workoutFinished in en, pt-BR, es; stale "Logging is coming soon" Train copy replaced.
+- Playwright flow (tmp/undo2-check.mjs) at 390/1440 in both themes: remove 2->1->undo 2, discard->undo restores reps, finish->undo resumes; no page errors.
+- Screenshots showed the plain-text summary (XP-016, P1) and toasts overlapping bottom actions (UX-005). 5.0 scan (nutrition): NU-132 (P1), NU-133, Cronometer note on A-004.
+- Next: cycle 93 research (nutrition), cycle 94 audit area 5 (i18n).

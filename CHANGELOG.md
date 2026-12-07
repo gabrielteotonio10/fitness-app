@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Training: Undo now works for more than sets. After removing an exercise, finishing a workout or discarding one, an "Undo" button appears for a few seconds and brings everything back exactly as it was, including sets you had planned but not done.
+
 - Training: removed a set by mistake? An "Undo" button now appears for a few seconds and puts the set back exactly where it was, with its weight and reps.
 
 - Training: a live workout is now a set of exercise cards. Each card shows the muscles it trains, a small ring that fills as you finish sets, and a tidy table of sets with weight and reps. Tick a set with the round button and it pops with a light haptic on phones. Swipe a set left to remove it. Use the ... button, or press and hold the exercise name, to see details, move the exercise up or down, or remove it. Screen readers get all of these as actions, and motion stays still when your device asks for reduced motion.
