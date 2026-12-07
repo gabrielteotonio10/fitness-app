@@ -136,3 +136,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 22 (build, 2026-12-06)
 - PF-001 part: Button and ListRow wrapped in React.memo; ThemeProvider judged unnecessary (useTheme is already stable).
 - Typecheck, lint, tests green. Short cycle; next: U-003 side rail, F-005 Sheet, Playwright check.
+
+## Cycle 24 (research, 2026-12-06)
+- Store reviews and forums research via two competitor-researcher agents (training, nutrition).
+- Reddit unreachable; evidence is blogs and aggregators, low to medium confidence. Cronometer Gold pricing verified first-party.
+- Added S-101..S-109 to the backlog and a research-log row. No code changed.
+- Next: cycle 25 build (U-003 side rail, F-005 Sheet, Playwright check); cycle 27 audit area 4 (security).

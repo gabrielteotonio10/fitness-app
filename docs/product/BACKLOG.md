@@ -187,6 +187,20 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P3] [nutrition] L-108: Consultation-ready PDF diary report for a nutritionist (averages, weight trend, uncertainty labels). (Original; bridges to Dietbox/Nutrium professionals)
 - Note: LGPD in-app panel is already covered by F-014. Pricing figures in this research are unverified (secondary sources).
 
+### Store reviews and forums research follow-ups (cycle 24)
+
+Evidence is low to medium confidence: Reddit threads were not retrievable; sources are blogs and aggregators, many from competitors.
+
+- [ ] [P1] [sync] S-101: Large-history scale test: 5000 workouts sync, render and survive with no deletions; visible sync status and one-tap full backup. (Strong reportedly deletes data on big accounts; macpowerusers forum)
+- [ ] [P2] [training] S-102: Raise T-011 to include JEFIT and Fitbod CSV importers; 1000-workout file imports offline with preview and no duplicates. (switcher lock-in)
+- [ ] [P2] [training] S-103: Explainable progression: each suggested weight shows its reason and can be overridden. (Fitbod "black box" complaints)
+- [ ] [P2] [training] S-104: Rest timer reliability suite: survives backgrounding and locked screen on iOS and Android; Live Activity and watch. (Hevy timer complaints)
+- [ ] [P1] [nutrition] S-105: Free unlimited barcode scanning, offline cache; per-entry trust badge (see X-018). (MyFitnessPal scanner paywall is the best-known complaint)
+- [ ] [P1] [nutrition] S-106: Photo AI shows a range and confidence, portions adjustable before saving. (photo tools reportedly underestimate meals, unconfirmed ~33% figure)
+- [ ] [P2] [nutrition] S-107: Merge duplicate foods, flag conflicting values for the same barcode, one-tap "report wrong data". (crowd-sourced DB complaints)
+- [ ] [P2] [nutrition] S-108: Voice logging, recipe import, fasting timer and long report history free (Cronometer Gold-only). Covers X-017.
+- [ ] [P2] [web] S-109: Extend X-020 into an in-app "free forever" promise and free-tier list; no feature moves behind a paywall after launch.
+
 ## Done
 
 (Move finished items here with the commit hash.)
