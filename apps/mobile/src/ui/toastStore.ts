@@ -7,6 +7,12 @@ export interface ToastItem {
 }
 
 export const TOAST_DURATION_MS = 4000;
+/** Errors stay longer so people with slower reading or screen readers can act on them (WCAG 2.2.1). */
+export const TOAST_ERROR_DURATION_MS = 10000;
+
+export function toastDuration(kind: ToastKind): number {
+  return kind === "error" ? TOAST_ERROR_DURATION_MS : TOAST_DURATION_MS;
+}
 const MAX_VISIBLE = 3;
 
 type Listener = () => void;

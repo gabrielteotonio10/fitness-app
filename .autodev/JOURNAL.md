@@ -353,3 +353,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents (first-party features, pain points). First agent was shallow (5 calls): only Oura paywall and Health Connect docs verified; Apple Watch UX and vendor pricing not reached (HW-119).
 - Added HW-101..HW-119 to the backlog (quota-aware sync, write retry, sync status/doctor, free export, safe-mode profile) and a COMPETITORS.md log row. Many claims are indirect and flagged. No code changed.
 - Next: cycle 73 build.
+
+## Cycle 73 (build, a11y, 2026-12-07)
+- A11Y-004: Toast errors stay 10 s (toastDuration, tested), timer pauses on hover/focus, role alert removed (host live region announces once), decorative mark hidden.
+- Mobile typecheck, lint, tests green; not verified in browser (CH-003 pending). Next: cycle 74 build.

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createToastStore } from "./toastStore";
+import { createToastStore, toastDuration, TOAST_DURATION_MS } from "./toastStore";
 
 describe("toast store", () => {
   it("adds toasts with unique ids and notifies subscribers", () => {
@@ -38,5 +38,13 @@ describe("toast store", () => {
     off();
     store.show("x");
     expect(listener).not.toHaveBeenCalled();
+  });
+});
+
+describe("toast duration", () => {
+  it("keeps errors on screen at least 10 s and others at the default", () => {
+    expect(toastDuration("error")).toBeGreaterThanOrEqual(10000);
+    expect(toastDuration("info")).toBe(TOAST_DURATION_MS);
+    expect(toastDuration("success")).toBe(TOAST_DURATION_MS);
   });
 });

@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 72 (research, health and wearables)
+- **Cycle**: 73 (build, a11y)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 72 done)
+- **Current task**: none (cycle 73 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -61,3 +61,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 71 shipped A11Y-002 (Sheet focus to title, restore on close, Escape on web). Cycle 72 research (health and wearables). Cycle 73 build: workout tables/logging UI or A11Y-004.
 
 - Cycle 72 was research (health and wearables third pass, no code; HW-101..119). Cycle 73 build: workout tables/logging UI or A11Y-004. Cycle 75 audit area 2.
+
+- Cycle 73 shipped A11Y-004 (Toast durations/pause/single announcement). Cycle 74 build: workout tables/logging UI or A11Y-005. Cycle 75 audit area 2.

@@ -1,9 +1,9 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "@/i18n";
 import { useTheme } from "./theme";
-import { TOAST_DURATION_MS, toastStore, type ToastItem } from "./toastStore";
+import { toastDuration, toastStore, type ToastItem } from "./toastStore";
 
 /** Show a short, non-blocking message. Pass an already translated string. */
 export const showToast = toastStore.show;
@@ -11,17 +11,25 @@ export const showToast = toastStore.show;
 function ToastView({ item }: { item: ToastItem }) {
   const t = useT();
   const { colors, spacing, radii, typography } = useTheme();
+  // The dismiss timer is paused while the pointer hovers or keyboard focus is on the toast.
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(() => toastStore.dismiss(item.id), TOAST_DURATION_MS);
+    if (paused) return;
+    const timer = setTimeout(() => toastStore.dismiss(item.id), toastDuration(item.kind));
     return () => clearTimeout(timer);
-  }, [item.id]);
+  }, [item.id, item.kind, paused]);
   // Colour is never the only cue: errors and successes also differ by the leading mark.
   const accent = item.kind === "error" ? colors.danger : item.kind === "success" ? colors.success : colors.border;
   const mark = item.kind === "error" ? "!" : item.kind === "success" ? "✓" : "i";
   return (
     <Pressable
-      accessibilityRole="alert"
+      // No role="alert": the host live region already announces it, so it is spoken once.
+      accessibilityRole="button"
       accessibilityLabel={item.message}
+      onHoverIn={() => setPaused(true)}
+      onHoverOut={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       accessibilityHint={t("common.dismiss")}
       onPress={() => toastStore.dismiss(item.id)}
       style={[
@@ -35,7 +43,12 @@ function ToastView({ item }: { item: ToastItem }) {
         },
       ]}
     >
-      <Text style={[typography.body, { color: accent }]} importantForAccessibility="no">
+      <Text
+        style={[typography.body, { color: accent }]}
+        importantForAccessibility="no"
+        accessibilityElementsHidden
+        aria-hidden
+      >
         {mark}
       </Text>
       <Text style={[typography.body, styles.message, { color: colors.text }]}>{item.message}</Text>
