@@ -119,3 +119,5 @@ from this file.
 - Toasts: error messages stay visible longer, pause while hovered or focused, and are announced once by screen readers.
 
 - Web: the page language and text direction now follow the app language.
+
+- Loading placeholders are now announced as "Loading" by screen readers, and right-to-left languages set the native layout direction.

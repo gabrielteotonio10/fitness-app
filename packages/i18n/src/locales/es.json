@@ -110,6 +110,7 @@
     "inches": "Pulgadas"
   },
   "common": {
+    "loading": "Cargando",
     "close": "Cerrar",
     "dismiss": "Cerrar",
     "stepperValue": "{{label}}: {{value}}"

@@ -370,3 +370,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 76 (build, a11y)
 - A11Y-006 part 1: useDocumentLocale sets html lang and dir from the active locale on web. Mobile typecheck, lint, tests green; not browser-verified.
 - Next: cycle 77 build (workout tables/logging UI), cycle 78 research (Brazil/LatAm).
+
+## Cycle 77 (build, a11y)
+- A11Y-006 part 2: SkeletonGroup (busy, Loading label, 3 locales) and native RTL flag via I18nManager in useDocumentLocale.
+- Mobile and i18n typecheck, lint, tests green; not device-verified. Next: cycle 78 research (Brazil/LatAm).

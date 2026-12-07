@@ -110,6 +110,7 @@
     "inches": "Polegadas"
   },
   "common": {
+    "loading": "Carregando",
     "close": "Fechar",
     "dismiss": "Dispensar",
     "stepperValue": "{{label}}: {{value}}"

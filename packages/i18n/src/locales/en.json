@@ -110,6 +110,7 @@
     "inches": "Inches"
   },
   "common": {
+    "loading": "Loading",
     "close": "Close",
     "dismiss": "Dismiss",
     "stepperValue": "{{label}}: {{value}}"

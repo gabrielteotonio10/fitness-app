@@ -8,7 +8,7 @@ import { ListRow } from "@/ui/ListRow";
 import { NumericStepper } from "@/ui/NumericStepper";
 import { Sheet } from "@/ui/Sheet";
 import { VirtualList } from "@/ui/VirtualList";
-import { Skeleton } from "@/ui/Skeleton";
+import { Skeleton, SkeletonGroup } from "@/ui/Skeleton";
 import { TextField } from "@/ui/TextField";
 import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
@@ -74,8 +74,10 @@ const noop = () => undefined;
         </Card>
         <Card>
           {heading("loading")}
-          <Skeleton height={24} width="60%" />
-          <Skeleton />
+          <SkeletonGroup>
+            <Skeleton height={24} width="60%" />
+            <Skeleton />
+          </SkeletonGroup>
         </Card>
       <Card>
           {heading("list")}
