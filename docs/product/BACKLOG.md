@@ -170,6 +170,18 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P3] [design] U-008: TextField shows errors after blur/submit only; Skeleton pulse with reduce motion; stepper unit label, long-press repeat, tap-to-edit (see A-006); gallery entries for skeleton/error/offline.
 - [x] [P3] [design] U-009 (done cycle 15): secondary Button gets a 1px border to separate from cards.
 
+### Brazil and LatAm research follow-ups (cycle 18)
+
+- [ ] [P1] [nutrition] L-101: Locally named foods and household measures (pao frances, colher de sopa, concha) with grams, source and edition shown, offline. Extends N-002. (Parity; Yazio users request TACO, yazioen.featureupvote.com)
+- [ ] [P1] [onboarding] L-102: "Honest pricing" screen: free tier visible, no lock-in, no trial traps, plain cancel path. (Leapfrog; renewal/cancel complaints, Reclame Aqui: Smart Fit, WebDiet)
+- [ ] [P2] [data] L-103: Athlete keeps and can edit full history if a coach stops sharing. (Leapfrog; MFit access complaints, Reclame Aqui)
+- [ ] [P2] [training] L-104: Share a workout sheet (ficha) as link or file, opens offline, no account. Complements L-006. (Parity; MFit trainer-to-student model)
+- [ ] [P2] [nutrition] L-105: Share a day or plan as WhatsApp-ready text plus deep link. (Original; WhatsApp is the BR coaching channel, no competitor integrates it)
+- [ ] [P2] [payments] L-106: If paid tiers ever exist: ADR on Pix via web checkout and a non-auto-renewing option. (Parity; Strava added Pix Feb 2026, canaltech.com.br)
+- [ ] [P3] [nutrition] L-107: Regional LatAm food packs (MX, AR, CO, PE) and "restaurante por quilo" scale-weight mode. (Original; Fitia is incumbent, paid)
+- [ ] [P3] [nutrition] L-108: Consultation-ready PDF diary report for a nutritionist (averages, weight trend, uncertainty labels). (Original; bridges to Dietbox/Nutrium professionals)
+- Note: LGPD in-app panel is already covered by F-014. Pricing figures in this research are unverified (secondary sources).
+
 ## Done
 
 (Move finished items here with the commit hash.)

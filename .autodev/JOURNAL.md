@@ -113,3 +113,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 17 (build, 2026-12-06)
 - U-003 part: tab scenes capped at 720px and centred; Stack content background set to theme colour.
 - Typecheck, lint, tests green. Playwright visual check not done (pending with U-001); side rail from 1024px still open.
+
+## Cycle 18 (research, 2026-12-06)
+- Brazil/LatAm research via competitor-researcher: MFit, Dietbox, Nutrium, Tecnonutri, Fitia, Smart Fit, Strava Pix.
+- Added L-101..L-108 to the backlog and a research-log row in COMPETITORS.md. No code changed.
+- Store reviews were unreadable and pricing is unverified. Next research focus: app store reviews and forums.
+- Next: cycle 19 build (U-003 side rail, U-004 tokens, F-005 Toast/Sheet; Playwright check pending).

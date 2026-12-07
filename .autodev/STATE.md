@@ -2,7 +2,7 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 17 (build)
+- **Cycle**: 18 (research)
 - **Phase**: 0 (Foundation), in progress
 - **Current task**: none (next: U-003 side rail, U-004 tokens, U-002 remainder, F-005 Toast/Sheet; Playwright check of U-001/U-003 pending)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
@@ -10,7 +10,7 @@ Machine-readable enough for the next session; keep it short and current.
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 3 (performance; cycle 21)
-- **Next research focus**: Brazil and LatAm (health/wearables done cycle 12; first-party pricing for Whoop/Oura/Strava still unverified, see X-004)
+- **Next research focus**: app store reviews and forums (Brazil/LatAm done cycle 18; first-party pricing for Whoop/Oura/Strava still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
