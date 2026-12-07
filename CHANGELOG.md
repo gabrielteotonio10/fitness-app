@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Profile checks: age must be at least 13, and weight-loss goals are not available to users under 18.
+
 - Added the body calculation engine (BMI, resting energy, daily energy needs, lean mass, FFMI, waist-to-height) with cited formulas; shown later as estimates with their limits.
 
 - Security hardening: app data is excluded from Android cloud backups, unneeded Android permissions are blocked, and a security reporting policy was added.
