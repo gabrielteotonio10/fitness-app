@@ -2,7 +2,7 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 14 (build)
+- **Cycle**: 15 (audit: UX and visual polish)
 - **Phase**: 0 (Foundation), in progress
 - **Current task**: none (next: F-005 Toast/Sheet; cycle 15 is audit area 2 UX; Playwright re-check of the new stepper layout pending)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
