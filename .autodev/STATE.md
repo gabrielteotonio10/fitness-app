@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 6 (research, done)
+- **Cycle**: 7 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 6 was research only; next: F-005 part 2 base components + gallery, F-006 locale switcher, F-016 verify CI)
+- **Current task**: cycle 7: F-005 part 2 (base components Button, Card, ListRow, TextField, NumericStepper, Skeleton + gallery screen); Toast and Sheet deferred
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
