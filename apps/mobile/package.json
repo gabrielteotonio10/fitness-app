@@ -39,6 +39,7 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
-    "@types/react": "~19.3.3"
+    "@types/react": "~19.3.3",
+    "eslint-plugin-react-hooks": "^7.1.1"
   }
 }
