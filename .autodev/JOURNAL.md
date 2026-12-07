@@ -389,3 +389,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - T-004 part 5: RestTimer component on the Train tab (derived from session so it survives restart, +30 s extend, skip, timer role label; A11Y-007 extend control). Keys in en/pt-BR/es.
 - Mobile typecheck, lint, tests and i18n tests green; not browser-checked. Previous performance inline deferred: needs workout history tables (Docker).
 - Cycle 81 audit area 3 (performance).
+
+## Cycle 81 (audit, performance)
+- performance-auditor measured web bundle 3.3 MB (entry 1.13 MB, train chunk 952 KB = exercise seed) and found sync seed parse, per-keystroke draft writes, no memo on SetRow, rest timer ticking after end.
+- Fixed: debounced draft persistence (400 ms, flush on every other transition and on app background, new test), memo SetRow, RestTimer interval stops when finished. Mobile typecheck, lint, tests green.
+- Queued PERF-001..004. Next: cycle 82 build (PERF-001 is a good P1 pick), cycle 84 research (store reviews/forums).

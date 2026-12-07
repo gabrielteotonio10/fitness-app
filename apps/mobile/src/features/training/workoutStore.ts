@@ -5,6 +5,9 @@ import {
 } from "@kinelo/shared";
 import type { KeyValueStore } from "../../data/keyValue";
 
+/** Trailing delay for coalescing draft writes while the user types a weight or reps value. */
+export const PERSIST_DEBOUNCE_MS = 400;
+
 export interface WorkoutState {
   /** The in-progress session, or null when none is running. */
   readonly active: WorkoutSession | null;
@@ -27,17 +30,32 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
   let state: WorkoutState = { active: parseWorkoutDraft(prefs.get(WORKOUT_DRAFT_KEY)), finished: null };
   const listeners = new Set<() => void>();
 
-  function commit(next: WorkoutState): void {
+  let pending: ReturnType<typeof setTimeout> | null = null;
+
+  /** Write the current draft now and cancel any scheduled write. */
+  function flush(): void {
+    if (pending !== null) {
+      clearTimeout(pending);
+      pending = null;
+    }
+    prefs.set(WORKOUT_DRAFT_KEY, state.active ? serializeWorkoutDraft(state.active) : "");
+  }
+
+  /** Typing edits are coalesced; every other transition persists immediately. */
+  function commit(next: WorkoutState, deferPersist = false): void {
     state = next;
-    if (next.active) prefs.set(WORKOUT_DRAFT_KEY, serializeWorkoutDraft(next.active));
-    else prefs.set(WORKOUT_DRAFT_KEY, "");
+    if (deferPersist && next.active) {
+      if (pending === null) pending = setTimeout(flush, PERSIST_DEBOUNCE_MS);
+    } else {
+      flush();
+    }
     listeners.forEach((l) => l());
   }
 
-  function change(fn: (s: WorkoutSession) => WorkoutSession): boolean {
+  function change(fn: (s: WorkoutSession) => WorkoutSession, deferPersist = false): boolean {
     if (!state.active) return false;
     try {
-      commit({ ...state, active: fn(state.active) });
+      commit({ ...state, active: fn(state.active) }, deferPersist);
       return true;
     } catch {
       return false;
@@ -60,7 +78,9 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
     removeExercise: (entryId: string) => change((s) => removeExercise(s, entryId)),
     addSet: (entryId: string) => change((s) => addSet(s, entryId, newId())),
     updateSet: (entryId: string, setId: string, patch: { weightKg?: number; reps?: number; type?: SetType }) =>
-      change((s) => updateSet(s, entryId, setId, patch)),
+      change((s) => updateSet(s, entryId, setId, patch), true),
+    /** Persist any coalesced edit now (call when the app goes to the background). */
+    flush,
     removeSet: (entryId: string, setId: string) => change((s) => removeSet(s, entryId, setId)),
     completeSet: (entryId: string, setId: string) => change((s) => completeSet(s, entryId, setId, now())),
     uncompleteSet: (entryId: string, setId: string) => change((s) => uncompleteSet(s, entryId, setId)),

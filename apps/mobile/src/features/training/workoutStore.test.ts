@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { WORKOUT_DRAFT_KEY } from "@kinelo/shared";
 import { MemoryKeyValue } from "../../data/keyValue";
 import { createWorkoutStore } from "./workoutStore";
@@ -18,6 +18,27 @@ describe("workoutStore", () => {
     expect(entry).not.toBeNull();
     store.addSet(entry as string);
     expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain("bench-press");
+  });
+
+  it("coalesces typing writes and flushes on transitions", () => {
+    vi.useFakeTimers();
+    try {
+      const { store, prefs } = make();
+      store.start();
+      const entry = store.addExercise("squat") as string;
+      store.addSet(entry);
+      const setId = store.getState().active?.exercises[0]?.sets[0]?.id as string;
+      store.updateSet(entry, setId, { reps: 5 });
+      store.updateSet(entry, setId, { reps: 55 });
+      expect(prefs.get(WORKOUT_DRAFT_KEY)).not.toContain("55");
+      vi.advanceTimersByTime(400);
+      expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain("55");
+      store.updateSet(entry, setId, { reps: 8 });
+      store.flush();
+      expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain("8");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("resumes a saved session in a new store (app killed)", () => {

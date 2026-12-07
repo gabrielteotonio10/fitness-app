@@ -39,11 +39,13 @@ export function RestTimer({ session }: { session: WorkoutSession }) {
   const extension = extra.key === key ? extra.seconds : 0;
   const remaining = key === skippedKey ? null : restRemainingSeconds(session, now - extension * 1000);
 
+  const running = remaining !== null;
   useEffect(() => {
     setNow(Date.now());
+    if (!running) return undefined;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [key]);
+  }, [key, running]);
 
   if (remaining === null) return null;
 

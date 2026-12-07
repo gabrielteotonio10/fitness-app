@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { formatNumber, kgToLb, lbToKg, parseLocalizedNumber, type UnitSystem } from "@kinelo/i18n";
 import type { SessionSet } from "@kinelo/shared";
@@ -21,7 +21,7 @@ function display(kg: number, system: UnitSystem): string {
   return formatNumber(v, currentLocale(), { maximumFractionDigits: 1 });
 }
 
-export function SetRow({ entryId, set, index, system }: Props) {
+export const SetRow = memo(function SetRow({ entryId, set, index, system }: Props) {
   const t = useT();
   const { spacing, typography, colors } = useTheme();
   const [weight, setWeight] = useState(display(set.weightKg, system));
@@ -70,7 +70,7 @@ export function SetRow({ entryId, set, index, system }: Props) {
       <Button label={t("workout.removeSet")} variant="secondary" onPress={() => workoutStore.removeSet(entryId, set.id)} />
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "flex-end" },

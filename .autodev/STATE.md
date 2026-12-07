@@ -4,12 +4,12 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 81 (audit, performance)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 81 audit area 3 (performance)
+- **Current task**: none (cycle 81 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 3 (performance; cycle 81)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 4 (security and privacy; cycle 87)
 - **Next research focus**: app store reviews and forums (cycle 84; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -76,3 +76,4 @@ Machine-readable enough for the next session; keep it short and current.
 
 - Cycle 79 shipped the Train tab logging UI (features/training). Cycle 80 build: rest timer UI + previous performance inline, or consent table. Cycle 81 audit area 3 (performance; note the 950 KB exercise seed chunk).
 - Cycle 80 shipped RestTimer (T-004 part 5). Cycle 81 audit area 3 (performance). Previous performance inline needs workout tables.
+- Cycle 81 audit area 3 done (PERF-001..004; debounced draft writes shipped). Cycle 82 build: PERF-001 or consent table. Cycle 84 research.

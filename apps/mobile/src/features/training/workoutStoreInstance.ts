@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { AppState } from "react-native";
 import { localPrefs } from "../../data/localPrefs";
 import { createWorkoutStore, type WorkoutState } from "./workoutStore";
 
@@ -11,6 +12,11 @@ function newId(): string {
 }
 
 export const workoutStore = createWorkoutStore({ prefs: localPrefs, now: Date.now, newId });
+
+// Persist coalesced edits as soon as the app leaves the foreground.
+AppState.addEventListener("change", (status) => {
+  if (status !== "active") workoutStore.flush();
+});
 
 export function useWorkoutState(): WorkoutState {
   return useSyncExternalStore(workoutStore.subscribe, workoutStore.getState, workoutStore.getState);
