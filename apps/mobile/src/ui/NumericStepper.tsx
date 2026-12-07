@@ -14,6 +14,9 @@ interface Props {
   formatValue?: (value: number) => string;
 }
 
+const defaultNumberFormat = new Intl.NumberFormat();
+const defaultFormat = (v: number) => defaultNumberFormat.format(v);
+
 export function NumericStepper({
   label,
   value,
@@ -23,7 +26,7 @@ export function NumericStepper({
   max = Number.POSITIVE_INFINITY,
   decrementLabel,
   incrementLabel,
-  formatValue = (v) => new Intl.NumberFormat().format(v),
+  formatValue = defaultFormat,
 }: Props) {
   const { colors, spacing, typography } = useTheme();
   const clamp = (v: number) => Math.min(max, Math.max(min, v));

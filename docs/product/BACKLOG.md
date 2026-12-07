@@ -7,6 +7,11 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
+- [ ] [P2] [perf] PF-001: Single ThemeProvider at root plus React.memo on ListRow/Button before the first long list (cycle 21 audit #4, #8).
+- [ ] [P2] [perf] PF-002: Language switch must re-render every consumer of t() (tab titles may stay stale); add a useT hook and a test (audit #5).
+- [ ] [P2] [perf] PF-003: Add @shopify/flash-list and build the first virtualised list; decide whether to keep Reanimated/worklets until first animation lands (audit #9).
+- [ ] [P2] [perf] PF-004: Turbo task inputs/outputs, CI `--filter=...[origin/main]`, web bundle size check (audit #10, #11).
+- [ ] [P3] [perf] PF-005: i18n lazy-load locales and reuse one i18next instance once keys pass ~500; split ToastHost so insets subscribe only when a toast shows (audit #6, #12).
 ### Phase 0: Foundation
 
 - [x] [P1] [mobile] F-004 (done cycle 4; tabs use default icons, temporary string lookup until F-006/F-005): Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.

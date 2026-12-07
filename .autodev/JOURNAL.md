@@ -127,3 +127,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 20 (build, 2026-12-06)
 - F-005 part 3: Toast (pure store with tests, ToastHost mounted in root layout, live region, mark + colour cue, auto-dismiss 4s, tap to dismiss) and gallery demo; i18n keys in en, pt-BR, es.
 - Typecheck, lint, tests green. Playwright check of toast not done; Sheet still open.
+
+## Cycle 21 (audit: performance, 2026-12-06)
+- performance-auditor reviewed startup, theme, i18n, components, bundle, turbo. Startup path is lean.
+- Fixed: Ionicons imported directly (avoids exporting 19 icon fonts on web), stable useTheme object, NumericStepper Intl.NumberFormat hoisted.
+- Logged PF-001..PF-005. Not measured on device; web export sizes only.
