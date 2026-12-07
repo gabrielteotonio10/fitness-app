@@ -1,4 +1,33 @@
 {
-  "tabs": { "today": "Today", "train": "Train", "nutrition": "Nutrition", "body": "Body", "profile": "Profile" },
-  "placeholder": { "comingSoon": "{{name}} is coming soon." }
+  "tabs": {
+    "today": "Today",
+    "train": "Train",
+    "nutrition": "Nutrition",
+    "body": "Body",
+    "profile": "Profile"
+  },
+  "placeholder": {
+    "comingSoon": "{{name}} is coming soon."
+  },
+  "gallery": {
+    "title": "Component gallery",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "danger": "Delete",
+    "disabled": "Disabled",
+    "field": "Fields",
+    "fieldLabel": "Exercise name",
+    "fieldError": "Enter a name",
+    "stepper": "Stepper",
+    "weight": "Weight (kg)",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "rows": "List rows",
+    "rowTitle": "Bench press",
+    "rowSub": "Last time: 3 x 8",
+    "rowValue": "80 kg",
+    "loading": "Loading state",
+    "open": "Open component gallery"
+  }
 }

@@ -1,4 +1,33 @@
 {
-  "tabs": { "today": "Hoy", "train": "Entrenar", "nutrition": "Nutrición", "body": "Cuerpo", "profile": "Perfil" },
-  "placeholder": { "comingSoon": "{{name}} llegará pronto." }
+  "tabs": {
+    "today": "Hoy",
+    "train": "Entrenar",
+    "nutrition": "Nutrición",
+    "body": "Cuerpo",
+    "profile": "Perfil"
+  },
+  "placeholder": {
+    "comingSoon": "{{name}} llegará pronto."
+  },
+  "gallery": {
+    "title": "Galería de componentes",
+    "buttons": "Botones",
+    "primary": "Principal",
+    "secondary": "Secundario",
+    "danger": "Eliminar",
+    "disabled": "Desactivado",
+    "field": "Campos",
+    "fieldLabel": "Nombre del ejercicio",
+    "fieldError": "Introduce un nombre",
+    "stepper": "Contador",
+    "weight": "Peso (kg)",
+    "decrease": "Disminuir",
+    "increase": "Aumentar",
+    "rows": "Filas de lista",
+    "rowTitle": "Press de banca",
+    "rowSub": "Última vez: 3 x 8",
+    "rowValue": "80 kg",
+    "loading": "Estado de carga",
+    "open": "Abrir galería de componentes"
+  }
 }

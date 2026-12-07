@@ -4,6 +4,7 @@ User-facing changes in plain English, newest first. The in-app "What's new" scre
 from this file.
 
 ## Unreleased
+n- Internal: first reusable interface building blocks (buttons, cards, list rows, text fields, steppers, loading placeholders) in both themes.
 
 - The app now follows your phone language (English, Portuguese-Brazil, Spanish) and uses a dark premium theme with a matching light theme.
 

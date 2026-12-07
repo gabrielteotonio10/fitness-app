@@ -1,4 +1,33 @@
 {
-  "tabs": { "today": "Hoje", "train": "Treino", "nutrition": "Nutrição", "body": "Corpo", "profile": "Perfil" },
-  "placeholder": { "comingSoon": "{{name}} chega em breve." }
+  "tabs": {
+    "today": "Hoje",
+    "train": "Treino",
+    "nutrition": "Nutrição",
+    "body": "Corpo",
+    "profile": "Perfil"
+  },
+  "placeholder": {
+    "comingSoon": "{{name}} chega em breve."
+  },
+  "gallery": {
+    "title": "Galeria de componentes",
+    "buttons": "Botões",
+    "primary": "Principal",
+    "secondary": "Secundário",
+    "danger": "Excluir",
+    "disabled": "Desativado",
+    "field": "Campos",
+    "fieldLabel": "Nome do exercício",
+    "fieldError": "Informe um nome",
+    "stepper": "Contador",
+    "weight": "Peso (kg)",
+    "decrease": "Diminuir",
+    "increase": "Aumentar",
+    "rows": "Linhas de lista",
+    "rowTitle": "Supino reto",
+    "rowSub": "Última vez: 3 x 8",
+    "rowValue": "80 kg",
+    "loading": "Estado de carregamento",
+    "open": "Abrir galeria de componentes"
+  }
 }

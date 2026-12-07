@@ -49,3 +49,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - MFP and MacroFactor pricing verified first-party; others only via competitor blogs (marked unverified). Reddit and store reviews unreachable.
 - Added X-009..X-020 (SDK 58 migration risks, libSQL removal check, NativeTabs, App Intents, on-device AI, free-forever parity, trust badges, training-aware targets).
 - No application code changed. Next: base components + gallery, locale switcher, X-009/X-010.
+
+## Cycle 7 (build, 2026-12-06)
+
+- F-005 part 2: Button, Card, ListRow, TextField, NumericStepper, Skeleton in `apps/mobile/src/ui`, all themed, 48pt targets, a11y roles/labels; dev-only gallery route reachable from Profile.
+- Gallery strings added to en/pt-BR/es. Typecheck, lint, tests green; web export succeeds.
+- Not done: Toast, Sheet, Playwright visual check, component unit tests (no RN test renderer yet).
+- Next: locale switcher (F-006), F-016, X-009/X-010.
