@@ -4,12 +4,12 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 75 (audit, UX)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 75 audit area 2 (UX): run ux-design-reviewer, write scripts/visual-check.mjs (CH-003), fix findings
+- **Current task**: none (cycle 75 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 2 (UX and visual; cycle 75)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 3 (performance; cycle 81)
 - **Next research focus**: Brazil and LatAm third pass (cycle 78; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -65,3 +65,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 73 shipped A11Y-004 (Toast durations/pause/single announcement). Cycle 74 build: workout tables/logging UI or A11Y-005. Cycle 75 audit area 2.
 
 - Cycle 74 shipped A11Y-005 (TextField error announced once, describedby, inputMode/autoComplete; ListRow glyph hidden). Cycle 75 audit area 2 (UX). Cycle 76 build: workout tables/logging UI or A11Y-006.
+
+- Cycle 75 audit area 2 done (UX): visual-check script works (needs `npx playwright install chromium` once), tab bar label clipping and rail active colour fixed, UX-001..004 in backlog. Cycle 76 build: workout tables/logging UI or A11Y-006. Cycle 78 research (Brazil/LatAm).

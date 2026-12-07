@@ -361,3 +361,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 74 (build, a11y)
 - A11Y-005: TextField error now announced once via live region (removed hint and announce call), aria-describedby, inputMode/autoComplete props, decorative glyphs hidden.
 - Mobile typecheck and lint green; not verified in browser (CH-003). Next: cycle 75 audit area 2.
+
+## Cycle 75 (audit, UX)
+- Added scripts/visual-check.mjs (CH-003): serves the web export in-process and screenshots 6 routes x phone/desktop x dark/light; playwright added as root devDependency.
+- Reviewed screenshots directly (no subagent): fixed clipped bottom tab labels and the saturated blue active rail item; UX-001..004 queued.
+- Mobile typecheck, lint, tests green. Next: cycle 76 build.

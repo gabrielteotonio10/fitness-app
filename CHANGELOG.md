@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Polish: bottom tab labels are no longer clipped on phones, and the selected item in the desktop side menu now uses the app colours instead of bright blue.
+
 - Accessibility: screen readers no longer meet a duplicate "Close" stop behind bottom sheets, sheets are announced as dialogs, and secondary buttons have a clearer outline.
 - Accessibility: bottom sheets skip their slide animation when the system asks for reduced motion, and number steppers are single adjustable controls for screen readers (swipe up or down to change the value).
 - Accessibility: form field errors are now announced once by screen readers and linked to their field, and text fields hint the right keyboard and autofill.

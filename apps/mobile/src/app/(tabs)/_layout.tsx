@@ -35,7 +35,9 @@ export default function TabsLayout() {
         tabBarPosition: sideRail ? "left" : "bottom",
         tabBarStyle: sideRail
           ? { backgroundColor: colors.surface, borderEndColor: colors.border }
-          : { backgroundColor: colors.surface, borderTopColor: colors.border },
+          : { backgroundColor: colors.surface, borderTopColor: colors.border, minHeight: 64, paddingBottom: 6, paddingTop: 4 },
+        // Themed active item (the default is a saturated blue that clashes with the accent).
+        tabBarActiveBackgroundColor: sideRail ? colors.surfaceRaised : "transparent",
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
       }}
