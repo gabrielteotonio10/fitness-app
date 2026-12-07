@@ -73,3 +73,8 @@ export function useT(): typeof t {
   useLocalePreference();
   return t;
 }
+
+/** The locale currently in effect (preference resolved against the device languages). */
+export function currentLocale(): Locale {
+  return effectiveLocale(preference, deviceTags());
+}

@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- The Body tab now has a body profile form that estimates BMI, resting energy and daily energy use, always labelled as estimates (not saved yet).
+
 - Profile checks: age must be at least 13, and weight-loss goals are not available to users under 18.
 
 - Added the body calculation engine (BMI, resting energy, daily energy needs, lean mass, FFMI, waist-to-height) with cited formulas; shown later as estimates with their limits.

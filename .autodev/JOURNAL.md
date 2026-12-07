@@ -173,3 +173,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 31 (build, 2026-12-07)
 - B-001 part 2: added zod to packages/shared and profile.ts (profile schema, ageInYears, minimum age 13, no weight-loss goal under 18) with 10 tests.
 - Typecheck, lint, tests green. Profile UI and Playwright visual check still pending. Next: cycle 32 build, cycle 33 audit area 5 (i18n).
+
+## Cycle 32 (build, 2026-12-07)
+- B-001 part 3: shared bodySummary (validated BMI, BMR, TDEE with 10% margin) with 4 tests; Body tab form (height, weight, birth date, sex, activity, goal) with errors, estimate disclaimers and no BMI category under 18; strings in en, pt-BR, es.
+- Profile is in memory only (storage waits for F-009). Typecheck, lint, tests green. Playwright visual check still pending. Next: cycle 33 audit area 5 (i18n).
