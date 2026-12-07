@@ -56,7 +56,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [i18n] I18N-002: RTL readiness: call I18nManager.allowRTL/forceRTL on locale change, supportsRtl in app config, dir/lang on web, tab rail position by start side (_layout.tsx tabBarPosition). (audit 33)
 - [ ] [P2] [i18n] I18N-003: Replace "Date of birth (YYYY-MM-DD)" free text with a native date picker or locale-aware placeholder. (audit 33)
 - [ ] [P2] [i18n] I18N-004: Localised native strings (iOS InfoPlist permission prompts, display name, Android strings) via expo-localization plugin. (audit 33)
-- [ ] [P2] [i18n] I18N-005: Add formatDate, formatDuration, formatRelativeTime, week-start helper; plural-category parity test; lint against `{{n}}` counts. (audit 33)
+- [ ] [P2] [i18n] I18N-005 (part 1 done cycle 94, b9b2d9b + 9a20f2b: formatDate/Time, weekdayName, formatDuration clock/units/long, formatRelativeTime, weekStart, formatList, formatTrainingVolume, massUnitLabel, plural parity test; remaining: lint against `{{n}}` used as a count, adopt the helpers wherever dates appear). (audit 33)
 - [ ] [P2] [i18n] I18N-006: Text-expansion pass: Button, tab titles and ListRow with long pt-BR/es labels at large dynamic type (flexShrink/wrapping). Also gallery.rowValue hard-coded "80 kg" demo. (audit 33)
 - [ ] [P3] [i18n] I18N-007: Sex field wording: gender-neutral option and pt-BR/es grammar plan; ar/fa digit normalisation before RTL locales; DB translation tables with en fallback; fr/de/it. (audit 33)
 - [ ] [P1] [privacy] SEC-001 (part 1 done cycle 50: pure consent model in packages/shared: purposes, versioned append-only records, status/renewal, age gate; remaining: Supabase consent table + RLS, consent UI, policy doc, export/deletion): Consent and privacy foundation before any health data: versioned consent records (health, AI, analytics), privacy policy and data-flow doc naming processors (Anthropic, Sentry), age gate, export and deletion incl. storage objects, controller contact. (audit cycle 27)
@@ -518,6 +518,20 @@ Reinforces existing items (no new rows): NU-108 (MyFitnessPal GLP-1 Support, Apr
 - [ ] [P3] [nutrition] NU-148 (Original): Protein distribution view: protein per meal across the day; the per-meal ~30 g / ~2.8 g leucine marker is shown only for users 60+, everyone else sees "daily total comes first"; estimate label, kidney-condition referral. Rationale: leucine-threshold advice repeated without context (S Frontiers in Nutrition 2024).
 - [ ] [P3] [health] NU-149 (Original): Evidence-tagged cycle notes: optional appetite/cravings notes beside health-platform cycle data, no automatic macro changes, an "evidence strength" tag, pregnancy turns off deficits. No fertility or diagnostic claims. Rationale: many cycle-syncing apps change macros without validation (S App Store; Nutrition Reviews 2023 found little evidence).
 - [ ] [P3] [nutrition] NU-150 (Original): Optional price per 100 g protein from Open Prices (ODbL), kept in a separate source-tagged store with attribution, never merged into the curated pack. Rationale: nobody combines price and nutrition; Open Prices passed 200k prices Feb 2026 (V API guide).
+
+### i18n audit follow-ups (cycle 94; quick fixes shipped in 9a20f2b: plurals for setsOf/setsProgress, spoken mass unit, restExtend/restTimer via Intl, count placeholder renamed, shared volume and duration formatting, header and stat fit, pt-BR medicine ball)
+
+- [ ] [P2] [i18n] I18N-010: Join label and value through a key, not code: TodayScreen stat label (`${label}: ${value}`), exercise/[id].tsx lines ~109/123/151; reuse common.stepperValue. Needed for French spacing ("Séries : 3").
+- [ ] [P2] [i18n] I18N-011: Replace `.join(", ")` lists with formatList (exercise/[id].tsx ~76/93, ListRow.tsx ~19, TodayScreen.tsx ~177).
+- [ ] [P2] [i18n] I18N-012: bodyProfile.margin hard-codes "{{percent}}%"; pass formatNumber(p, locale, {style:"percent"}) and drop the % from all locales (es uses "10 %").
+- [ ] [P2] [a11y] I18N-013: Mark English-only exercise names with lang="en" (ExerciseCard, exercise/[id], train picker) until T-001 ships per-locale names, so pt-BR/es screen readers pronounce them correctly.
+- [ ] [P3] [i18n] I18N-014: formatEnergy/formatHeight join with a plain space (use NBSP, Intl.ListFormat type "unit" for ft/in); interpolate {{n}} through formatNumber (setN, setRemoved, stepN, exercise step index) ready for ar/fa digits; gallery.weight "Weight (kg)" unit; verify SetRow swipe edge under forceRTL; test that flags locale values identical to English outside an allowlist.
+
+### Localisation scan follow-ups (cycle 94, PROMPT 5.0; mostly forum posts, directional)
+
+- [ ] [P2] [training] I18N-008 (Leapfrog): Cross-locale exercise search: the offline index holds en, pt-BR and es names plus aliases; a query in any language ("deadlift", "levantamento terra", "peso muerto") returns the exercise in the user's locale with the matched alias as subtitle; partial-word and accent-insensitive. Rationale: WHOOP users complain search only works in the UI language and names mix languages (S community.whoop.com/t/11826).
+- [ ] [P2] [nutrition] NU-151 (Parity): Food-database region separate from UI language (default from device region; onboarding and Profile; chip in search); ranking prefers the chosen region's pack, then global. Pairs with NU-105 and L-115. Rationale: YAZIO "Food Database Country", Fitia country selector; MFP users outside the US get US products first (V help.yazio.com 208126989).
+- [ ] [P2] [i18n] I18N-009 (Parity): Week-start preference (locale default via weekStart() in packages/i18n, user override) and an independent weekly check-in day; weekly volume, nutrition averages and AI weekly insights all use it; changing it recomputes weeks without data loss. Rationale: Cronometer forum requests for Monday start (S forums.cronometer.com 2484, 5766); MacroFactor check-in day (S).
 
 ## Done
 

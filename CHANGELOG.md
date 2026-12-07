@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Languages: set counts now read naturally ("1 of 1 set done", "2 de 4 séries feitas"), screen readers say "kilograms" or "pounds" instead of spelling out "k g", the rest timer is announced as "1 minute 30 seconds" instead of a clock time, workout volume is rounded the same way on Today and in the workout summary, "Medicine ball" is now "Bola medicinal" in Portuguese, and the set table headings shrink to fit instead of wrapping in longer languages.
+
 - Training: Undo now works for more than sets. After removing an exercise, finishing a workout or discarding one, an "Undo" button appears for a few seconds and brings everything back exactly as it was, including sets you had planned but not done.
 
 - Training: removed a set by mistake? An "Undo" button now appears for a few seconds and puts the set back exactly where it was, with its weight and reps.

@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 94 (audit area 5, i18n, in progress)
+- **Cycle**: 94 (audit area 5, i18n, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 94 audit area 5 (i18n): run i18n-reviewer, fix quick wins, queue the rest
+- **Current task**: none (cycle 94 finished)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10): 5 (internationalisation; cycle 94). Area 4 done cycle 88. Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
+- **Next audit area** (1-10): 6 (tests and reliability; cycle 100). Area 5 done cycle 94, area 4 cycle 88. Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
 - **Next research focus**: health and wearables (cycle 96; nutrition third pass done cycle 93, NU-134..150; training loggers third pass done cycle 90, TL-129..TL-145; platform capabilities second pass done cycle 87, PC-101..120; 5.0 scan cycle 85 covered training loggers' exercise detail/PR patterns; store reviews/forums done cycle 84, RV-001..018; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -90,3 +90,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 91 shipped XP-003 part 2a (undo toast after removing a set; action toasts in ui/toastStore + Toast). 5.0 scan added XP-014 (undo everywhere + Recently deleted, P1) and XP-015. Cycle 92 build: XP-014 part 1 (undo for remove exercise/discard reuses the action toast), XP-010 ghost values, or TL-131 load model; drag to reorder still open in XP-003. Cycle 93 research (nutrition); cycle 94 audit area 5 (i18n).
 - Cycle 92 shipped XP-014 part 1 (undo toasts for remove exercise, finish, discard; shared insertExercise; store finish/discard return the prior session, restoreSession refuses to overwrite a newer one) and fixed the stale Train empty-state copy. 5.0 scan (nutrition) added NU-132 (P1 usual-food suggestions), NU-133; screenshots added XP-016 (P1 summary celebration card) and UX-005 (toast overlaps bottom actions). Flow script tmp/undo2-check.mjs (git-ignored). Cycle 93 research (nutrition third pass; avoid duplicating NU-132/133). Cycle 94 audit area 5 (i18n). Next build: XP-016, XP-010 ghost values, TL-131 load model, or XP-003 drag to reorder.
 - Cycle 93 was research (nutrition third pass, no code; NU-134..NU-150; P1: NU-134 custom day boundary + move entry, NU-135 partial-day status excluded from adaptive TDEE). Verified nutrition pricing now in COMPETITORS.md. Cycle 94 audit area 5 (i18n). Cycle 95 build: XP-016 summary celebration, UX-005 toast overlap, XP-010 ghost values, TL-131 load model or XP-003 drag to reorder. Cycle 96 research (health and wearables; HW-119 has follow-up questions).
+- Cycle 94 audit area 5 (i18n) done: date/duration/relative/week-start/list/volume helpers in packages/i18n (I18N-005 part 1), plural keys (_one/_other, plus _many for pt/es because CLDR lists it; StringKey strips plural suffixes so callers use the base key), spoken units, header fit; I18N-008..014 and NU-151 queued. Visual check: tmp/train-check.mjs flow at both sizes and themes, no page errors. Cycle 95 build: XP-016 summary celebration (now can use formatDuration/formatTrainingVolume), UX-005 toast overlap, XP-010 ghost values, TL-131 load model or XP-003 drag to reorder. Cycle 96 research (health and wearables).

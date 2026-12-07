@@ -188,3 +188,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Data: OFF API v3 recommended (1 call per real scan, bulk via exports, images CC-BY-SA); TBCA needs a paid licence; health-platform CGM data is ~3 h late and clipped.
 - Added NU-134..NU-150 (P1: NU-134 day boundary + move, NU-135 partial-day status); COMPETITORS.md matrix, pricing and log updated.
 - Next: cycle 94 audit area 5 (i18n); cycle 95 build (XP-016, UX-005, XP-010, TL-131 or drag to reorder).
+
+## Cycle 94 (audit, area 5 i18n)
+- i18n-reviewer: no hard-coded JSX/toast/alert text, 228/228 keys in every locale; issues were units, plurals, joins and dense layouts.
+- packages/i18n gains dates.ts (formatDate/Time, weekdayName, formatDuration clock/units/long, formatRelativeTime, weekStart via getWeekInfo with a CLDR fallback table) plus formatList, formatTrainingVolume, massUnitLabel; plural parity test (found that pt/es need "many").
+- Fixed: setsOf/setsProgress plurals, spoken "kilograms" for weight inputs, rest timer spoken as units and "+30 s" via Intl, summary count placeholder renamed to value, one volume format for Today and summary, duplicated m:ss code removed, pt-BR "Bola medicinal", headers and stat values shrink to fit.
+- 5.0 scan (localisation): I18N-008 cross-locale exercise search, NU-151 food region separate from UI language, I18N-009 week-start preference. Remaining audit items: I18N-010..014.
+- Next: cycle 95 build (XP-016, UX-005, XP-010, TL-131 or drag to reorder); cycle 96 research (health and wearables).
+
