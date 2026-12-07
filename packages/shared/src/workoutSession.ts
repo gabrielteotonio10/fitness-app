@@ -74,6 +74,23 @@ export function removeExercise(s: WorkoutSession, id: string): WorkoutSession {
   return { ...s, exercises: s.exercises.filter((e) => e.id !== id) };
 }
 
+/**
+ * Moves an exercise entry to `toIndex` (clamped to the list bounds), keeping the order of the
+ * others. Used by drag to reorder and by the "move up / move down" actions for screen readers.
+ */
+export function moveExercise(s: WorkoutSession, id: string, toIndex: number): WorkoutSession {
+  assertOpen(s);
+  assertKnown(s, id);
+  if (!Number.isInteger(toIndex)) throw new RangeError("invalid index");
+  const from = s.exercises.findIndex((e) => e.id === id);
+  const to = Math.min(Math.max(toIndex, 0), s.exercises.length - 1);
+  if (from === to) return s;
+  const rest = s.exercises.filter((e) => e.id !== id);
+  const moved = s.exercises[from];
+  if (!moved) return s;
+  return { ...s, exercises: [...rest.slice(0, to), moved, ...rest.slice(to)] };
+}
+
 /** Adds a set prefilled from the last set of the exercise (or `previous`, or zeros). */
 export function addSet(
   s: WorkoutSession,

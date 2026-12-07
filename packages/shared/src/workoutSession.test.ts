@@ -4,6 +4,7 @@ import {
   addSet,
   completeSet,
   finishSession,
+  moveExercise,
   removeExercise,
   removeSet,
   restRemainingSeconds,
@@ -89,5 +90,36 @@ describe("workoutSession", () => {
     expect(s.exercises[0]?.sets).toHaveLength(0);
     expect(removeExercise(s, "e1").exercises).toHaveLength(0);
     expect(() => removeExercise(s, "zz")).toThrow(/unknown exercise/);
+  });
+
+  describe("moveExercise", () => {
+    const three = () =>
+      addExercise(addExercise(base(), { id: "e2", exerciseId: "squat" }), { id: "e3", exerciseId: "row" });
+    const order = (s: ReturnType<typeof base>) => s.exercises.map((e) => e.id);
+
+    it("moves an entry down and up, keeping the others in order", () => {
+      expect(order(moveExercise(three(), "e1", 2))).toEqual(["e2", "e3", "e1"]);
+      expect(order(moveExercise(three(), "e3", 0))).toEqual(["e3", "e1", "e2"]);
+      expect(order(moveExercise(three(), "e2", 0))).toEqual(["e2", "e1", "e3"]);
+    });
+
+    it("clamps out-of-range targets and returns the same object for no-op moves", () => {
+      expect(order(moveExercise(three(), "e1", 99))).toEqual(["e2", "e3", "e1"]);
+      expect(order(moveExercise(three(), "e3", -5))).toEqual(["e3", "e1", "e2"]);
+      const s = three();
+      expect(moveExercise(s, "e2", 1)).toBe(s);
+    });
+
+    it("rejects unknown entries, non-integer indexes and finished sessions", () => {
+      expect(() => moveExercise(three(), "zz", 0)).toThrow(/unknown exercise/);
+      expect(() => moveExercise(three(), "e1", 1.5)).toThrow(RangeError);
+      expect(() => moveExercise(three(), "e1", Number.NaN)).toThrow(RangeError);
+      expect(() => moveExercise(finishSession(three(), 1), "e1", 1)).toThrow(/finished/);
+    });
+
+    it("keeps sets attached to their entry", () => {
+      const s = moveExercise(addSet(three(), "e1", "s1", { weightKg: 50, reps: 5 }), "e1", 2);
+      expect(s.exercises[2]?.sets[0]).toMatchObject({ id: "s1", weightKg: 50 });
+    });
   });
 });

@@ -83,4 +83,15 @@ describe("workoutStore", () => {
     store.start();
     expect(calls).toBe(1);
   });
+
+  it("reorders exercises and persists the new order", () => {
+    const { store, prefs } = make();
+    store.start();
+    const a = store.addExercise("bench-press") as string;
+    store.addExercise("squat");
+    expect(store.moveExercise(a, 1)).toBe(true);
+    expect(store.getState().active?.exercises.map((e) => e.exerciseId)).toEqual(["squat", "bench-press"]);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)?.indexOf("squat")).toBeLessThan(prefs.get(WORKOUT_DRAFT_KEY)?.indexOf("bench-press") ?? -1);
+    expect(store.moveExercise("missing", 0)).toBe(false);
+  });
 });

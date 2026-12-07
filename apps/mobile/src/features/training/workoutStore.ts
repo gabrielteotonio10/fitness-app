@@ -1,5 +1,5 @@
 import {
-  addExercise, addSet, completeSet, finishSession, parseWorkoutDraft, removeExercise, removeSet,
+  addExercise, addSet, completeSet, finishSession, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
   serializeWorkoutDraft, startSession, uncompleteSet, updateSet, WORKOUT_DRAFT_KEY,
   type SetType, type WorkoutSession,
 } from "@kinelo/shared";
@@ -76,6 +76,7 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       return change((s) => addExercise(s, { id, exerciseId })) ? id : null;
     },
     removeExercise: (entryId: string) => change((s) => removeExercise(s, entryId)),
+    moveExercise: (entryId: string, toIndex: number) => change((s) => moveExercise(s, entryId, toIndex)),
     addSet: (entryId: string) => change((s) => addSet(s, entryId, newId())),
     updateSet: (entryId: string, setId: string, patch: { weightKg?: number; reps?: number; type?: SetType }) =>
       change((s) => updateSet(s, entryId, setId, patch), true),
