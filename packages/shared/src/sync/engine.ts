@@ -1,4 +1,4 @@
-import { mergeRow } from "./merge";
+import { MAX_CLOCK_SKEW_MS, mergeRow } from "./merge";
 import type {
   LocalStore,
   MergePolicy,
@@ -91,7 +91,12 @@ export class OutboxSyncEngine implements SyncEngine {
       const { rows, cursor, hasMore } = await remote.pull(table, before);
       for (const incoming of rows) {
         const existing = local.get(table, incoming.id);
-        const winner = mergeRow(policy, existing, incoming);
+        const winner = mergeRow(
+          policy,
+          existing,
+          incoming,
+          this.now().getTime() + MAX_CLOCK_SKEW_MS,
+        );
         if (winner !== existing) local.applyRemote(winner);
       }
       // The cursor is saved page by page, so an interrupted pull resumes where it stopped.

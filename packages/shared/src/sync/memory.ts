@@ -1,4 +1,4 @@
-import { mergeRow } from "./merge";
+import { clampRow, MAX_CLOCK_SKEW_MS, mergeRow } from "./merge";
 import type {
   LocalStore,
   MergePolicy,
@@ -52,6 +52,8 @@ export class MemoryRemote implements RemoteAdapter {
     private readonly policies: Readonly<Record<string, MergePolicy>>,
     /** Maximum rows per pull page; unlimited when omitted. */
     private readonly pageSize: number = Number.POSITIVE_INFINITY,
+    /** Server clock; writer timestamps are clamped against it on push (ADR-0008). */
+    private readonly now: () => Date = () => new Date(),
   ) {}
 
   private policy(table: string): MergePolicy {
@@ -72,10 +74,16 @@ export class MemoryRemote implements RemoteAdapter {
     } catch (e) {
       return Promise.reject(e instanceof Error ? e : new Error(String(e)));
     }
-    for (const row of rows) {
+    for (const raw of rows) {
+      const row = clampRow(raw, this.now().getTime());
       const k = key(row.table, row.id);
       const current = this.rows.get(k);
-      const winner = mergeRow(this.policy(row.table), current?.row, row);
+      const winner = mergeRow(
+        this.policy(row.table),
+        current?.row,
+        row,
+        this.now().getTime() + MAX_CLOCK_SKEW_MS,
+      );
       if (winner !== current?.row) this.rows.set(k, { row: winner, seq: ++this.seq });
     }
     return Promise.resolve();

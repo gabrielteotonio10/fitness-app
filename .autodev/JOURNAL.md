@@ -209,3 +209,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 40 (build, 2026-12-07)
 - QA-101: PullResult gained hasMore; OutboxSyncEngine pulls page by page and saves the cursor each page (resumable, guards against a stuck cursor); MemoryRemote has a page size. 3 new tests, all green.
 - Next: QA-102 clock-skew ADR, F-007 RemoteAdapter; cycle 41 build.
+
+## Cycle 41 (build, 2026-12-07)
+- QA-102: ADR-0008 clock skew. clampUpdatedAt/clampRow, mergeRow ceiling and NaN-loses rule, MemoryRemote clamps on push, engine caps on pull; 7 new tests.
+- Next: cycle 42 research (nutrition); F-007 RPC must mirror the clamp.
