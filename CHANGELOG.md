@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Secondary buttons now have a subtle border so they stand out from cards.
+
 - The number stepper now has a steadier layout: the value sits above two equal-width buttons, even on narrow screens and with large text.
 
 - The tab bar now has icons, and the active tab uses a filled icon so it is clear without relying on colour.

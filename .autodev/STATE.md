@@ -4,12 +4,12 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 15 (audit: UX and visual polish)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (next: F-005 Toast/Sheet; cycle 15 is audit area 2 UX; Playwright re-check of the new stepper layout pending)
+- **Current task**: none (next: U-001..U-003 UX follow-ups, F-005 Toast/Sheet)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 2 (UX and visual polish; cycle 15 = N%6==3)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 3 (performance; cycle 21)
 - **Next research focus**: Brazil and LatAm (health/wearables done cycle 12; first-party pricing for Whoop/Oura/Strava still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)

@@ -98,3 +98,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - A-008 done: NumericStepper now shows the value on top and two equal-width buttons below, so layout is stable at 390px and large font scales.
 - Typecheck, lint, tests green. Playwright check of the new layout not done; do it in cycle 15 (UX audit).
 - Toast/Sheet (F-005) still open; cycle kept short on purpose.
+
+## Cycle 15 (audit: UX and visual polish, 2026-12-06)
+- ux-design-reviewer ran the web export in Playwright (390 and 1440, dark/light). Stepper layout verified OK at 390px.
+- Main findings: placeholder tabs, desktop stretched layout, Profile language list lacks heading, disabled/danger button contrast. Logged as U-001..U-008.
+- Fixed U-009 (secondary button border). Not covered: Train/Nutrition/Body screenshots, 1440 light, large text on web.
+- Next: cycle 16 build; start with U-001/U-002 or F-005 Toast/Sheet. Next audit area: 3 (performance) at cycle 21.

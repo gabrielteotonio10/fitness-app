@@ -158,6 +158,18 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P3] [health] R-012: Progress-photo privacy: hide in app switcher, lock on open, on-device pose/lighting consistency hint. (Original; extends B-007)
 - [ ] [P2] [web] R-013: Add Whoop/Oura/Garmin paywall comparison to the "free forever" page (X-020): recovery and sleep never paywalled. (Leapfrog; Garmin Connect+ backlash, techradar)
 
+### UX audit follow-ups (cycle 15)
+
+- [ ] [P1] [design] U-001: Replace PlaceholderScreen tabs with real empty states (no duplicated title, one primary action).
+- [ ] [P1] [design] U-002: Profile: "Language" section header, list at top, checkmark with selected state, padding inside focus ring (ListRow). Overlaps A-003/A-004.
+- [ ] [P1] [design] U-003: Desktop layout: cap content width (~720px), side rail or top nav from 1024px.
+- [ ] [P2] [design] U-004: onDanger token (4.5:1) and disabledBg/disabledFg tokens, stop using opacity for disabled Button.
+- [ ] [P2] [design] U-005: Button press feedback: Reanimated scale 0.98 and light haptic, respecting reduce motion.
+- [ ] [P2] [design] U-006: Strengthen light-theme card/page separation (border or elevation).
+- [ ] [P2] [design] U-007: Header shows greeting/date on Today instead of repeating the tab name; tab label size >= 11-12px and verify inactive icon contrast.
+- [ ] [P3] [design] U-008: TextField shows errors after blur/submit only; Skeleton pulse with reduce motion; stepper unit label, long-press repeat, tap-to-edit (see A-006); gallery entries for skeleton/error/offline.
+- [x] [P3] [design] U-009 (done cycle 15): secondary Button gets a 1px border to separate from cards.
+
 ## Done
 
 (Move finished items here with the commit hash.)
