@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- The tab bar now has icons, and the active tab uses a filled icon so it is clear without relying on colour.
+
 - You can now choose the app language (English, Portuguese-Brazil, Spanish) or follow your device, from the Profile tab.
 
 - Internal: first reusable interface building blocks (buttons, cards, list rows, text fields, steppers, loading placeholders) in both themes.

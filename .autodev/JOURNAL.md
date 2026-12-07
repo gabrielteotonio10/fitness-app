@@ -74,3 +74,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Found real Supabase secrets in the uncommitted `.env.example`: moved them to the git-ignored `.env`, restored placeholders in `.env.example`. Owner should consider rotating the keys, since they were pasted into a tracked file (never committed or pushed).
 - A-001: `focusRing` token (3:1 on all surfaces, both themes, tested) and `useFocusRing` drawn on Button, ListRow, TextField.
 - Typecheck, lint, tests green. Playwright visual check still pending.
+
+## Cycle 11 (build, 2026-12-06)
+
+- A-002: tab bar icons via `@expo/vector-icons` Ionicons; filled glyph for the active tab, outline otherwise (non-colour cue, WCAG 1.4.1). Documented in THIRD_PARTY.
+- Typecheck, lint, tests green; web export succeeds. Playwright visual check still pending (A-007).
+- Next: cycle 12 is research (health and wearables); then A-007, Toast/Sheet.

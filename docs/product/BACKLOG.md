@@ -154,7 +154,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 ### Accessibility audit follow-ups (cycle 9)
 
 - [x] [P1] [a11y] A-001 (done cycle 10): Visible focus ring (2px, 3:1) for Button, ListRow, TextField on web/keyboard; add `focusRing` token. (WCAG 2.4.7/2.4.11)
-- [ ] [P1] [a11y] A-002: Tab bar icons plus non-colour active indicator; verify labels update on locale change. (WCAG 1.4.1)
+- [x] [P1] [a11y] A-002 (done cycle 11, Ionicons outline/filled): Tab bar icons plus non-colour active indicator; verify labels update on locale change. (WCAG 1.4.1)
 - [ ] [P2] [a11y] A-003: Profile language list: radiogroup + "Language" heading, per-row `lang`, announce on change.
 - [ ] [P2] [a11y] A-004: Add `required` prop to TextField, web label association; replace the text check glyph in ListRow with an icon.
 - [ ] [P2] [a11y] A-005: Skeleton loading container: busy state and "Loading" label; `useReducedMotion` helper before any shimmer; Stack header title colour in gallery.

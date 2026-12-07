@@ -11,3 +11,4 @@ licence and obligations. Nothing goes in without a row here.
 | free-exercise-db (yuhonas) | Exercise seed data (text) | The Unlicense | Image provenance unverified: do not ship its images until confirmed | candidate 2026-12-06 |
 | wger exercise data | Multilingual exercise names/instructions | Creative Commons per entry; wger code is AGPL | Store per-entry author/licence; CC-BY-SA attribution | candidate 2026-12-06 |
 | ExerciseDB, Gym visual GIFs | none | No redistributable licence found | Do not use | rejected 2026-12-06 |
+| @expo/vector-icons (Ionicons glyphs) | Tab bar icons | MIT (library), Ionicons MIT | Bundled with Expo; icons are decorative | adopted 2026-12-06 |
