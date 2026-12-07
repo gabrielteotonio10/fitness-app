@@ -266,6 +266,25 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P3] [nutrition] NU-115: Training-linked suggestions: meal repeat by time of day and training/rest day; with NU-108 on, protein floor and strength-trend flag with clinical disclaimer. (Original, medium-low confidence)
 - [ ] [P3] [health] NU-116: Health-platform nutrition write (HealthKit, Health Connect) where allowed. (Parity)
 
+### Health and wearables research follow-ups (cycle 48; sources thin, search snippets only, verify before marketing claims; check overlap with R-001..R-013 and X-items when picking)
+
+- [ ] [P1] [health] W-101: Wellness-claims guardrail: lint/checklist blocking copy like "medical grade", "clinically accurate", "diagnose", "detect"; every estimate (HRV, readiness, body fat, photo calories) shows a range and an "estimate, not medical" label. (Leapfrog; FDA General Wellness guidance Jan 2026 bans clinical-accuracy claims; Whoop warning letter 2025)
+- [ ] [P1] [privacy] W-102: Full-fidelity export in open formats: one-tap CSV and JSON of all data incl. raw health samples, documented schema, round-trip import test. (Leapfrog; Whoop reported weaker on export, blog source)
+- [ ] [P1] [ai] W-103: Free, quota-limited AI coach where every claim cites the user's own logs with a confidence level. (Leapfrog; Google Health Premium $9.99/mo, Garmin Connect+ paywalls AI)
+- [ ] [P2] [privacy] W-104: Plain-language health data ledger and privacy dashboard: each data type, where stored (device/server), who can access, per-type delete, per-metric on-device-only toggle. (Original; EFF July 2026 found vendors opaque)
+- [ ] [P2] [privacy] W-105: ADR + prototype for optional end-to-end encrypted sync of sensitive health data, with trade-offs against server-side AI. (Leapfrog; EFF: only Apple encrypts end to end)
+- [ ] [P2] [privacy] W-106: Transparency and government-request policy page on the website with a report template. (Leapfrog; EFF)
+- [ ] [P2] [ai] W-107: "No data leaves device" AI mode using locally computed summaries, with a preview of exactly what is sent before each call. (Original; ties to P-items on Apple consent rules)
+- [ ] [P2] [health] W-108: Explainable sleep score from HealthKit/Health Connect sleep data (duration, consistency, interruptions sub-scores, "how computed" sheet, estimate label). (Parity; watchOS 26 Sleep Score)
+- [ ] [P2] [health] W-109: Read-only blood pressure from health platforms, trended, never diagnosing, refers to a professional. (Parity; Apple hypertension notifications, Whoop BP)
+- [ ] [P2] [ai] W-110: Coach conversational logging by text, voice or photo with a confirm step. (Parity; Google Health Coach)
+- [ ] [P2] [health] W-111: Device-agnostic readiness from any HealthKit/Health Connect source with component breakdown and missing-data statement (extends R-005/R-006/R-009). (Leapfrog; Whoop/Oura locked to own hardware)
+- [ ] [P2] [a11y] W-112: Localized on-device audio workout cues (sets, rests, PRs) in en, pt-BR, es, no AI or headphones required. (Leapfrog; Apple Workout Buddy needs Apple Intelligence)
+- [ ] [P2] [health] W-113: Training-aware health context: flag sleep/HRV dips coinciding with high per-muscle volume on the muscle map and suggest a targeted deload. (Original)
+- [ ] [P3] [health] W-114: Read-only glucose/CGM import overlaid on meals and sleep. (Parity; Oura + Dexcom)
+- [ ] [P3] [health] W-115: Import from Apple Health export.xml and Garmin/Strava exports with dedupe preview (overlaps R-010). (Parity)
+- [ ] [P3] [web] W-116: "Core free forever, no paywalled history" pledge page; name rivals only where a first-party source verifies the claim (overlaps R-013, X-020).
+
 ## Done
 
 (Move finished items here with the commit hash.)

@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 47 (build, T-001 exercise seed part 1)
+- **Cycle**: 48 (research, health and wearables)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 47 done: T-001 part 1; next: T-001 local load/search, SEC-001, T-006 credits; F-007 needs Docker; cycle 48 research: health and wearables)
+- **Current task**: none (cycle 48 research done; next: T-001 local load/search, SEC-001, T-006 credits; F-007 needs Docker; cycle 49 build; cycle 51 audit area 8)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 8 (code health; cycle 51)
-- **Next research focus**: health and wearables (nutrition done cycle 42, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: Brazil and LatAm (health and wearables done cycle 48, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
