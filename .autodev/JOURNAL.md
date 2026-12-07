@@ -287,3 +287,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Scripted audit of the 880-exercise seed (no food DB exists yet). No duplicate names; found 9 records with a muscle both primary and secondary, 77 unknown equipment, 5 without instructions, 91 null mechanic.
 - Fixed overlap in scripts/import-exercises.mjs and the seed; added data-quality and budget tests in schema.test.ts. Checks green (shared typecheck, lint, tests).
 - Added DQ-001..006 to the backlog. Next: cycle 58 build (workout tables + logging UI or consent table).
+
+## Cycle 58 (build, 2026-12-07)
+- T-004 part 2: pure workoutSession.ts in packages/shared (immutable add/update/complete/remove set transitions, prefill from previous set, rest countdown, finish drops unfinished sets, summary), 8 tests.
+- Checks green (shared: typecheck, lint, 143 tests). Next: workout tables + logging UI using it, or consent table.
