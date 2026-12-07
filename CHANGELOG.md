@@ -106,3 +106,6 @@ from this file.
 - Internal: stronger sync and unit-conversion test coverage (no user-facing change).
 
 - Store release groundwork: build profiles, privacy manifest and draft store listings in English, Brazilian Portuguese and Spanish.
+
+## Cycle 71
+- Sheets now move keyboard and screen-reader focus to their title when opened, and Escape closes them on the web.

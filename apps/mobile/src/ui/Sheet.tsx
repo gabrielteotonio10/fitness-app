@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import type React from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { AccessibilityInfo, findNodeHandle, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useT } from "@/i18n";
 import { useReducedMotion } from "./useReducedMotion";
@@ -25,6 +26,41 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
   const reduceMotion = useReducedMotion();
   const insets = useSafeAreaInsets();
   const { colors, spacing, radii, typography } = useTheme();
+  const titleRef = useRef<React.ComponentRef<typeof Text>>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Focus management (WCAG 2.4.3): move focus to the title on open, restore it to the opener on
+  // close, and close on Escape on web. Native Modal already restores focus to the opener.
+  useEffect(() => {
+    if (!visible) return;
+    const isWeb = Platform.OS === "web" && typeof document !== "undefined";
+    const opener = isWeb ? document.activeElement : null;
+    const timer = setTimeout(() => {
+      const node = titleRef.current;
+      if (!node) return;
+      if (isWeb) {
+        const el = node as unknown as HTMLElement;
+        el.tabIndex = -1;
+        el.focus?.();
+      } else {
+        const handle = findNodeHandle(node);
+        if (handle != null) AccessibilityInfo.setAccessibilityFocus(handle);
+      }
+    }, 100);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    if (isWeb) document.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(timer);
+      if (isWeb) {
+        document.removeEventListener("keydown", onKey);
+        (opener as HTMLElement | null)?.focus?.();
+      }
+    };
+  }, [visible]);
+
   return (
     <Modal visible={visible} transparent animationType={reduceMotion ? "none" : "slide"} onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.root}>
@@ -55,7 +91,7 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
           ]}
         >
           <View style={styles.header}>
-            <Text accessibilityRole="header" style={[typography.title, styles.title, { color: colors.text }]}>
+            <Text ref={titleRef} accessibilityRole="header" style={[typography.title, styles.title, { color: colors.text }]}>
               {title}
             </Text>
             <Pressable

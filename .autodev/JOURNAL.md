@@ -344,3 +344,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - A11Y-001: useReducedMotion hook; Sheet animation none when reduce motion is on.
 - A11Y-003: NumericStepper is one adjustable element with value and increment/decrement actions; removed adjustsFontSizeToFit, numerals capped at 1.3x.
 - Mobile typecheck and lint green. Follow-ups: A11Y-002, Button large-text padding, gallery check at 200%.
+
+## Cycle 71 (build, a11y, 2026-12-07)
+- A11Y-002: Sheet moves focus to its title on open, restores the opener on close (web), Escape closes on web.
+- Mobile typecheck and lint green; not verified on a device or in the browser (CH-003 still pending). Next: cycle 72 research (health and wearables).
