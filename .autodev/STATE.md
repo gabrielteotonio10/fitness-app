@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 66 (research, nutrition)
+- **Cycle**: 67 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 66 done)
+- **Current task**: none (cycle 67 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -49,3 +49,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 65 shipped csvImport.ts (T-011 part 1). Cycle 66 research (nutrition). Cycle 67 build: workout tables + logging UI, or consent table (both need Docker for pgTAP; no supabase/ dir exists yet).
 
 - Cycle 66 was research (nutrition second pass), no code. Cycle 67 build: workout tables + logging UI, or consent table. Cycle 69 audit area 1. Unverified: Lose It, YAZIO, FatSecret, Lifesum, Carbon pricing.
+
+- Cycle 67 shipped nutritionDiary.ts (N-003/N-007 part 1). Cycle 68 build: workout tables + logging UI, consent table, or diary UI. Cycle 69 audit area 1 (accessibility).

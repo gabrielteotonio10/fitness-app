@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: food diary maths is ready (portion scaling, meal and day totals, copy a meal or day, progress rings that describe going over a target neutrally, and a check that flags foods whose calories contradict their macros); no screen yet.
+
 - Behind the scenes: importing your workout history from Strong and Hevy CSV exports is ready (handles kg or lb, time zones, and shows a preview with warnings and already-imported workouts before anything is saved); no screen yet.
 
 - Behind the scenes: training analytics maths is ready (weekly sets per muscle, estimated 1RM trend, weekly consistency streak that never penalises a week still in progress); no screen yet.

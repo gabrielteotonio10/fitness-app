@@ -15,3 +15,4 @@ export * from "./plates";
 export * from "./progression";
 export * from "./trainingAnalytics";
 export * from "./csvImport";
+export * from "./nutritionDiary";

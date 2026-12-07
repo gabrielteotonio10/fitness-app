@@ -76,11 +76,11 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 - [ ] [P1] [nutrition] N-001: Food database schema, serving sizes, translations, nutrient profile; USDA bulk import into offline pack. (ADR-0005)
 - [ ] [P1] [nutrition] N-002: TACO import with household measures (colher de sopa, concha, fatia, pao frances) after NEPA confirmation; source shown in app. (BR research)
-- [ ] [P1] [nutrition] N-003: Diary by configurable meals, search with recents/favourites/frequent, quick add, copy meal/day.
+- [ ] [P1] [nutrition] N-003 (part 1 done cycle 67: pure nutritionDiary.ts in shared: scale per-100 g, sums, day/meal totals, copy meal/day, energy-consistency check; remaining: diary tables, search/recents, UI): Diary by configurable meals, search with recents/favourites/frequent, quick add, copy meal/day.
 - [ ] [P1] [nutrition] N-004: Free barcode scanner: offline cache first, then API proxy to Open Food Facts within 15 req/min with custom User-Agent; "add custom food" fallback. (ADR-0005)
 - [ ] [P1] [nutrition] N-005 (part 1 done cycle 55: pure nutritionTargets.ts in shared: calorieTarget with goal, loss-rate, sex floors, minor rule, warnings, macroSplit; remaining: per-day overrides, micronutrient targets, UI): Targets: calories and macros from goal and TDEE, safe floors and warnings, per-day overrides, micronutrient targets by age/sex.
 - [ ] [P1] [nutrition] N-006 (part 1 done cycle 56: pure adaptiveTdee.ts in shared: energy-balance maintenance from intake and trend weight, confidence blend, held when sparse, per-update cap, 7 tests; remaining: needs food diary N-003 and weight log storage, weekly update job, UI showing the maths): Adaptive calorie target from trend weight and logged intake, weekly update, held when data is sparse, shows maths and confidence. (MacroFactor, Carbon)
-- [ ] [P1] [nutrition] N-007: Macro rings, daily and weekly reports, water tracking.
+- [ ] [P1] [nutrition] N-007 (part 1 done cycle 67: ringProgress with neutral over/near/under status; remaining: water, reports, UI): Macro rings, daily and weekly reports, water tracking.
 - [ ] [P2] [nutrition] N-008: Micronutrient dashboard (20+ nutrients), fibre, sodium. (Cronometer)
 - [ ] [P2] [nutrition] N-009: Recipe builder with per-serving nutrition; URL import later.
 - [ ] [P2] [nutrition] N-010: Meal templates and diet plans with grocery list.

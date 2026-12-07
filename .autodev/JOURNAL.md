@@ -326,3 +326,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents: first-party pages (MacroFactor, Cronometer, MyFitnessPal verified; others 403) and pain points (vendor blogs, press, studies).
 - Added NU-117..NU-131 to the backlog and a COMPETITORS.md research-log row. No code changed.
 - Priorities: NU-127 (data trust tiers) and NU-128 (screening-aware check-in) P1. Next: cycle 67 build.
+
+## Cycle 67 (build, 2026-12-07)
+- N-003/N-007 part 1: pure nutritionDiary.ts in packages/shared (scaling, sums, day and meal totals, ring progress with neutral status, copy meal/day, Atwater energy check), 14 tests.
+- Checks green (shared: typecheck, lint, 207 tests). Next: cycle 68 build; cycle 69 audit area 1.
