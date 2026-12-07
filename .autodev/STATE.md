@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 88 (audit area 4: security and privacy; in progress)
+- **Cycle**: 88 (audit area 4: security and privacy; done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 88 security and privacy audit (security-privacy-reviewer), fix quick wins, queue the rest
+- **Current task**: (none)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10): 4 (security and privacy; cycle 88). Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
+- **Next audit area** (1-10): 5 (internationalisation; cycle 94). Area 4 done cycle 88. Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
 - **Next research focus**: training loggers (cycle 90; platform capabilities second pass done cycle 87, PC-101..120; 5.0 scan cycle 85 covered training loggers' exercise detail/PR patterns; store reviews/forums done cycle 84, RV-001..018; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -84,3 +84,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 86 (second session; the first session stopped right after the start commit with a clean tree, so this one resumed cycle 86 instead of incrementing) shipped the motion kit (ProgressRing, AnimatedNumber, PressableCard, haptics, motion.ts) and the Today card dashboard (XP-001/002 part 1), plus CH-010 react-hooks lint. New deps: react-native-svg 15.16, expo-haptics ~58.0.8 (native, check the macOS CI job), eslint-plugin-react-hooks 7.1. 5.0 scan added XP-007..009. Cycle 87 research (new platform capabilities); cycle 88 audit area 4 (security); next build: XP-003 Train polish or XP-002 part 2 (shimmer, apply PressableCard/haptics to Train).
 - Cycle 85 shipped T-007 part 1 (exercise detail screen, shared findAlternatives, Chip/Reveal primitives) and fixed the Train tab hooks-order bug. Owner note handled: XP-001..006 are P1 and go first. Cycle 86 build: XP-002 motion kit + XP-001 Today dashboard (owner acceptance), or CH-010 react-hooks lint (small, do alongside). Cycle 87 research; cycle 88 audit area 4.
 - Cycle 87 was research (new platform capabilities, no code; PC-101..PC-120: tiered AI incl. free Apple PCC, age-range gate PC-106 P1, Android Live Update rest timer PC-114 P1, SDK 58 release smoke test PC-116 P1). Cycle 88 audit area 4 (security; include PC-106/PC-107 compliance context). Cycle 89 build: XP-003 Train polish or XP-002 part 2.
+- Cycle 88 audit area 4 (security) done: no High findings; quick fixes shipped (consent fail-closed, sync row bounds + ADR-0003 amendment, API hardening, CI SHA pins + gitleaks checksum + pnpm audit, CSV import limits). Queued SEC-007 (rate limits), SEC-008 (httpx2 provenance, MCP/base-image pins), SEC-009 (CSV export formula injection); SEC-004 extended (web drafts in localStorage). 5.0 scan added SP-001..003. CI is unreadable here (no gh): next cycle with CI access should confirm the SHA-pinned workflows run. Cycle 89 build: XP-003 Train polish or XP-002 part 2. Cycle 90 research (training loggers).

@@ -421,3 +421,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Original ideas: AI privacy label showing where each answer ran (PC-102), cross-app plan handoff via Health Connect/HealthKit (PC-119), music-tempo pacing (PC-120).
 - COMPETITORS.md matrix and log updated; NEEDS_HUMAN gets the PCC application. Several claims unverified (medical-device disclosure details, GymKit on iPhone, Visual Intelligence nutrition rating).
 - Next: cycle 88 security audit, cycle 89 build (XP-003 or XP-002 part 2).
+
+## Cycle 88 (audit area 4: security and privacy)
+- security-privacy-reviewer: no secrets in tree or history, `pnpm audit --prod` and pip-audit clean, no High findings; 13 Medium/Low items.
+- Fixed: consent age gate failed open on NaN ages and accepted unknown newer policy versions (now fail closed, tests); sync boundary schema bounds table name, ids and 64 KB rows; ADR-0003 amendment: owner always from auth.uid(), never the payload.
+- API: docs/openapi off unless API_DOCS_ENABLED, Supabase URL must be https (http for localhost), 503 when auth unconfigured, JWKS lifespan + refetch cooldown, uv image pinned, .dockerignore excludes .env, `uv sync --locked` in CI; .env.example lists every variable.
+- SEC-002 done: actions SHA-pinned (latest patch of current majors), gitleaks checksum, pnpm audit in CI. CSV import limits (size, rows, name length, reps/weight/RPE bounds, no hex/exponents).
+- Queued SEC-007..009, SEC-004 extended (web workout drafts in localStorage). 5.0 scan (training loggers, privacy UX): SP-001 private-by-default sharing, SP-002 time zone per entry, SP-003 scoped personal API/MCP.
+- Checks green (shared 251 tests, api 17, full turbo 12/12). Next: cycle 89 build (XP-003 or XP-002 part 2).

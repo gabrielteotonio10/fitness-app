@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Privacy and security: the privacy settings now stay off whenever an age or a policy version cannot be confirmed, workout file imports are checked for size and impossible values before anything is saved, and the server rejects unsafe configuration at startup.
+
 - Today: the Today tab is now a dashboard. A greeting and the date, a training card with an animated progress ring that fills as you complete sets (and turns green when the workout is done), live stat cards for sets, volume and time, and quick action cards for training, meals, check-ins and settings. Numbers count up and cards spring when pressed, with a light haptic on phones; all of it stays still when your device asks for reduced motion.
 
 - Training: each exercise now has a details screen with its main and secondary muscles, equipment, level, step-by-step instructions and a list of alternatives that train the same muscles. Open it from the Details button on an exercise during a workout.
