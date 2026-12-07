@@ -4,6 +4,7 @@ import { DEFAULT_LOCALE, resources, type Locale } from "./locales";
 export * from "./locales";
 export * from "./numbers";
 export * from "./units";
+export * from "./dates";
 
 export function createI18n(locale: Locale): i18n {
   const instance = i18next.createInstance();
