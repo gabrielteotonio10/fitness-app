@@ -21,3 +21,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - F-013 part 1: `APP_NAME` brand constant in `@kinelo/shared` with tests; `pnpm turbo run typecheck lint test` green.
 - Pinned TypeScript ~6.0.3: typescript-eslint 8.74 supports only <6.1 (TS 7 is out). Revisit when it catches up.
 - Next: F-002 CI, F-003 secrets, F-004 Expo app shell.
+
+## Cycle 3 (audit slot, built instead, 2026-12-06)
+
+- Accessibility audit skipped: there is no UI yet; rotation pointer stays at area 1 for the next audit slot.
+- F-002: `.github/workflows/ci.yml` (js, secrets, api, supabase jobs; last two self-enable when apps/api / supabase exist) and `ios.yml` (macOS, path-filtered, waits for apps/mobile).
+- F-003: dependency-free `scripts/secret-scan.mjs` + `.githooks/pre-commit` (auto-enabled by `prepare`), gitleaks in CI, root `.env.example`. A seeded fake key was blocked locally.
+- Workflows are untested on GitHub (no `gh`): F-016 added to verify. Next: F-004 Expo shell.

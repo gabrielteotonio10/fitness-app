@@ -1,0 +1,35 @@
+name: iOS native build
+
+# Compiles Swift and native config on macOS since Windows cannot. Runs only when the
+# Expo app exists and native-affecting files change (F-004 creates apps/mobile).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mobile/app.json"
+      - "apps/mobile/app.config.*"
+      - "apps/mobile/package.json"
+      - "apps/mobile/targets/**"
+      - "apps/mobile/plugins/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+jobs:
+  xcodebuild:
+    runs-on: macos-latest
+    if: hashFiles('apps/mobile/package.json') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - working-directory: apps/mobile
+        run: npx expo prebuild --platform ios --no-install
+      - working-directory: apps/mobile/ios
+        run: |
+          WS=$(ls -d *.xcworkspace | head -1); SCHEME="${WS%.xcworkspace}"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -50

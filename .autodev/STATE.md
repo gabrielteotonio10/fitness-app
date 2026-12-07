@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 3 (audit, area 1 a11y: no UI yet, so building Phase 0 instead)
+- **Cycle**: 3 (audit slot; a11y audit skipped, no UI exists yet, built Phase 0 instead)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: F-002 CI + F-003 secrets hygiene
+- **Current task**: none (next: F-004 Expo app shell, F-005 tokens, F-006 i18n, F-016 verify CI)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 1
+- **Next audit area** (1-10, see PROMPT.md 5.4): 1 (a11y; do it at cycle 9 once UI exists)
 - **Next research focus**: nutrition (cycle 1 covered all four focuses once at shallow depth; cycle 6 should verify first-party pricing, reviews and Reddit: X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
