@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Training: removed a set by mistake? An "Undo" button now appears for a few seconds and puts the set back exactly where it was, with its weight and reps.
+
 - Training: a live workout is now a set of exercise cards. Each card shows the muscles it trains, a small ring that fills as you finish sets, and a tidy table of sets with weight and reps. Tick a set with the round button and it pops with a light haptic on phones. Swipe a set left to remove it. Use the ... button, or press and hold the exercise name, to see details, move the exercise up or down, or remove it. Screen readers get all of these as actions, and motion stays still when your device asks for reduced motion.
 
 - Privacy and security: the privacy settings now stay off whenever an age or a policy version cannot be confirmed, workout file imports are checked for size and impossible values before anything is saved, and the server rejects unsafe configuration at startup.

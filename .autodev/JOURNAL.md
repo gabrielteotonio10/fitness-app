@@ -165,3 +165,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Pain points: unilateral/per-hand load, assisted sets breaking importers, warm-up defaults, superset plate math, drop/myo-rep blocks.
 - Added TL-129..TL-145 (P1: TL-131 load model, TL-132 assisted/weighted bodyweight); COMPETITORS.md matrix, pricing and log updated; TL-128 done.
 - Next: cycle 91 build (XP-003 part 2 or XP-010); cycle 93 research (nutrition).
+
+## Cycle 91 (build, XP-003 part 2a)
+- Shared insertSet (clamped index, idempotent, 3 tests); store removeSet now returns {set, index} and restoreSet undoes it (2 tests, both steps persisted).
+- Toast store gains an optional action (act runs once, 8 s duration for action toasts); Toast renders separate Undo and dismiss buttons (no nested buttons); info mark now textMuted (was nearly invisible in light theme).
+- SetRow shows "Set N removed / Undo" after a swipe removal; i18n workout.setRemoved now takes {{n}} in en, pt-BR, es.
+- Playwright flow (tmp/undo-check.mjs, git-ignored; swipe starts on the set badge, not an input) at 390/1440 in both themes: 4 sets -> 3 -> undo -> 4, values intact, no page errors.
+- 5.0 scan (post-workout): XP-014 undo everywhere + Recently deleted (P1), XP-015 per-muscle recovery estimate (P2), Hevy share cards reinforce T-008.
+- Drag to reorder deferred (stays in XP-003). Next: cycle 92 build (XP-014 part 1 or XP-010/TL-131), cycle 93 research (nutrition).

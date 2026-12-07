@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 91 (build)
+- **Cycle**: 91 (build, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: XP-003 part 2 (undo toast after removing a set, then drag to reorder exercises)
+- **Current task**: none (cycle 91 finished)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -87,3 +87,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 88 audit area 4 (security) done: no High findings; quick fixes shipped (consent fail-closed, sync row bounds + ADR-0003 amendment, API hardening, CI SHA pins + gitleaks checksum + pnpm audit, CSV import limits). Queued SEC-007 (rate limits), SEC-008 (httpx2 provenance, MCP/base-image pins), SEC-009 (CSV export formula injection); SEC-004 extended (web drafts in localStorage). 5.0 scan added SP-001..003. CI is unreadable here (no gh): next cycle with CI access should confirm the SHA-pinned workflows run. Cycle 89 build: XP-003 Train polish or XP-002 part 2. Cycle 90 research (training loggers).
 - Cycle 89 shipped XP-003 part 1 (card-based live workout, actions sheet, swipe-to-remove set, set completion pop + haptic, shared moveExercise, GestureHandlerRootView at root). 5.0 scan added XP-010..013. Cycle 90 research (training loggers). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast after set removal) or XP-010 ghost values. Visual flow script for an active workout: tmp/train-check.mjs is git-ignored; recreate from the cycle 89 journal idea if needed (drive Start workout, Add exercise, fill "Set 1, Reps").
 - Cycle 90 was research (training loggers third pass, no code; TL-128 done, TL-129..TL-145 added; P1: TL-131 per-hand/left-right load model, TL-132 assisted/weighted bodyweight sets). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast) or XP-010 ghost values; consider TL-131 before volume/PR analytics harden. Cycle 93 research (nutrition, 5.0 scans in between); cycle 94 audit area 5 (i18n).
+- Cycle 91 shipped XP-003 part 2a (undo toast after removing a set; action toasts in ui/toastStore + Toast). 5.0 scan added XP-014 (undo everywhere + Recently deleted, P1) and XP-015. Cycle 92 build: XP-014 part 1 (undo for remove exercise/discard reuses the action toast), XP-010 ghost values, or TL-131 load model; drag to reorder still open in XP-003. Cycle 93 research (nutrition); cycle 94 audit area 5 (i18n).
