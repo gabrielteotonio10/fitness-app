@@ -46,7 +46,11 @@
     "rowSub": "Last time: 3 x 8",
     "rowValue": "80 kg",
     "loading": "Loading state",
-    "open": "Open component gallery"
+    "open": "Open component gallery",
+    "toasts": "Toasts",
+    "showToast": "Show toast",
+    "toastMessage": "Set saved",
+    "dismiss": "Dismiss"
   },
   "settings": {
     "language": "Language",

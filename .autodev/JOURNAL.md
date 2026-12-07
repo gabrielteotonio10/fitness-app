@@ -123,3 +123,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 19 (build, 2026-12-06)
 - U-004 done: onDanger, disabledBg, disabledFg tokens (both themes, contrast tests); Button no longer uses opacity for disabled.
 - Typecheck, lint, tests green. Short cycle on purpose; next: U-003 side rail, F-005 Toast/Sheet, Playwright check.
+
+## Cycle 20 (build, 2026-12-06)
+- F-005 part 3: Toast (pure store with tests, ToastHost mounted in root layout, live region, mark + colour cue, auto-dismiss 4s, tap to dismiss) and gallery demo; i18n keys in en, pt-BR, es.
+- Typecheck, lint, tests green. Playwright check of toast not done; Sheet still open.

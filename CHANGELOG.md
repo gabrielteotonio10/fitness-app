@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Short confirmation messages (toasts) now appear at the bottom of the screen, are announced by screen readers and disappear on their own or when tapped.
+
 - On wide screens such as desktop browsers, content is now centred with a comfortable maximum width.
 
 - The Today, Train, Nutrition and Body tabs now show a clear empty state instead of a repeated title, and Profile starts with a Language section.

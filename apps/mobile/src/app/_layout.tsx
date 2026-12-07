@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useLocalePreference } from "@/i18n";
+import { ToastHost } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
 export default function RootLayout() {
@@ -11,6 +12,7 @@ export default function RootLayout() {
     <>
       <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+      <ToastHost />
     </>
   );
 }

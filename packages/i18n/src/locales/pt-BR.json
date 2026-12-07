@@ -46,7 +46,11 @@
     "rowSub": "Última vez: 3 x 8",
     "rowValue": "80 kg",
     "loading": "Estado de carregamento",
-    "open": "Abrir galeria de componentes"
+    "open": "Abrir galeria de componentes",
+    "toasts": "Avisos",
+    "showToast": "Mostrar aviso",
+    "toastMessage": "Série salva",
+    "dismiss": "Dispensar"
   },
   "settings": {
     "language": "Idioma",

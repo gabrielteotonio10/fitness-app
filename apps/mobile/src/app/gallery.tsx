@@ -8,6 +8,7 @@ import { ListRow } from "@/ui/ListRow";
 import { NumericStepper } from "@/ui/NumericStepper";
 import { Skeleton } from "@/ui/Skeleton";
 import { TextField } from "@/ui/TextField";
+import { showToast } from "@/ui/Toast";
 import { useTheme } from "@/ui/theme";
 
 export default function Gallery() {
@@ -15,7 +16,7 @@ export default function Gallery() {
   const [name, setName] = useState("");
   const [weight, setWeight] = useState(80);
   const noop = () => undefined;
-  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading") => (
+  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading" | "toasts") => (
     <Text accessibilityRole="header" style={[typography.title, { color: colors.text }]}>
       {t(`gallery.${key}`)}
     </Text>
@@ -72,7 +73,11 @@ export default function Gallery() {
           <Skeleton height={24} width="60%" />
           <Skeleton />
         </Card>
-      </ScrollView>
+      <Card>
+          {heading("toasts")}
+          <Button label={t("gallery.showToast")} onPress={() => showToast(t("gallery.toastMessage"), "success")} />
+        </Card>
+        </ScrollView>
     </>
   );
 }
