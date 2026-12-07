@@ -4,6 +4,8 @@ import { Tabs } from "expo-router";
 import { t } from "@/i18n";
 import { useTheme } from "@/ui/theme";
 
+const MAX_CONTENT_WIDTH = 720;
+
 type IconName = keyof typeof Ionicons.glyphMap;
 
 /**
@@ -21,7 +23,8 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        sceneStyle: { backgroundColor: colors.background },
+        // Cap the content width on large screens (U-003); the page background still fills the window.
+        sceneStyle: { backgroundColor: colors.background, width: "100%", maxWidth: MAX_CONTENT_WIDTH, alignSelf: "center" },
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },

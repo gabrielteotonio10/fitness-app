@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- On wide screens such as desktop browsers, content is now centred with a comfortable maximum width.
+
 - The Today, Train, Nutrition and Body tabs now show a clear empty state instead of a repeated title, and Profile starts with a Language section.
 
 - Secondary buttons now have a subtle border so they stand out from cards.

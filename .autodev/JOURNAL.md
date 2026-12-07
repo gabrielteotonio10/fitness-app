@@ -109,3 +109,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - U-001 done: PlaceholderScreen replaced by EmptyState with per-tab title and body (`empty.*` keys in en, pt-BR, es); no heading duplicating the navigation header.
 - U-002 partly: Profile now opens with a "Language" heading and the list at the top.
 - Typecheck, lint, tests green. Playwright visual check of the new screens not done; do it with U-003.
+
+## Cycle 17 (build, 2026-12-06)
+- U-003 part: tab scenes capped at 720px and centred; Stack content background set to theme colour.
+- Typecheck, lint, tests green. Playwright visual check not done (pending with U-001); side rail from 1024px still open.
