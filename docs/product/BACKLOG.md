@@ -32,7 +32,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P1] [i18n] F-006 (part 1 done cycle 5: @kinelo/i18n with en/pt-BR/es, key-parity tests, Intl number parsing, units, mobile wiring; part 2 done cycle 8: locale preference system/en/pt-BR/es with switcher on Profile; remaining: fr/de/it later): i18n package with en, pt-BR, es; locale detection, switcher, `Intl` helpers, units system, locale-aware number parsing (comma decimals), CI missing-key check. Acceptance: "1,5" parses to 1.5 in pt-BR/es. (MFP pt-BR review)
 - [ ] [P1] [db] F-007: Supabase local setup (CLI 3.5.x), schema v1 (profiles, settings, consents, feature_flags), RLS + pgTAP, generated types. Acceptance: `supabase test db` green. Needs Docker.
 - [ ] [P1] [auth] F-008: Auth (email OTP/magic link, Apple, Google), secure session storage, in-app account deletion.
-- [ ] [P1] [arch] F-009 (part 1 done cycle 35: packages/shared/src/sync with SyncRow, LocalStore/RemoteAdapter/SyncEngine interfaces, mergeRow append-only and LWW, OutboxSyncEngine, in-memory adapters, 11 simulated-device tests; part 2 done cycle 37: apps/mobile/src/data SqliteLocalStore on the expo-sqlite sync API with versioned migrations, atomic write+outbox, 8 tests via node:sqlite; remaining: wire store into app startup (open DB, unit/language persistence), Supabase RPC RemoteAdapter needs F-007, background trigger, mobile wiring): Offline-first data layer skeleton per ADR-0003: SQLite schema, outbox, SyncEngine interface, simulated-device sync tests.
+- [ ] [P1] [arch] F-009 (part 1 done cycle 35: packages/shared/src/sync with SyncRow, LocalStore/RemoteAdapter/SyncEngine interfaces, mergeRow append-only and LWW, OutboxSyncEngine, in-memory adapters, 11 simulated-device tests; part 2 done cycle 37: apps/mobile/src/data SqliteLocalStore on the expo-sqlite sync API with versioned migrations, atomic write+outbox, 8 tests via node:sqlite; part 3 done cycle 38: preferences persisted via local_prefs table in the same DB; remaining: Supabase RPC RemoteAdapter needs F-007, background trigger, mobile wiring): Offline-first data layer skeleton per ADR-0003: SQLite schema, outbox, SyncEngine interface, simulated-device sync tests.
 - [ ] [P1] [api] F-010: FastAPI skeleton (uv, ruff, pyright, pytest), Supabase JWT verification, health endpoint, Dockerfile, CI job.
 - [ ] [P2] [web] F-011: Next.js 16 site skeleton with next-intl (en, pt-BR, es), landing placeholder, privacy and terms pages.
 - [ ] [P2] [obs] F-012: Optional Sentry + privacy-friendly analytics via env vars.
@@ -41,7 +41,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [infra] F-016: Verify CI is green on GitHub once `gh` is installed or owner reports; fix workflow issues (pnpm/action-setup version pin, gitleaks version). (cycle 3)
 - [ ] [P2] [infra] F-015: Dependency policy: Renovate/Dependabot, pinned Next.js patch (security releases are frequent), `pnpm why react-native` duplicate check in CI.
 
-- [ ] [P2] [i18n] F-017: Persist language preference in the local database (currently localStorage on web only, session-only on native). Depends on F-009.
+- [x] [P2] [i18n] F-017 (done cycle 38: KeyValueStore with SQLite on native, localStorage on web, resilient memory fallback; language and units persist everywhere): Persist language preference in the local database (currently localStorage on web only, session-only on native). Depends on F-009.
 
 ### Phase 1: Training core
 

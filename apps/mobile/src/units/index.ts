@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { getLocales } from "expo-localization";
+import { localPrefs } from "../data/localPrefs";
 import {
   DEFAULT_ENERGY_UNIT, defaultUnitSystem, isEnergyUnit, isUnitSystem,
   type UnitPreference,
@@ -7,14 +8,13 @@ import {
 
 const STORAGE_KEY = "kinelo.unitPreference";
 
-// TODO(F-009): persist in the local database; until then only web has durable storage.
 function read(): UnitPreference {
   const fallback: UnitPreference = {
     system: defaultUnitSystem(getLocales()[0]?.regionCode ?? undefined),
     energy: DEFAULT_ENERGY_UNIT,
   };
   try {
-    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    const raw = localPrefs.get(STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
     if (typeof parsed === "object" && parsed !== null) {
       const { system, energy } = parsed as Record<string, unknown>;
@@ -38,11 +38,7 @@ export function getUnitPreference(): UnitPreference {
 
 export function setUnitPreference(patch: Partial<UnitPreference>): void {
   current = { ...current, ...patch };
-  try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(current));
-  } catch {
-    // storage unavailable: the choice lasts for this session only
-  }
+  localPrefs.set(STORAGE_KEY, JSON.stringify(current));
   listeners.forEach((l) => l());
 }
 

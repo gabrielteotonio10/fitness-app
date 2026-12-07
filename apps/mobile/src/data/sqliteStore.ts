@@ -3,9 +3,9 @@ import type { LocalStore, OutboxEntry, SyncRow } from "@kinelo/shared";
 /** The subset of expo-sqlite's SQLiteDatabase used here (synchronous API), so tests can fake it. */
 export interface SqliteDb {
   execSync(source: string): void;
-  runSync(source: string, params: readonly (string | number | null)[]): unknown;
-  getFirstSync<T>(source: string, params: readonly (string | number | null)[]): T | null;
-  getAllSync<T>(source: string, params: readonly (string | number | null)[]): T[];
+  runSync(source: string, params: (string | number | null)[]): unknown;
+  getFirstSync<T>(source: string, params: (string | number | null)[]): T | null;
+  getAllSync<T>(source: string, params: (string | number | null)[]): T[];
   withTransactionSync(task: () => void): void;
 }
 

@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("expo-localization", () => ({ getLocales: () => [{ languageTag: "pt-BR" }] }));
+vi.mock("../data/localPrefs", async () => {
+  const { MemoryKeyValue } = await import("../data/keyValue");
+  return { localPrefs: new MemoryKeyValue() };
+});
 
 describe("mobile t", () => {
   it("uses the device locale and interpolates", async () => {

@@ -196,3 +196,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 37 (build, 2026-12-07)
 - F-009 part 2: SqliteLocalStore (expo-sqlite sync API, user_version migrations, row + outbox in one transaction) in apps/mobile/src/data, tested against node:sqlite incl. rollback and two-device sync through the engine.
 - Added expo-sqlite ~58. Typecheck, lint, tests green. Next: wire into app startup and persist preferences (F-017); audit area 6 at cycle 39.
+
+## Cycle 38 (build, 2026-12-07)
+- F-017: KeyValueStore (SqliteKeyValue on native via sync expo-sqlite, localStorage on web, resilient memory fallback); language and unit preferences now persist on iOS/Android.
+- SqliteDb param types loosened to mutable arrays to match expo-sqlite. Checks green. Next: cycle 39 audit area 6 (tests and reliability).

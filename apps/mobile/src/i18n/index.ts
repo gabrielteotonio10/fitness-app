@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { getLocales } from "expo-localization";
+import { localPrefs } from "../data/localPrefs";
 import {
   createI18n, effectiveLocale, isLocalePreference, resolveLocale,
   type Locale, type LocalePreference, type Messages,
@@ -19,15 +20,9 @@ export function detectLocale(): Locale {
   return resolveLocale(deviceTags());
 }
 
-// TODO(F-009): persist in the local database once the data layer exists. Until then only web
-// has durable storage (localStorage); native keeps the choice for the session.
 function readStored(): LocalePreference {
-  try {
-    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
-    return isLocalePreference(raw) ? raw : "system";
-  } catch {
-    return "system";
-  }
+  const raw = localPrefs.get(STORAGE_KEY);
+  return isLocalePreference(raw) ? raw : "system";
 }
 
 let preference: LocalePreference = readStored();
@@ -41,11 +36,7 @@ export function getLocalePreference(): LocalePreference {
 export function setLocalePreference(next: LocalePreference): void {
   preference = next;
   instance = createI18n(effectiveLocale(next, deviceTags()));
-  try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, next);
-  } catch {
-    // storage unavailable: the choice lasts for this session only
-  }
+  localPrefs.set(STORAGE_KEY, next);
   listeners.forEach((l) => l());
 }
 

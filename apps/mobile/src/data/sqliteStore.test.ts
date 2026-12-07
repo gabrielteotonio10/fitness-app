@@ -25,9 +25,9 @@ function nodeDb(): SqliteDb {
   return {
     execSync: (s) => db.exec(s),
     runSync: (s, p) => db.prepare(s).run(...p),
-    getFirstSync: <T>(s: string, p: readonly Param[]) =>
+    getFirstSync: <T>(s: string, p: Param[]) =>
       (db.prepare(s).get(...p) as T | undefined) ?? null,
-    getAllSync: <T>(s: string, p: readonly Param[]) => db.prepare(s).all(...p) as T[],
+    getAllSync: <T>(s: string, p: Param[]) => db.prepare(s).all(...p) as T[],
     withTransactionSync: (task) => {
       db.exec("BEGIN");
       try {
