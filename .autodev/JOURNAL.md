@@ -156,3 +156,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - security-privacy-reviewer: no secrets committed, no P0. Main gap: consent/privacy foundation (SEC-001).
 - Fixed: ios.yml permissions+concurrency, app.json allowBackup=false, blocked unneeded Android permissions, no non-exempt encryption, fuller .env.example (new Supabase key names, Anthropic, Sentry), SECURITY.md, Dependabot config.
 - Logged SEC-001..SEC-006. Next: PF-003, Playwright visual check; cycle 33 audit area 5 (i18n).
+
+## Cycle 28 (build, 2026-12-07)
+- PF-003: added @shopify/flash-list (v2, no size estimates) and ui/VirtualList wrapper; 1000-row demo in the gallery; i18n in en, pt-BR, es.
+- Typecheck, lint, tests and web export green. Playwright visual check still pending (serve was denied earlier). Next: cycle 29 build, cycle 30 research (new platform capabilities).

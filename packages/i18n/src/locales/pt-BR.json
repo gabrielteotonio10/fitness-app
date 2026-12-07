@@ -45,6 +45,8 @@
     "rowTitle": "Supino reto",
     "rowSub": "Última vez: 3 x 8",
     "rowValue": "80 kg",
+    "list": "Lista longa",
+    "listItem": "Linha {{n}}",
     "loading": "Estado de carregamento",
     "open": "Abrir galeria de componentes",
     "toasts": "Avisos",

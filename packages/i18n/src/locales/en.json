@@ -45,6 +45,8 @@
     "rowTitle": "Bench press",
     "rowSub": "Last time: 3 x 8",
     "rowValue": "80 kg",
+    "list": "Long list",
+    "listItem": "Row {{n}}",
     "loading": "Loading state",
     "open": "Open component gallery",
     "toasts": "Toasts",

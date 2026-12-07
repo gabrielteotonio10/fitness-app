@@ -45,6 +45,8 @@
     "rowTitle": "Press de banca",
     "rowSub": "Última vez: 3 x 8",
     "rowValue": "80 kg",
+    "list": "Lista larga",
+    "listItem": "Fila {{n}}",
     "loading": "Estado de carga",
     "open": "Abrir galería de componentes",
     "toasts": "Avisos",
