@@ -15,3 +15,12 @@ Use `expo-sqlite` as the local database and a custom, tested sync engine:
 
 ## Consequences
 No third-party service or cost for a free app; we own conflict tests (property tests with simulated offline devices). More code to write than adopting PowerSync, accepted because data is mostly append-only.
+
+## Amendment (cycle 88, security audit): row ownership and boundary limits
+
+- Sync rows never carry their owner. The server derives `user_id` from the session
+  (`auth.uid()` as the column default) and RLS `WITH CHECK (user_id = (select auth.uid()))`
+  rejects anything else; a `user_id` inside the client `data` payload is ignored, never trusted.
+- Synced table names are a fixed allow-list on the server. The shared boundary schema
+  (`packages/shared/src/sync/schema.ts`) already rejects non-identifier names, ids over 128
+  characters and rows whose JSON exceeds 64 KB; the server repeats those checks.

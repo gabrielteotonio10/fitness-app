@@ -19,7 +19,10 @@ function jsonSize(value: unknown): number {
 }
 
 /**
- * Boundary schema for rows arriving from the server or storage (QA-103). */
+ * Boundary schema for rows arriving from the server or storage (QA-103). The row carries no owner:
+ * the server derives ownership from the session (auth.uid()), never from `data` (ADR-0003
+ * amendment, audit cycle 88).
+ */
 export const syncRowSchema = z.object({
   table: z.string().regex(SYNC_TABLE_NAME),
   id: z.string().min(1).max(128),
