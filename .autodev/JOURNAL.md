@@ -339,3 +339,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - accessibility-auditor reviewed tokens and ui primitives; contrast passes AA in both themes. Its cited line numbers were wrong, so claims were re-checked in code.
 - Fixed: Sheet scrim no longer a second Close stop, Sheet exposed as dialog, secondary Button uses borderStrong. Typecheck and lint green (mobile).
 - Added A11Y-001..008 to the backlog (reduce motion, focus management, stepper semantics are P1). Next: cycle 70 build.
+
+## Cycle 70 (build, a11y, 2026-12-07)
+- A11Y-001: useReducedMotion hook; Sheet animation none when reduce motion is on.
+- A11Y-003: NumericStepper is one adjustable element with value and increment/decrement actions; removed adjustsFontSizeToFit, numerals capped at 1.3x.
+- Mobile typecheck and lint green. Follow-ups: A11Y-002, Button large-text padding, gallery check at 200%.

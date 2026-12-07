@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { formatNumber } from "@kinelo/i18n";
-import { currentLocale, t } from "@/i18n";
+import { currentLocale } from "@/i18n";
 import { Button } from "./Button";
 import { useTheme } from "./theme";
 
@@ -34,13 +34,21 @@ export function NumericStepper({
   return (
     <View
       style={[styles.column, { gap: spacing.md }]}
-      accessibilityRole="none"
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel={label}
+      accessibilityValue={{ text: formatValue(value) }}
+      accessibilityActions={[
+        { name: "increment", label: incrementLabel },
+        { name: "decrement", label: decrementLabel },
+      ]}
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === "increment") onChange(clamp(value + step));
+        else if (e.nativeEvent.actionName === "decrement") onChange(clamp(value - step));
+      }}
     >
       <Text
-        accessibilityLabel={t("common.stepperValue", { label, value: formatValue(value) })}
-        accessibilityLiveRegion="polite"
-        maxFontSizeMultiplier={1.4}
-        adjustsFontSizeToFit
+        maxFontSizeMultiplier={1.3}
         numberOfLines={1}
         style={[typography.numeric, styles.value, { color: colors.text, fontVariant: ["tabular-nums"] }]}>
         {formatValue(value)}

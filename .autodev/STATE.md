@@ -2,7 +2,7 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 69 (audit, accessibility)
+- **Cycle**: 70 (build, a11y)
 - **Phase**: 0 (Foundation), in progress
 - **Current task**: none (cycle 69 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
@@ -55,3 +55,5 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 68 shipped recovery.ts (R-005/R-006/R-007 core). Cycle 69 audit area 1 (accessibility). Cycle 70 build: workout tables + logging UI, consent table, or diary UI.
 
 - Cycle 69 audit area 1 done: A11Y-001..008 in backlog (reduce motion and Sheet focus are P1). Cycle 70 build: A11Y-001/003 or workout tables/logging UI. Cycle 72 research (health and wearables).
+
+- Cycle 70 shipped useReducedMotion + Sheet reduce motion and NumericStepper adjustable semantics (A11Y-001/003). Cycle 71 build: A11Y-002 Sheet focus, or workout tables/logging UI. Cycle 72 research (health and wearables).
