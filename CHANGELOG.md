@@ -5,6 +5,10 @@ from this file.
 
 ## Unreleased
 
+- Training: each exercise now has a details screen with its main and secondary muscles, equipment, level, step-by-step instructions and a list of alternatives that train the same muscles. Open it from the Details button on an exercise during a workout.
+
+- Fix: starting a workout no longer risks a crash in the exercise picker.
+
 - Performance: the exercise picker now loads a small name index instead of the full exercise library, so the Train tab opens faster and uses less memory.
 
 - Performance: typing weights and reps in a workout is smoother because saves are batched (and still flushed when you finish a set or leave the app), and the rest timer stops ticking when it ends.

@@ -400,3 +400,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Shared and mobile typecheck, lint, tests green. Follow-up: load full records on the exercise detail screen; PERF-002.
 - Cycle 83 (build, perf): PERF-002 part 1: shared Intl.Collator in exercise search, useDeferredValue + useMemo for picker results. Shared/mobile typecheck, lint, tests green. Next: cycle 84 research (store reviews/forums); consent table needs Docker.
 - Cycle 84 research (store reviews/forums, two agents, no code): RV-001..018 added; many findings overlapped existing TL-102/L-002/S-107. Reddit still unreachable. Cycle 85 build: consent table or PERF-002 part 2; cycle 87 audit area 4.
+
+## Cycle 85 (build, training + experience bar)
+- T-007 part 1: /exercise/[id] detail screen (hero card with chips, muscle chips, numbered steps, ranked alternatives, skeleton/not-found states), shared findAlternatives with 7 tests, exercise.* i18n in en/pt-BR/es, Chip and Reveal (reduce-motion aware) primitives.
+- Fixed a Rules of Hooks bug from cycle 83 (picker hooks after early returns in train.tsx); CH-010 queues the react-hooks lint rule.
+- Owner note mid-cycle (richer, more professional app) plus PROMPT/CLAUDE changes: XP-001..006 added as P1, T-007b/c from the 5.0 competitor scan (Hevy exercise performance, JEFIT/Fitbod body map, live PR).
+- Checks green (shared, i18n, mobile); Playwright screenshots of the detail screen at 390/1440 in both themes look right. Next: cycle 86 build XP-002 + XP-001.
+
