@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- The Today, Train, Nutrition and Body tabs now show a clear empty state instead of a repeated title, and Profile starts with a Language section.
+
 - Secondary buttons now have a subtle border so they stand out from cards.
 
 - The number stepper now has a steadier layout: the value sits above two equal-width buttons, even on narrow screens and with large text.

@@ -9,6 +9,24 @@
   "placeholder": {
     "comingSoon": "{{name}} is coming soon."
   },
+  "empty": {
+    "today": {
+      "title": "Your day at a glance",
+      "body": "Workouts, meals and body check-ins will show up here once you start logging."
+    },
+    "train": {
+      "title": "No workouts yet",
+      "body": "Routines and your workout history will live here. Logging is coming soon."
+    },
+    "nutrition": {
+      "title": "Nothing logged today",
+      "body": "Your food diary, calories and macros will appear here. Logging is coming soon."
+    },
+    "body": {
+      "title": "No measurements yet",
+      "body": "Weight, body measurements and progress will be tracked here. Tracking is coming soon."
+    }
+  },
   "gallery": {
     "title": "Component gallery",
     "buttons": "Buttons",

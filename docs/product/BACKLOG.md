@@ -160,8 +160,8 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### UX audit follow-ups (cycle 15)
 
-- [ ] [P1] [design] U-001: Replace PlaceholderScreen tabs with real empty states (no duplicated title, one primary action).
-- [ ] [P1] [design] U-002: Profile: "Language" section header, list at top, checkmark with selected state, padding inside focus ring (ListRow). Overlaps A-003/A-004.
+- [x] [P1] [design] U-001 (done cycle 16): Replace PlaceholderScreen tabs with real empty states (no duplicated title, one primary action).
+- [ ] [P1] [design] U-002 (part done cycle 16: Language heading, list at top, placeholder removed; remaining: checkmark selected cue, focus-ring padding): Profile: "Language" section header, list at top, checkmark with selected state, padding inside focus ring (ListRow). Overlaps A-003/A-004.
 - [ ] [P1] [design] U-003: Desktop layout: cap content width (~720px), side rail or top nav from 1024px.
 - [ ] [P2] [design] U-004: onDanger token (4.5:1) and disabledBg/disabledFg tokens, stop using opacity for disabled Button.
 - [ ] [P2] [design] U-005: Button press feedback: Reanimated scale 0.98 and light haptic, respecting reduce motion.

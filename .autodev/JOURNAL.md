@@ -104,3 +104,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Main findings: placeholder tabs, desktop stretched layout, Profile language list lacks heading, disabled/danger button contrast. Logged as U-001..U-008.
 - Fixed U-009 (secondary button border). Not covered: Train/Nutrition/Body screenshots, 1440 light, large text on web.
 - Next: cycle 16 build; start with U-001/U-002 or F-005 Toast/Sheet. Next audit area: 3 (performance) at cycle 21.
+
+## Cycle 16 (build, 2026-12-06)
+- U-001 done: PlaceholderScreen replaced by EmptyState with per-tab title and body (`empty.*` keys in en, pt-BR, es); no heading duplicating the navigation header.
+- U-002 partly: Profile now opens with a "Language" heading and the list at the top.
+- Typecheck, lint, tests green. Playwright visual check of the new screens not done; do it with U-003.

@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
+import { EmptyState } from "@/ui/EmptyState";
 
 export default function Screen() {
-  return <PlaceholderScreen titleKey="tabs.train" />;
+  return <EmptyState titleKey="empty.train.title" bodyKey="empty.train.body" />;
 }

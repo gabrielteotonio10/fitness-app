@@ -9,6 +9,24 @@
   "placeholder": {
     "comingSoon": "{{name}} llegará pronto."
   },
+  "empty": {
+    "today": {
+      "title": "Tu día de un vistazo",
+      "body": "Entrenamientos, comidas y medidas aparecerán aquí cuando empieces a registrar."
+    },
+    "train": {
+      "title": "Aún no hay entrenamientos",
+      "body": "Tus rutinas y tu historial de entrenamientos estarán aquí. El registro llegará pronto."
+    },
+    "nutrition": {
+      "title": "Nada registrado hoy",
+      "body": "Tu diario de comidas, calorías y macros aparecerán aquí. El registro llegará pronto."
+    },
+    "body": {
+      "title": "Aún no hay medidas",
+      "body": "Aquí seguirás tu peso, medidas corporales y progreso. El seguimiento llegará pronto."
+    }
+  },
   "gallery": {
     "title": "Galería de componentes",
     "buttons": "Botones",
