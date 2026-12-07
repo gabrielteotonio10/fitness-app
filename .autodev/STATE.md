@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 27 (audit: security)
+- **Cycle**: 28 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (next: PF-003 FlashList, Playwright check of themes, gallery, toast, sheet and side rail still pending)
+- **Current task**: PF-003 FlashList first virtualised list (gallery demo)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
