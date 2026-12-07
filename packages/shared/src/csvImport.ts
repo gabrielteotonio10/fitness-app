@@ -124,12 +124,41 @@ export function detectFormat(headers: readonly string[]): ImportFormat | null {
   return null;
 }
 
-/** Empty cells count as 0; negative or non-numeric cells return null. */
-function num(raw: string | undefined): number | null {
+/**
+ * Input limits (audit cycle 88): a hostile or corrupt file must not freeze the device or flood
+ * the preview. Real exports of many years of training stay far below these.
+ */
+export const IMPORT_LIMITS = {
+  /** Characters of CSV text (about 10 MB of ASCII). */
+  maxChars: 10_000_000,
+  /** Data rows (sets) per file. */
+  maxRows: 200_000,
+  /** Exercise names and workout titles are cut to this many characters. */
+  maxNameLength: 200,
+  maxReps: 1000,
+  /** In the file's own unit (kg or lb). */
+  maxWeight: 2000,
+  maxRpe: 10,
+} as const;
+
+/** Plain decimal only: "60", "62.5", "62,5". Rejects hex, exponents, signs and Infinity. */
+const DECIMAL = /^\d+(?:[.,]\d+)?$/;
+
+/** Empty cells count as 0; negative, non-decimal or out-of-range cells return null. */
+function num(raw: string | undefined, max = Number.POSITIVE_INFINITY): number | null {
   const s = (raw ?? "").trim();
   if (s === "") return 0;
+  if (!DECIMAL.test(s)) return null;
   const n = Number(s.replace(",", "."));
-  return Number.isFinite(n) && n >= 0 ? n : null;
+  return Number.isFinite(n) && n <= max ? n : null;
+}
+
+/** Cuts by code point so a surrogate pair is never split. */
+function clip(text: string): string {
+  const chars = Array.from(text);
+  return chars.length > IMPORT_LIMITS.maxNameLength
+    ? chars.slice(0, IMPORT_LIMITS.maxNameLength).join("")
+    : text;
 }
 
 /** "2024-01-15 18:30:00" (Strong) or "15 Jan 2024, 18:30" (Hevy) to epoch ms, or null. */
@@ -213,10 +242,15 @@ function round(n: number): number {
   return Math.round(n * 1000) / 1000;
 }
 
-/** Parses a whole export. Throws only when the header matches no known format. */
+/**
+ * Parses a whole export. Throws `unrecognized_csv_format` when the header matches no known format,
+ * and `csv_too_large` when the file exceeds IMPORT_LIMITS (checked before and after splitting).
+ */
 export function parseWorkoutCsv(text: string, options: ImportOptions = {}): ImportResult {
+  if (text.length > IMPORT_LIMITS.maxChars) throw new Error("csv_too_large");
   const { format, rows } = toRows(parseCsv(text));
   if (format === null) throw new Error("unrecognized_csv_format");
+  if (rows.length > IMPORT_LIMITS.maxRows) throw new Error("csv_too_large");
   const strong = format === "strong";
   const unit = options.weightUnit ?? "kg";
   const offset = options.utcOffsetMinutes ?? 0;
@@ -229,7 +263,7 @@ export function parseWorkoutCsv(text: string, options: ImportOptions = {}): Impo
       warnings.push({ line: row.line, code: "bad_date" });
       continue;
     }
-    const name = row.get(strong ? "exercise name" : "exercise_title").trim();
+    const name = clip(row.get(strong ? "exercise name" : "exercise_title").trim());
     if (name === "") {
       warnings.push({ line: row.line, code: "missing_exercise" });
       continue;
@@ -244,10 +278,10 @@ export function parseWorkoutCsv(text: string, options: ImportOptions = {}): Impo
       type = t;
     } else type = setTypeFromHevy(row.get("set_type"));
 
-    const weight = num(row.get(strong ? "weight" : "weight_kg"));
-    const reps = num(row.get("reps"));
+    const weight = num(row.get(strong ? "weight" : "weight_kg"), IMPORT_LIMITS.maxWeight);
+    const reps = num(row.get("reps"), IMPORT_LIMITS.maxReps);
     const rpeRaw = row.get("rpe").trim();
-    const rpe = rpeRaw === "" ? undefined : num(rpeRaw);
+    const rpe = rpeRaw === "" ? undefined : num(rpeRaw, IMPORT_LIMITS.maxRpe);
     const seconds = num(row.get(strong ? "seconds" : "duration_seconds"));
     const distance = num(row.get(strong ? "distance" : "distance_km"));
     if (weight === null || reps === null || rpe === null || seconds === null || distance === null) {
@@ -269,7 +303,7 @@ export function parseWorkoutCsv(text: string, options: ImportOptions = {}): Impo
     if (distanceM > 0) set.distanceM = Math.round(distanceM);
     if (seconds > 0) set.durationSeconds = Math.round(seconds);
 
-    const title = row.get(strong ? "workout name" : "title").trim();
+    const title = clip(row.get(strong ? "workout name" : "title").trim());
     const key = `${startedAt}|${title}`;
     let workout = workouts.get(key);
     if (!workout) {

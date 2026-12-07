@@ -4,6 +4,7 @@ import {
   parseCsv,
   parseImportDate,
   parseStrongDuration,
+  IMPORT_LIMITS,
   parseWorkoutCsv,
   previewImport,
   workoutDuplicateKey,
@@ -94,6 +95,27 @@ describe("parseWorkoutCsv", () => {
       [7, "bad_number"],
       [8, "empty_set"],
     ]);
+  });
+  it("rejects hex, exponents and out-of-range numbers as bad_number", () => {
+    const rows = ["0x1F,5", "1e2,5", "Infinity,5", "100,1001", "100,5,11"]
+      .map((c) => {
+        const [w, r, rpe = ""] = c.split(",");
+        return `2024-01-16 10:00:00,X,,Squat,1,${w},${r},0,0,,,${rpe}`;
+      })
+      .join("\n");
+    const r = parseWorkoutCsv(STRONG + rows + "\n");
+    expect(r.warnings.map((w) => w.code)).toEqual(Array(5).fill("bad_number"));
+  });
+  it("clips very long names and titles", () => {
+    const long = "A".repeat(500);
+    const r = parseWorkoutCsv(STRONG + `2024-01-16 10:00:00,${long},,${long},1,100,5,0,0,,,\n`);
+    const w = r.workouts.find((x) => x.title.startsWith("A"));
+    expect(w?.title).toHaveLength(IMPORT_LIMITS.maxNameLength);
+    expect(w?.exercises[0]?.name).toHaveLength(IMPORT_LIMITS.maxNameLength);
+  });
+  it("refuses files above the size limit before parsing", () => {
+    const huge = STRONG + "x".repeat(IMPORT_LIMITS.maxChars);
+    expect(() => parseWorkoutCsv(huge)).toThrow("csv_too_large");
   });
   it("throws on an unknown header", () => {
     expect(() => parseWorkoutCsv("a,b\n1,2")).toThrow("unrecognized_csv_format");
