@@ -139,6 +139,10 @@
     "sets": "Series: {{count}}",
     "volume": "Volumen: {{value}}",
     "dismiss": "Cerrar resumen",
-    "invalidSet": "Introduce al menos 1 repetición para completar la serie."
+    "invalidSet": "Introduce al menos 1 repetición para completar la serie.",
+    "rest": "Descanso",
+    "restTimer": "Descanso: quedan {{time}}",
+    "restExtend": "+{{seconds}} s",
+    "restSkip": "Omitir descanso"
   }
 }

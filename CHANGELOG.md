@@ -123,3 +123,4 @@ from this file.
 - Web: the page language and text direction now follow the app language.
 
 - Loading placeholders are now announced as "Loading" by screen readers, and right-to-left languages set the native layout direction.
+- Workouts now show a rest countdown after each completed set, with +30 s and skip buttons.

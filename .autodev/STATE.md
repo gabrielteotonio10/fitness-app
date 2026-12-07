@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 79 (build, live workout logging UI)
+- **Cycle**: 80 (build, rest timer UI + previous performance)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 79 done)
+- **Current task**: none (cycle 80 done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -75,3 +75,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 78 was research (Brazil/LatAm third pass, no code; L-129..L-143). Cycle 79 build: workout tables/logging UI. Cycle 81 audit area 3 (performance).
 
 - Cycle 79 shipped the Train tab logging UI (features/training). Cycle 80 build: rest timer UI + previous performance inline, or consent table. Cycle 81 audit area 3 (performance; note the 950 KB exercise seed chunk).
+- Cycle 80 shipped RestTimer (T-004 part 5). Cycle 81 audit area 3 (performance). Previous performance inline needs workout tables.

@@ -139,6 +139,10 @@
     "sets": "Sets: {{count}}",
     "volume": "Volume: {{value}}",
     "dismiss": "Close summary",
-    "invalidSet": "Enter at least 1 rep to complete a set."
+    "invalidSet": "Enter at least 1 rep to complete a set.",
+    "rest": "Rest",
+    "restTimer": "Rest {{time}} remaining",
+    "restExtend": "+{{seconds}} s",
+    "restSkip": "Skip rest"
   }
 }

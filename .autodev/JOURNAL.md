@@ -384,3 +384,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - T-004 part 4: Train tab live logging UI: workoutStore (persist draft after every transition, resume after kill), SetRow with unit-aware weight and reps, exercise picker over the seed, finish summary.
 - Added workout.* keys in en/pt-BR/es. Mobile typecheck, lint, tests and i18n tests green; web export builds (seed is a 950 KB lazy chunk, flagged for the performance audit). Not browser-checked.
 - Follow-ups: rest timer UI, previous performance, PR badges, workout tables (needs Docker).
+
+## Cycle 80 (build, training)
+- T-004 part 5: RestTimer component on the Train tab (derived from session so it survives restart, +30 s extend, skip, timer role label; A11Y-007 extend control). Keys in en/pt-BR/es.
+- Mobile typecheck, lint, tests and i18n tests green; not browser-checked. Previous performance inline deferred: needs workout history tables (Docker).
+- Cycle 81 audit area 3 (performance).

@@ -4,6 +4,7 @@ import { formatMass, formatNumber } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
 import { exerciseName, findExercises } from "@/features/training/exerciseCatalog";
+import { RestTimer } from "@/features/training/RestTimer";
 import { SetRow } from "@/features/training/SetRow";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
 import { useUnitPreference } from "@/units";
@@ -67,6 +68,7 @@ export default function Screen() {
   return (
     <ScrollView style={container} contentContainerStyle={content} keyboardShouldPersistTaps="handled">
       <Text style={[typography.title, { color: colors.text }]} accessibilityRole="header">{t("workout.title")}</Text>
+      <RestTimer session={active} />
       {active.exercises.length === 0 ? (
         <Text style={[typography.body, { color: colors.textMuted }]}>{t("workout.empty")}</Text>
       ) : null}
