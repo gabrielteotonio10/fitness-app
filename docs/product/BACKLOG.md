@@ -404,6 +404,29 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P3] [i18n] HW-118: pt-BR and es troubleshooting guides for Samsung Health, Health Connect, Strava and Garmin sync, top 5 failures. (Samsung pt-BR community threads)
 - [ ] [P3] [research] HW-119: Follow-up research (this pass was shallow): verify Hevy and Strong Apple Watch UX and complaints; first-party pricing and 2026 cycle, GLP-1 and body-composition features for Whoop, Garmin Connect+, Fitbit/Google Health, Strava, Samsung, Polar, Withings, Apple; Reclame Aqui and Play Store pt-BR reviews. Whoop pricing is conflicting in secondary sources, unverified.
 
+### Store review and forum follow-ups (cycle 84; V = page read, S = snippet only; sources are mostly affiliate or competitor blogs, so directional)
+
+Reinforces existing items (no new rows): TL-102/TL-114/S-104 (rest alert while backgrounded: Hevy reviews), L-002 and TL-127 (free full export: unstar), S-107 (report wrong food entry), TL-106 (health write backfill: Hevy help), F-008 (in-app account deletion; one user still got emails 6 months after deleting, unstar).
+
+- [ ] [P1] [pricing] RV-001: Policy and test: no history window, routine cap, chart or body-measurement paywall anywhere; document on the "free forever" page. (Leapfrog; Hevy/Strong free-tier limits, V justuseapp, jefit blog)
+- [ ] [P1] [watch] RV-002: Watch-to-phone sync is append-only and never deletes logged sets; simulated test with phone out of range mid-workout and a visible sync status. Extends F-009. (Leapfrog; Strong watch sync deleted sets, S userjot)
+- [ ] [P1] [training] RV-003: Set-entry keyboard flow: Next moves reps to weight to next set; optional per-side barbell load mode that stores total weight. (Parity; Hevy reviews, V)
+- [ ] [P1] [nutrition] RV-004: AI photo log shows calorie range, per-item confidence, editable portions, never saves without confirmation, manual fallback always visible. Extends N photo items. (Leapfrog; wrong foods and 2x errors, V MyNetDiary scorecard)
+- [ ] [P1] [nutrition] RV-005: Barcode miss path: free scanning, offline cache, and a two-tap route to search or custom food; trust labels (verified, branded, user-submitted) on entries. (Parity; MFP and Lose It paywalled scanner, V unstar)
+- [ ] [P1] [privacy] RV-006: Deletion receipt listing what was erased, no post-deletion email, plus a cancel-anytime page linking to store subscription settings. (Leapfrog; Whoop cancellation complaints S, unstar V)
+- [ ] [P2] [training] RV-007: Offer to save mid-workout exercise swaps back to the routine, and prefill notes from the previous session. (Parity; Hevy reviews V)
+- [ ] [P2] [training] RV-008: Auto-progression suggestions and deload planner with a "why this weight" panel and undo; builds on progression.ts. (Parity/Original; V)
+- [ ] [P2] [data] RV-009: Import wizard with dry-run diff for Strong/Hevy CSV, flagging unit and one-day date shifts before writing. Extends T-011, L-133. (Original; V)
+- [ ] [P2] [nutrition] RV-010: "Why this number" panel for adaptive targets with revert to previous target and safe-floor cap. (Original; MacroFactor complaints V)
+- [ ] [P2] [training] RV-011: Unlimited editable custom exercises, timed or rep-based, free. (Parity; Jefit caps 7, Fitbod not editable, V)
+- [ ] [P2] [watch] RV-012: Sync health panel: last sync per device, unsent set counts, one-tap recover. (Original)
+- [ ] [P2] [design] RV-013: Zero ads and no upsell popups in logging flows, asserted by a lint/test on route trees. (Leapfrog; Lose It ads V)
+- [ ] [P3] [health] RV-014: Pause/resume of a workout also pauses the HealthKit session so duration equals active time. (Parity; Hevy review V)
+- [ ] [P3] [health] RV-015: Sync-gap report per data type (HealthKit/Health Connect) and which features degrade. (Original)
+- [ ] [P3] [nutrition] RV-016: On-device label OCR as offline fallback for missing barcodes. (Original)
+- [ ] [P3] [nutrition] RV-017: Region-aware food search ranking (local brands first for pt-BR/es). Extends L-129 data work. (Leapfrog; unstar V)
+- [ ] [P3] [research] RV-018: Reddit, Play Store and Alpha Progression/Boostcamp/Liftosaur reviews remained unreachable; retry with Playwright. Extends L-143.
+
 ## Done
 
 - [x] [P1] [perf] PERF-001: Exercise seed (1.07 MB JSON, 952 KB web train chunk) is zod-parsed synchronously on first use. Generate a slim index (id, name, tokens, ~70 KB) at build time, lazy `import()` it, load full records (instructions) only on the detail screen, warm on Train mount. (audit cycle 81) Done cycle 82: slim `exercises.index.json` (136 KB, `scripts/build-exercise-index.mjs`, staleness test) replaces the full seed on the Train tab, warmed on mount. Full records for the detail screen still to wire.
