@@ -59,3 +59,8 @@ export function exerciseDetail(id: string): ExerciseSeed | undefined {
   }
   return fullCache.get(id);
 }
+
+/** Slim record (name, equipment, muscles) for cards; undefined when the id is unknown. */
+export function exerciseSummary(id: string): ExerciseSummary | undefined {
+  return load().byId.get(id);
+}

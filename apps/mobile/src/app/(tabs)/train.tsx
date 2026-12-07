@@ -1,12 +1,11 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
-import { useRouter } from "expo-router";
 import { formatMass, formatNumber } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
-import { exerciseName, findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
+import { findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
+import { ExerciseCard } from "@/features/training/ExerciseCard";
 import { RestTimer } from "@/features/training/RestTimer";
-import { SetRow } from "@/features/training/SetRow";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
 import { useUnitPreference } from "@/units";
 import { Button } from "@/ui/Button";
@@ -26,7 +25,6 @@ function formatDuration(seconds: number): string {
 
 export default function Screen() {
   const t = useT();
-  const router = useRouter();
   const { colors, typography, spacing } = useTheme();
   const { system } = useUnitPreference();
   const { active, finished } = useWorkoutState();
@@ -79,21 +77,8 @@ export default function Screen() {
       {active.exercises.length === 0 ? (
         <Text style={[typography.body, { color: colors.textMuted }]}>{t("workout.empty")}</Text>
       ) : null}
-      {active.exercises.map((e) => (
-        <Card key={e.id}>
-          <Text style={[typography.body, { color: colors.text, fontWeight: "600" }]} accessibilityRole="header">{exerciseName(e.exerciseId)}</Text>
-          {e.sets.map((set, i) => (
-            <SetRow key={set.id} entryId={e.id} set={set} index={i} system={system} />
-          ))}
-          <Button label={t("workout.addSet")} variant="secondary" onPress={() => workoutStore.addSet(e.id)} />
-          <Button
-            label={t("exercise.details")}
-            accessibilityLabel={t("exercise.viewDetails", { name: exerciseName(e.exerciseId) })}
-            variant="secondary"
-            onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: e.exerciseId } })}
-          />
-          <Button label={t("workout.removeExercise")} variant="secondary" onPress={() => workoutStore.removeExercise(e.id)} />
-        </Card>
+      {active.exercises.map((e, i) => (
+        <ExerciseCard key={e.id} entry={e} position={i} count={active.exercises.length} system={system} />
       ))}
       <Button label={t("workout.addExercise")} variant="secondary" onPress={() => setPicker(true)} />
       <Button label={t("workout.finish")} onPress={() => workoutStore.finish()} />

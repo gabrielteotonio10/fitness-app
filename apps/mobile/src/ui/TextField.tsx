@@ -12,15 +12,24 @@ interface Props {
   keyboardType?: KeyboardTypeOptions;
   inputMode?: TextInputProps["inputMode"];
   autoComplete?: TextInputProps["autoComplete"];
+  /**
+   * Hides the visible caption (for dense tables whose column header already names the field).
+   * The label is still the input's accessible name, so screen readers lose nothing.
+   */
+  labelHidden?: boolean;
+  /** Centred, tabular numerals (weights, reps). */
+  numeric?: boolean;
 }
 
-export function TextField({ label, value, onChangeText, error, keyboardType, inputMode, autoComplete }: Props) {
+export function TextField({ label, value, onChangeText, error, keyboardType, inputMode, autoComplete, labelHidden = false, numeric = false }: Props) {
   const { colors, radii, spacing, typography } = useTheme();
   const { focused, handlers } = useFocusRing();
   const errorId = useId();
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text importantForAccessibility="no" style={[typography.caption, { color: colors.textMuted }]}>{label}</Text>
+      {labelHidden ? null : (
+        <Text importantForAccessibility="no" style={[typography.caption, { color: colors.textMuted }]}>{label}</Text>
+      )}
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -41,8 +50,9 @@ export function TextField({ label, value, onChangeText, error, keyboardType, inp
             borderColor: error ? colors.danger : focused ? colors.focusRing : colors.borderStrong,
             borderWidth: focused ? 2 : 1,
             borderRadius: radii.md,
-            paddingHorizontal: spacing.md,
+            paddingHorizontal: numeric ? spacing.sm : spacing.md,
           },
+          numeric ? styles.numeric : null,
         ]}
       />
       {error ? (
@@ -63,4 +73,5 @@ export function TextField({ label, value, onChangeText, error, keyboardType, inp
 
 const styles = StyleSheet.create({
   input: { minHeight: minTouchTarget, borderWidth: 1 },
+  numeric: { textAlign: "center", fontVariant: ["tabular-nums"], fontWeight: "600" },
 });

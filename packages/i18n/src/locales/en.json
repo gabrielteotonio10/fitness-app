@@ -148,7 +148,19 @@
     "rest": "Rest",
     "restTimer": "Rest {{time}} remaining",
     "restExtend": "+{{seconds}} s",
-    "restSkip": "Skip rest"
+    "restSkip": "Skip rest",
+    "moreActions": "More actions for {{name}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "setsProgress": "{{done}} of {{total}} sets done",
+    "completeSet": "Mark set {{n}} done",
+    "uncompleteSet": "Mark set {{n}} not done",
+    "cardHint": "Long press for more actions",
+    "setRemoved": "Set removed",
+    "setDoneAnnounce": "Set {{n}} done",
+    "setColumn": "Set",
+    "doneColumn": "Done",
+    "setField": "Set {{n}}, {{field}}"
   },
   "exercise": {
     "details": "Details",

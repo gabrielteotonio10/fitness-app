@@ -148,7 +148,19 @@
     "rest": "Descanso",
     "restTimer": "Descanso: quedan {{time}}",
     "restExtend": "+{{seconds}} s",
-    "restSkip": "Omitir descanso"
+    "restSkip": "Omitir descanso",
+    "moreActions": "Más acciones para {{name}}",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "setsProgress": "{{done}} de {{total}} series hechas",
+    "completeSet": "Marcar serie {{n}} como hecha",
+    "uncompleteSet": "Marcar serie {{n}} como no hecha",
+    "cardHint": "Mantén pulsado para más acciones",
+    "setRemoved": "Serie eliminada",
+    "setDoneAnnounce": "Serie {{n}} hecha",
+    "setColumn": "Serie",
+    "doneColumn": "Hecha",
+    "setField": "Serie {{n}}, {{field}}"
   },
   "exercise": {
     "details": "Detalles",
