@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Planning: nutrition research refreshed the roadmap (label scanning, calm mode, food data provenance, medication mode); nothing to try yet.
+
 - Behind the scenes: a phone with a wrong clock can no longer overwrite your newer data when syncing.
 
 - Behind the scenes: syncing now handles large amounts of data in pages and can resume after a dropped connection.

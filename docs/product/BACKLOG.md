@@ -246,6 +246,25 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P2] [qa] QA-105: profile.ts age boundaries (13th/18th birthday, 29 Feb, UTC vs local date) and height/weight limits; minors with maintain/gain_muscle get no BMI category. Also `cmToFeetInches` for negative/NaN input.
 - [ ] [P2] [qa] QA-106: Add Maestro E2E flows (under-18 goal block, language/unit persistence after restart, airplane-mode save then sync, delete-vs-edit conflict, account deletion wipes store and outbox) once workout UI exists.
 
+### Nutrition research follow-ups (cycle 42; sources thin, mostly competitor blogs and secondary; verify before marketing claims)
+
+- [ ] [P1] [nutrition] NU-101: Open Food Facts ODbL compliance: OFF rows live in a separate source-tagged table/pack (never merged into the curated pack), attribution on every screen showing OFF data, legal note in THIRD_PARTY.md and ADR-0005, record a legal review as a NEEDS_HUMAN item. Acceptance: source/licence/attribution columns on every food row. (Parity/risk; wiki.openfoodfacts.org/ODBL_License)
+- [ ] [P1] [nutrition] NU-102: On-device nutrition-label OCR to custom food, offline, en/pt-BR/es, per-field edit, source "label scan". (Parity; macrofactor.com/mm-july-2026)
+- [ ] [P2] [nutrition] NU-103: Food provenance chip (lab data, label scan, community, user-made) with date, region and confidence; doubles as attribution. Merge with S-105 when built. (Original; complaints on MFP crowd-sourced data)
+- [ ] [P2] [nutrition] NU-104: Offline food-entry sanity checker: flags kcal vs 4P+4C+9F+7alcohol mismatch over 10%, per-100g vs per-serving conflicts, kJ/kcal mix-ups; pure function in packages/shared with tests. (Leapfrog, own idea)
+- [ ] [P2] [nutrition] NU-105: Region-aware barcode ranking: prefer the user's country product, show source and date, warn on region mismatch. (Parity; nutrola.app barcode accuracy blog, vendor-biased)
+- [ ] [P2] [nutrition] NU-106: Calm mode: hide calories and weight globally, plate view without numbers, no streak-shame mechanics, gentle check-in on sustained very low intake. (CLAUDE.md responsible product)
+- [ ] [P2] [data] NU-107: Full diary export (CSV and JSON, documented schema, offline, re-imports without duplicates). (Lock-in fix, extends S-101/S-102)
+- [ ] [P2] [nutrition] NU-108: Optional medication (GLP-1) mode: opt-in dose/day log, appetite and side-effect notes, protein and fibre emphasis, no restriction messaging, local and exportable, disclaimer. (Parity; MyFitnessPal Winter 2026 per secondary source, MyNetDiary)
+- [ ] [P2] [nutrition] NU-109: Text and voice meal entry through the server AI returning structured candidates with confidence, user confirms, offline falls back to search, quota shown. Follow-up to S-108.
+- [ ] [P2] [health] NU-110: Trend-weight engine with selectable smoothness and visible method, explains revisions to past points; pure function with synthetic-data tests. (Parity; macrofactor.com/mm-july-2026)
+- [ ] [P2] [nutrition] NU-111: Personal photo-estimate calibration from weighed meals, on-device, shows bias with sample size, resettable. (Original; studies report ~33% photo-AI underestimation, healio.com)
+- [ ] [P3] [nutrition] NU-112: Neutral intake-vs-trend plausibility check ("logs may be missing ~X kcal/day"), only with enough data, links to N-006 maths. (Original)
+- [ ] [P3] [nutrition] NU-113: Recipe URL import via schema.org/Recipe JSON-LD, user edits before saving. (Parity; paywalled by competitors)
+- [ ] [P3] [nutrition] NU-114: Serving translator: grams beside every household unit, user pins usual serving per food. (Original; low-confidence source)
+- [ ] [P3] [nutrition] NU-115: Training-linked suggestions: meal repeat by time of day and training/rest day; with NU-108 on, protein floor and strength-trend flag with clinical disclaimer. (Original, medium-low confidence)
+- [ ] [P3] [health] NU-116: Health-platform nutrition write (HealthKit, Health Connect) where allowed. (Parity)
+
 ## Done
 
 (Move finished items here with the commit hash.)
