@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: importing your workout history from Strong and Hevy CSV exports is ready (handles kg or lb, time zones, and shows a preview with warnings and already-imported workouts before anything is saved); no screen yet.
+
 - Behind the scenes: training analytics maths is ready (weekly sets per muscle, estimated 1RM trend, weekly consistency streak that never penalises a week still in progress); no screen yet.
 
 - Behind the scenes: automatic weight suggestions are ready (double and linear progression, holds after a missed session, deload suggestion after repeated misses, always with the sessions behind the suggestion); no screen yet.

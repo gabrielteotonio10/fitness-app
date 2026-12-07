@@ -317,3 +317,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 64 (build, 2026-12-07)
 - T-013 part 1: pure trainingAnalytics.ts in packages/shared (fractional sets per muscle by week, e1RM trend, weekly consistency with non-shaming in-progress week), 7 tests.
 - Checks green (shared: typecheck, lint, 180 tests). Next: cycle 65 build (workout tables + logging UI); cycle 66 research (nutrition).
+
+## Cycle 65 (build, 2026-12-07)
+- T-011 part 1: pure csvImport.ts in packages/shared (CSV parser, Strong and Hevy parsers, lb/kg and UTC offset options, line-numbered warnings, duplicate-aware dry-run preview), 11 tests.
+- Checks green (shared: typecheck, lint, 191 tests). Next: cycle 66 research (nutrition); then logging UI or import UI.
