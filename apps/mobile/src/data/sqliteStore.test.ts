@@ -10,6 +10,7 @@ interface NodeStatement {
 }
 interface NodeDb {
   exec(sql: string): void;
+  close(): void;
   prepare(sql: string): NodeStatement;
 }
 
@@ -20,9 +21,10 @@ const { DatabaseSync } = (await import(nodeSqlite)) as unknown as {
   DatabaseSync: new (path: string) => NodeDb;
 };
 
-function nodeDb(): SqliteDb {
-  const db = new DatabaseSync(":memory:");
+function nodeDb(path = ":memory:"): SqliteDb & { raw: NodeDb } {
+  const db = new DatabaseSync(path);
   return {
+    raw: db,
     execSync: (s) => db.exec(s),
     runSync: (s, p) => db.prepare(s).run(...p),
     getFirstSync: <T>(s: string, p: Param[]) =>
@@ -133,5 +135,51 @@ describe("SqliteLocalStore", () => {
     await b.engine.sync();
     expect(b.local.get("settings", "p")?.data).toEqual({ v: 1 });
     expect(a.local.outbox(10)).toHaveLength(0);
+  });
+});
+
+describe("SqliteLocalStore resilience", () => {
+  it("reads a corrupt JSON row as missing and skips it in the outbox", () => {
+    const db = nodeDb();
+    const s = new SqliteLocalStore(db);
+    s.write(row({ id: "good" }));
+    db.raw
+      .prepare(
+        "INSERT INTO sync_rows (tbl, id, data, updated_at, deleted_at, device_id) VALUES ('settings','bad','{oops','2026-01-01T00:00:00.000Z',NULL,'a')",
+      )
+      .run();
+    db.raw
+      .prepare(
+        "INSERT INTO sync_outbox (tbl, id, data, updated_at, deleted_at, device_id) VALUES ('settings','bad','[1]','2026-01-01T00:00:00.000Z',NULL,'a')",
+      )
+      .run();
+    expect(s.get("settings", "bad")).toBeUndefined();
+    expect(s.get("settings", "good")).toEqual(row({ id: "good" }));
+    expect(s.outbox(10).map((e) => e.row.id)).toEqual(["good"]);
+  });
+
+  it("keeps rows, outbox and cursors after reopening the database file", async () => {
+    const fsName: string = "node:fs";
+    const osName: string = "node:os";
+    const fs = (await import(fsName)) as { rmSync(p: string, o: { force: boolean }): void };
+    const os = (await import(osName)) as { tmpdir(): string };
+    const opened: { raw: { close(): void } }[] = [];
+    const path = `${os.tmpdir()}/kinelo-reopen-${Date.now()}.db`;
+    try {
+      const db1 = nodeDb(path);
+      const first = new SqliteLocalStore(db1);
+      first.write(row());
+      first.setCursor("settings", "c1");
+      db1.raw.close();
+      const db2 = nodeDb(path);
+      opened.push(db2);
+      const second = new SqliteLocalStore(db2);
+      expect(second.get("settings", "x")).toEqual(row());
+      expect(second.outbox(10)).toHaveLength(1);
+      expect(second.getCursor("settings")).toBe("c1");
+    } finally {
+      for (const d of opened) d.raw.close();
+      fs.rmSync(path, { force: true });
+    }
   });
 });

@@ -48,11 +48,19 @@ const MIGRATIONS: readonly string[] = [
    );`,
 ];
 
-function toRow(r: RowRecord): SyncRow {
+/** Returns undefined when the stored JSON is corrupt, so one bad row never breaks a read. */
+function toRow(r: RowRecord): SyncRow | undefined {
+  let data: unknown;
+  try {
+    data = JSON.parse(r.data);
+  } catch {
+    return undefined;
+  }
+  if (typeof data !== "object" || data === null || Array.isArray(data)) return undefined;
   return {
     table: r.tbl,
     id: r.id,
-    data: JSON.parse(r.data) as Record<string, unknown>,
+    data: data as Record<string, unknown>,
     updatedAt: r.updated_at,
     deletedAt: r.deleted_at,
     deviceId: r.device_id,
@@ -111,7 +119,7 @@ export class SqliteLocalStore implements LocalStore {
       "SELECT tbl, id, data, updated_at, deleted_at, device_id FROM sync_rows WHERE tbl = ? AND id = ?",
       [table, id],
     );
-    return r ? toRow(r) : undefined;
+    return r ? toRow(r) : undefined; // corrupt rows read as missing
   }
 
   outbox(limit: number): readonly OutboxEntry[] {
@@ -121,7 +129,11 @@ export class SqliteLocalStore implements LocalStore {
          FROM sync_outbox ORDER BY seq LIMIT ?`,
         [limit],
       )
-      .map((r) => ({ seq: r.seq, row: toRow(r) }));
+      .flatMap((r) => {
+        // A corrupt entry is skipped (never blocks the queue); ackOutbox removes it later.
+        const row = toRow(r);
+        return row ? [{ seq: r.seq, row }] : [];
+      });
   }
 
   ackOutbox(throughSeq: number): void {

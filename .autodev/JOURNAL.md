@@ -223,3 +223,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - QA-103: zod `syncRowSchema`/`parseSyncRow`; engine skips malformed pulled rows; property-style merge tests (commutative, idempotent, associative).
 - QA-104 part: `resilient` KeyValueStore now returns the session value after a failed durable write; regression test.
 - Checks green. Remaining QA-104: corrupt-JSON and reopen tests for SqliteLocalStore. Next: F-007 RemoteAdapter; cycle 45 audit area 7.
+
+## Cycle 44 (build, 2026-12-07)
+- QA-104 finished: SqliteLocalStore treats corrupt or non-object JSON as a missing row and skips such outbox entries; new tests for this and for reopening a database file.
+- Checks green. Next: F-007 RemoteAdapter (needs Docker for pgTAP); cycle 45 audit area 7 (dependencies).
