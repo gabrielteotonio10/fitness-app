@@ -4,12 +4,12 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 39 (audit area 6, tests and reliability)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: cycle 39 audit area 6 via qa-test-engineer; fix gaps in shared sync/domain tests, backlog the rest
+- **Current task**: none (cycle 39 audit area 6 done; QA-101..106 added; next: QA-101 pagination, then F-007/RemoteAdapter; cycle 40 build; cycle 42 research nutrition)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 6 (tests and reliability; cycle 39)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 7 (dependencies; cycle 45)
 - **Next research focus**: nutrition (training loggers done cycle 36, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)

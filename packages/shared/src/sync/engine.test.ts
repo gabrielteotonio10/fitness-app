@@ -133,4 +133,74 @@ describe("OutboxSyncEngine", () => {
     const d = device("phone", new MemoryRemote(tables), "2026-02-01T10:00:00Z");
     expect(d.engine.remove("settings", "nope")).toBeUndefined();
   });
+
+  it("converges on a later edit over an earlier delete, in either sync order", async () => {
+    for (const order of ["delete-first", "edit-first"] as const) {
+      const remote = new MemoryRemote(tables);
+      const a = device("phone", remote, "2026-02-01T10:00:00Z");
+      const b = device("tablet", remote, "2026-02-01T10:00:00Z");
+      a.engine.save("settings", "theme", { value: "dark" });
+      await a.engine.sync();
+      await b.engine.sync();
+      a.engine.remove("settings", "theme"); // earlier
+      b.engine.save("settings", "theme", { value: "light" }); // later: device clock is ahead of a's by 1s steps
+      b.engine.save("settings", "theme", { value: "light2" });
+      const [first, second] = order === "delete-first" ? [a, b] : [b, a];
+      await first.engine.sync();
+      await second.engine.sync();
+      await a.engine.sync();
+      await b.engine.sync();
+      const ra = a.local.get("settings", "theme");
+      expect(ra).toEqual(b.local.get("settings", "theme"));
+      expect(ra?.deletedAt).toBeNull();
+      expect(ra?.data).toEqual({ value: "light2" });
+    }
+  });
+
+  it("converges on the tombstone when the delete is later than the edit", async () => {
+    const remote = new MemoryRemote(tables);
+    const a = device("phone", remote, "2026-02-01T10:00:00Z");
+    const b = device("tablet", remote, "2026-02-01T10:00:00Z");
+    a.engine.save("settings", "theme", { value: "dark" });
+    await a.engine.sync();
+    await b.engine.sync();
+    b.engine.save("settings", "theme", { value: "light" });
+    a.engine.remove("settings", "theme");
+    a.engine.remove("settings", "theme");
+    a.engine.remove("settings", "theme");
+    await b.engine.sync();
+    await a.engine.sync();
+    await b.engine.sync();
+    expect(b.local.get("settings", "theme")?.deletedAt).not.toBeNull();
+    expect(a.local.get("settings", "theme")).toEqual(b.local.get("settings", "theme"));
+  });
+
+  it("clears the tombstone when a row is saved again after removal", () => {
+    const d = device("phone", new MemoryRemote(tables), "2026-02-01T10:00:00Z");
+    d.engine.save("settings", "theme", { value: "dark" });
+    d.engine.remove("settings", "theme");
+    expect(d.engine.save("settings", "theme", { value: "light" }).deletedAt).toBeNull();
+  });
+
+  it("acks only the batches the server accepted and resumes without duplicates", async () => {
+    const remote = new MemoryRemote(tables);
+    const d = device("phone", remote, "2026-02-01T10:00:00Z");
+    for (let i = 0; i < 4; i++) d.engine.save("sets", `s${i}`, { reps: i });
+    const realPush = remote.push.bind(remote);
+    let calls = 0;
+    remote.push = async (rows) => {
+      calls += 1;
+      if (calls === 2) throw new Error("network dropped");
+      return realPush(rows);
+    };
+    await expect(d.engine.sync()).rejects.toThrow("network dropped");
+    expect(d.local.outbox(100)).toHaveLength(2); // batchSize is 2: first batch acked
+    remote.push = realPush;
+    const report = await d.engine.sync();
+    expect(report.pushed).toBe(2);
+    expect(d.local.outbox(100)).toHaveLength(0);
+    const other = device("watch", remote, "2026-02-01T11:00:00Z");
+    await other.engine.sync();
+    expect(["s0", "s1", "s2", "s3"].every((id) => other.local.get("sets", id))).toBe(true);
+  });
 });

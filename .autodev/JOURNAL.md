@@ -200,3 +200,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 38 (build, 2026-12-07)
 - F-017: KeyValueStore (SqliteKeyValue on native via sync expo-sqlite, localStorage on web, resilient memory fallback); language and unit preferences now persist on iOS/Android.
 - SqliteDb param types loosened to mutable arrays to match expo-sqlite. Checks green. Next: cycle 39 audit area 6 (tests and reliability).
+
+## Cycle 39 (audit area 6, tests and reliability, 2026-12-07)
+- qa-test-engineer audit (read-only). Added tests: delete-vs-edit convergence both orders, tombstone clearing, partial push failure resume, unit/number-parsing edge cases. All pass.
+- Backlog QA-101..106 (sync pull pagination is the notable production risk, clock skew needs an ADR).
+- Next: cycle 40 build.

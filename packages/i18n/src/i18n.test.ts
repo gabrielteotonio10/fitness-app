@@ -126,3 +126,31 @@ describe("locale preference", () => {
     expect(isLocalePreference(null)).toBe(false);
   });
 });
+
+describe("QA edge cases (cycle 39)", () => {
+  it("round-trips kg and lb", () => {
+    for (const kg of [0.1, 45.4, 99.95, 200]) expect(Math.abs(lbToKg(kgToLb(kg)) - kg)).toBeLessThan(1e-9);
+  });
+  it("splits feet and inches with carry", () => {
+    expect(cmToFeetInches(182.88)).toEqual({ feet: 6, inches: 0 });
+    expect(cmToFeetInches(181.5)).toEqual({ feet: 5, inches: 11 });
+    expect(cmToFeetInches(182.3)).toEqual({ feet: 6, inches: 0 });
+    expect(cmToFeetInches(0)).toEqual({ feet: 0, inches: 0 });
+  });
+  it("treats 5 ft 12 in as 6 ft", () => {
+    expect(heightInputToCm("imperial", 0, 5, 12)).toBeCloseTo(heightInputToCm("imperial", 0, 6, 0), 9);
+  });
+  it("rounds displayed values", () => {
+    expect(formatMass(99.96, "imperial", "en")).toBe("220.4 lb");
+    expect(formatEnergy(2000, "kj", "en")).toBe("8,368 kJ");
+  });
+  it("parses typed numbers by locale", () => {
+    expect(parseLocalizedNumber("1,5", "pt-BR")).toBe(1.5);
+    expect(parseLocalizedNumber("1.234,5", "pt-BR")).toBe(1234.5);
+    expect(parseLocalizedNumber("1,234.5", "en")).toBe(1234.5);
+    expect(parseLocalizedNumber("80.5", "pt-BR")).toBe(80.5);
+    for (const bad of ["", "abc", "1e3", "--1", "1,,5", "Infinity"]) {
+      expect(parseLocalizedNumber(bad, "en")).toBeNull();
+    }
+  });
+});

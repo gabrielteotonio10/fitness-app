@@ -239,6 +239,12 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P3] [health] TL-110: Optional Strava export, opt-in with disconnect. Note Strava added native strength tracking in May 2026 (9to5mac), so the category is getting crowded; do not build before core logging.
 - [ ] [P3] [legal] TL-111: Liftosaur is AGPL-3.0: never copy its code; ideas only (record in THIRD_PARTY.md as "studied, not used").
 - [ ] [P3] [research] TL-112: Follow-up research: free-tier limits per competitor, Wear OS support, Reddit threads (r/Hevy, r/weightlifting) and Play review pages; accessibility and unit-handling complaints were not found.
+- [ ] [P1] [qa] QA-101: Sync pull has no pagination (`PullResult` lacks `hasMore`): engine pulls once per table and advances the cursor, so large backlogs are silently skipped. Add paging loop plus MemoryRemote page size test. Source: cycle 39 QA audit.
+- [ ] [P1] [qa] QA-102: Clock skew under last-writer-wins: a device with a far-future clock wins forever. Decide in an ADR (server-assigned time or clamping updatedAt) and pin with a test.
+- [ ] [P2] [qa] QA-103: `mergeRow` with unparseable `updatedAt` (NaN) is order-dependent; validate updatedAt with zod at the sync boundary; add commutativity/idempotence property tests.
+- [ ] [P2] [qa] QA-104: Resilient KeyValueStore may return a stale primary value after a failed write (memory should win); add tests, plus corrupt-JSON and reopen-db tests for SqliteLocalStore.
+- [ ] [P2] [qa] QA-105: profile.ts age boundaries (13th/18th birthday, 29 Feb, UTC vs local date) and height/weight limits; minors with maintain/gain_muscle get no BMI category. Also `cmToFeetInches` for negative/NaN input.
+- [ ] [P2] [qa] QA-106: Add Maestro E2E flows (under-18 goal block, language/unit persistence after restart, airplane-mode save then sync, delete-vs-edit conflict, account deletion wipes store and outbox) once workout UI exists.
 
 ## Done
 

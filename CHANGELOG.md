@@ -55,3 +55,5 @@ from this file.
 - Disabled and danger buttons now have clearer, higher-contrast colours in both themes.
 
 - On wide desktop windows the navigation moves from the bottom to a side rail on the left.
+
+- Internal: stronger sync and unit-conversion test coverage (no user-facing change).
