@@ -192,3 +192,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents: changelogs and complaints. Sources were thin (no store or Reddit text); findings flagged as indicative.
 - Added TL-101..TL-112 (crash-safe workout draft, durable rest timer, progression explainer, hybrid exercises, health write queue, Liftosaur AGPL note). Research-log row added.
 - No code changed. Next: cycle 37 build (F-009 expo-sqlite adapter), cycle 39 audit area 6.
+
+## Cycle 37 (build, 2026-12-07)
+- F-009 part 2: SqliteLocalStore (expo-sqlite sync API, user_version migrations, row + outbox in one transaction) in apps/mobile/src/data, tested against node:sqlite incl. rollback and two-device sync through the engine.
+- Added expo-sqlite ~58. Typecheck, lint, tests green. Next: wire into app startup and persist preferences (F-017); audit area 6 at cycle 39.

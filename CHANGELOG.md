@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: on-device storage for offline data is built and tested; a saved entry and its pending upload are written together so nothing is lost if the app closes (not connected to screens yet).
+
 - Behind the scenes: the engine that will keep your data safe offline and sync it across devices is in place and tested (not connected to the app yet).
 
 - You can now choose metric or imperial units and calories or kilojoules in Profile; the body profile form and its results follow your choice.
