@@ -53,11 +53,27 @@ describe("consent status", () => {
   });
 
   it("treats an older policy version as needing renewal", () => {
-    const old = createConsentRecord("health_data", true, t1, CONSENT_POLICY_VERSIONS.health_data - 1);
+    const old = createConsentRecord(
+      "health_data",
+      true,
+      t1,
+      CONSENT_POLICY_VERSIONS.health_data - 1,
+    );
     // Version 0 is invalid for the schema but a lower-than-current version is what matters.
     expect(consentStatus([old], "health_data")).toBe("needs_renewal");
     expect(hasConsent([old], "health_data")).toBe(false);
     expect(pendingConsents([old])).toContain("health_data");
+  });
+
+  it("treats an unknown newer policy version as needing renewal (fails closed)", () => {
+    const future = createConsentRecord(
+      "health_data",
+      true,
+      t1,
+      CONSENT_POLICY_VERSIONS.health_data + 1,
+    );
+    expect(consentStatus([future], "health_data")).toBe("needs_renewal");
+    expect(hasConsent([future], "health_data")).toBe(false);
   });
 
   it("a denial is final until the policy changes (not pending)", () => {
@@ -83,5 +99,12 @@ describe("age gate", () => {
     expect(consentBlockReason(15, "ai_food_photo")).toBe("adult_only_purpose");
     expect(consentBlockReason(15, "health_data")).toBeNull();
     expect(consentBlockReason(18, "ai_coach")).toBeNull();
+  });
+
+  it("fails closed on an unknown or invalid age", () => {
+    for (const age of [Number.NaN, Number.POSITIVE_INFINITY, -1]) {
+      for (const p of CONSENT_PURPOSES)
+        expect(consentBlockReason(age, p)).toBe("below_minimum_age");
+    }
   });
 });

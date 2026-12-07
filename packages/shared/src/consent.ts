@@ -52,7 +52,9 @@ export function createConsentRecord(
 }
 
 /** Latest record per purpose; ties on timestamp go to the later array position. */
-export function latestConsents(records: readonly ConsentRecord[]): Map<ConsentPurpose, ConsentRecord> {
+export function latestConsents(
+  records: readonly ConsentRecord[],
+): Map<ConsentPurpose, ConsentRecord> {
   const latest = new Map<ConsentPurpose, ConsentRecord>();
   for (const record of records) {
     const current = latest.get(record.purpose);
@@ -64,8 +66,9 @@ export function latestConsents(records: readonly ConsentRecord[]): Map<ConsentPu
 export type ConsentStatus = "granted" | "denied" | "needs_decision" | "needs_renewal";
 
 /**
- * `needs_renewal` means the user decided under an older policy version, so nothing is assumed:
- * the feature stays off until they decide again.
+ * `needs_renewal` means the user decided under a different policy version (older, or a newer one
+ * this build does not know, e.g. after a downgrade), so nothing is assumed: the feature stays off
+ * until they decide again on the text this build actually shows.
  */
 export function consentStatus(
   records: readonly ConsentRecord[],
@@ -73,7 +76,7 @@ export function consentStatus(
 ): ConsentStatus {
   const record = latestConsents(records).get(purpose);
   if (!record) return "needs_decision";
-  if (record.policyVersion < CONSENT_POLICY_VERSIONS[purpose]) return "needs_renewal";
+  if (record.policyVersion !== CONSENT_POLICY_VERSIONS[purpose]) return "needs_renewal";
   return record.granted ? "granted" : "denied";
 }
 
@@ -96,14 +99,17 @@ export type ConsentBlockReason = "below_minimum_age" | "adult_only_purpose";
 
 /**
  * Age gate. Below the minimum age no account may exist; minors cannot opt in to AI processing
- * (conservative default until a verified guardian flow exists).
+ * (conservative default until a verified guardian flow exists). Fails closed: an unknown or
+ * invalid age (NaN, Infinity, negative) is treated as below the minimum age.
  */
 export function consentBlockReason(
   ageYears: number,
   purpose: ConsentPurpose,
   adultAge = 18,
 ): ConsentBlockReason | null {
-  if (ageYears < MIN_AGE_YEARS) return "below_minimum_age";
+  if (!Number.isFinite(ageYears) || ageYears < 0 || ageYears < MIN_AGE_YEARS) {
+    return "below_minimum_age";
+  }
   if (ageYears < adultAge && ADULT_ONLY_PURPOSES.includes(purpose)) return "adult_only_purpose";
   return null;
 }
