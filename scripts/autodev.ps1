@@ -32,10 +32,10 @@ param(
     [string]$RepoPath = '',
 
     # Optional model alias or full name (for example: opus, sonnet). Empty = account default.
-    [string]$Model = '',
+    [string]$Model = 'opus',
 
     # Optional effort level passed to Claude Code (for example: high). Empty = default.
-    [string]$Effort = '',
+    [string]$Effort = 'medium',
 
     # auto = a safety classifier reviews each action (recommended).
     # bypassPermissions = no checks at all; only inside a VM or a dedicated user account.
