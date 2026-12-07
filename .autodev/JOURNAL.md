@@ -14,3 +14,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Ran 4 competitor research agents and 1 stack-verification agent; findings in COMPETITORS.md and ADR-0001..0007.
 - Key decisions: Expo SDK 58, expo-sqlite + custom outbox (not PowerSync), Kinelo working name, OFF kept as separate ODbL layer, no third-party exercise media.
 - Backlog expanded to 99 open items. Phase 0 not started: next cycle begins with F-001.
+
+## Cycle 2 (build, 2026-12-06)
+
+- F-001 done: pnpm workspace + Turborepo, shared TS base config (strict + noUncheckedIndexedAccess), ESLint 10 flat config, Prettier, Vitest 5, .editorconfig, .nvmrc.
+- F-013 part 1: `APP_NAME` brand constant in `@kinelo/shared` with tests; `pnpm turbo run typecheck lint test` green.
+- Pinned TypeScript ~6.0.3: typescript-eslint 8.74 supports only <6.1 (TS 7 is out). Revisit when it catches up.
+- Next: F-002 CI, F-003 secrets, F-004 Expo app shell.

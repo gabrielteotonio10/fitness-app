@@ -5,7 +5,6 @@ from this file.
 
 ## Unreleased
 
-- Project started.
 
 ## Unreleased
 

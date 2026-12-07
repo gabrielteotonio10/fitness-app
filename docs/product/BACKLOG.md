@@ -9,7 +9,6 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### Phase 0: Foundation
 
-- [ ] [P1] [infra] F-001: Monorepo with pnpm workspaces + Turborepo, apps/ and packages/ layout, `.editorconfig`, root scripts, Node/pnpm pinned. Acceptance: `pnpm install` and `pnpm turbo run typecheck lint test` work on Windows. (ADR-0002)
 - [ ] [P1] [infra] F-002: GitHub Actions CI on Linux (typecheck, lint, unit, API, Supabase tests) plus path-filtered macOS job (`expo prebuild` + unsigned simulator `xcodebuild`, watch target later). Acceptance: green on main. (CLAUDE.md)
 - [ ] [P1] [infra] F-003: Secret hygiene: `.env.example` files, gitleaks pre-commit and CI. Acceptance: seeded fake secret is blocked.
 - [ ] [P1] [mobile] F-004: Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.
@@ -21,7 +20,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P1] [api] F-010: FastAPI skeleton (uv, ruff, pyright, pytest), Supabase JWT verification, health endpoint, Dockerfile, CI job.
 - [ ] [P2] [web] F-011: Next.js 16 site skeleton with next-intl (en, pt-BR, es), landing placeholder, privacy and terms pages.
 - [ ] [P2] [obs] F-012: Optional Sentry + privacy-friendly analytics via env vars.
-- [ ] [P1] [config] F-013: `APP_NAME` brand constant and central config (ADR-0001), feature-flag client with remote config cache.
+- [ ] [P1] [config] F-013 (part 1 done: APP_NAME in packages/shared/src/brand.ts; remaining: central config + feature-flag client with remote config cache, needs F-007): `APP_NAME` brand constant and central config (ADR-0001), feature-flag client with remote config cache.
 - [ ] [P1] [privacy] F-014: Consent model and LGPD/GDPR privacy ledger screen: per-category revocable consent, what is local vs synced, one-tap export and delete. (BR research, ANPD agenda)
 - [ ] [P2] [infra] F-015: Dependency policy: Renovate/Dependabot, pinned Next.js patch (security releases are frequent), `pnpm why react-native` duplicate check in CI.
 
@@ -133,3 +132,5 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 ## Done
 
 (Move finished items here with the commit hash.)
+
+- [x] [P1] [infra] F-001: Monorepo with pnpm workspaces + Turborepo, apps/ and packages/ layout, `.editorconfig`, root scripts, Node/pnpm pinned. Acceptance: `pnpm install` and `pnpm turbo run typecheck lint test` work on Windows. (ADR-0002) Done cycle 2 (TS ~6.0.3 because typescript-eslint supports <6.1; Vitest 5, ESLint 10, Turbo 2.11).

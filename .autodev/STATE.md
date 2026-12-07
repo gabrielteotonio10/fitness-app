@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 1 (bootstrap done)
-- **Phase**: 0 (Foundation), not started
-- **Current task**: none (next: F-001 monorepo scaffold)
+- **Cycle**: 2 (build)
+- **Phase**: 0 (Foundation), in progress
+- **Current task**: none (next: F-002 CI, F-003 secrets, F-004 Expo app shell)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -38,5 +38,5 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Phase 0, in order: F-001 monorepo, F-013 brand config, F-002 CI, F-003 secrets, F-004 app shell, F-005 tokens, F-006 i18n. Check OWNER_NOTES for trademark/TACO replies.
+- Phase 0 remaining, in order: F-002 CI, F-003 secrets, F-004 app shell (Expo SDK 58, check Context7/docs), F-005 tokens, F-006 i18n. F-001 done; packages/shared exists with brand.ts. Cycle 3 is an Audit (area 1, accessibility) but there is little UI yet: audit what exists, then keep building.
 - Cycle 2 is a Build cycle (N=2); cycle 3 is an Audit cycle (area 1).
