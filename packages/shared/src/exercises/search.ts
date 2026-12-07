@@ -35,6 +35,9 @@ export function buildExerciseIndex<T extends ExerciseSummary>(exercises: readonl
   });
 }
 
+// One shared collator: `localeCompare` with a locale argument builds a collator per call.
+const NAME_COLLATOR = new Intl.Collator("en");
+
 function scoreEntry(entry: ExerciseIndexEntry<ExerciseSummary>, query: string, queryTokens: string[]): number {
   if (entry.name === query) return 100;
   // Every query token must prefix some name token, otherwise no match.
@@ -76,6 +79,6 @@ export function searchExercises<T extends ExerciseSummary>(
     const score = queryTokens.length === 0 ? 1 : scoreEntry(entry, q, queryTokens);
     if (score > 0) scored.push({ entry, score });
   }
-  scored.sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name, "en"));
+  scored.sort((a, b) => b.score - a.score || NAME_COLLATOR.compare(a.entry.name, b.entry.name));
   return scored.slice(0, Math.max(0, limit)).map((s) => s.entry.exercise);
 }

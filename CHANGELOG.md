@@ -128,3 +128,5 @@ from this file.
 
 - Loading placeholders are now announced as "Loading" by screen readers, and right-to-left languages set the native layout direction.
 - Workouts now show a rest countdown after each completed set, with +30 s and skip buttons.
+
+- Exercise search in the workout picker stays responsive while typing.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text } from "react-native";
 import { formatMass, formatNumber } from "@kinelo/i18n";
 import { summarizeSession } from "@kinelo/shared";
@@ -66,7 +66,8 @@ export default function Screen() {
     );
   }
 
-  const results = picker ? findExercises(query) : [];
+  const deferredQuery = useDeferredValue(query);
+  const results = useMemo(() => (picker ? findExercises(deferredQuery) : []), [picker, deferredQuery]);
 
   return (
     <ScrollView style={container} contentContainerStyle={content} keyboardShouldPersistTaps="handled">
