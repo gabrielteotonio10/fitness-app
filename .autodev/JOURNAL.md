@@ -149,3 +149,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - SEC-002 done: actions SHA-pinned (latest patch of current majors), gitleaks checksum, pnpm audit in CI. CSV import limits (size, rows, name length, reps/weight/RPE bounds, no hex/exponents).
 - Queued SEC-007..009, SEC-004 extended (web workout drafts in localStorage). 5.0 scan (training loggers, privacy UX): SP-001 private-by-default sharing, SP-002 time zone per entry, SP-003 scoped personal API/MCP.
 - Checks green (shared 251 tests, api 17, full turbo 12/12). Next: cycle 89 build (XP-003 or XP-002 part 2).
+
+## Cycle 89 (build, XP-003 part 1)
+- Train tab rebuilt as cards: ExerciseCard (muscle chips, sets-done ProgressRing, column header, ... button and long press opening an actions sheet: details, move up/down, remove; same as screen-reader custom actions).
+- SetRow is a dense row: number badge, centred tabular weight/reps inputs (TextField labelHidden/numeric, accessible names "Set 1, Reps"), round done checkbox with spring pop, success haptic and announcement; swipe left to remove (ReanimatedSwipeable, action fades in so it never peeks through rounded corners), delete custom action on the badge.
+- Shared moveExercise (clamped, no-op identity, 4 tests) + store.moveExercise; GestureHandlerRootView wraps the root layout (native: check the macOS CI job).
+- 5.0 scan (live logging UX): XP-010 ghost values + progression hint (P1), XP-011 mark set done from Live Activity/notification (P1), XP-012 swap scope + pinned note, XP-013 live muscle heatmap.
+- Checks green (shared 255, mobile 33, i18n 40; typecheck, lint). Playwright flow (start, add 2 exercises, log, complete, menu, move down) at 390/1440 in both themes, no page errors.
+- Next: cycle 90 research (training loggers); then XP-003 part 2 (drag to reorder, undo toast) or XP-010.

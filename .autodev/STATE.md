@@ -4,7 +4,7 @@ Machine-readable enough for the next session; keep it short and current.
 
 - **Cycle**: 89 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: XP-003 part 1 (Train polish: ExerciseCard with muscle chips + progress ring, action sheet with move up/down/details/remove, set-completion animation + haptic, swipe-to-delete set, shared moveExercise)
+- **Current task**: (none)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -85,3 +85,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 85 shipped T-007 part 1 (exercise detail screen, shared findAlternatives, Chip/Reveal primitives) and fixed the Train tab hooks-order bug. Owner note handled: XP-001..006 are P1 and go first. Cycle 86 build: XP-002 motion kit + XP-001 Today dashboard (owner acceptance), or CH-010 react-hooks lint (small, do alongside). Cycle 87 research; cycle 88 audit area 4.
 - Cycle 87 was research (new platform capabilities, no code; PC-101..PC-120: tiered AI incl. free Apple PCC, age-range gate PC-106 P1, Android Live Update rest timer PC-114 P1, SDK 58 release smoke test PC-116 P1). Cycle 88 audit area 4 (security; include PC-106/PC-107 compliance context). Cycle 89 build: XP-003 Train polish or XP-002 part 2.
 - Cycle 88 audit area 4 (security) done: no High findings; quick fixes shipped (consent fail-closed, sync row bounds + ADR-0003 amendment, API hardening, CI SHA pins + gitleaks checksum + pnpm audit, CSV import limits). Queued SEC-007 (rate limits), SEC-008 (httpx2 provenance, MCP/base-image pins), SEC-009 (CSV export formula injection); SEC-004 extended (web drafts in localStorage). 5.0 scan added SP-001..003. CI is unreadable here (no gh): next cycle with CI access should confirm the SHA-pinned workflows run. Cycle 89 build: XP-003 Train polish or XP-002 part 2. Cycle 90 research (training loggers).
+- Cycle 89 shipped XP-003 part 1 (card-based live workout, actions sheet, swipe-to-remove set, set completion pop + haptic, shared moveExercise, GestureHandlerRootView at root). 5.0 scan added XP-010..013. Cycle 90 research (training loggers). Cycle 91 build: XP-003 part 2 (drag to reorder, undo toast after set removal) or XP-010 ghost values. Visual flow script for an active workout: tmp/train-check.mjs is git-ignored; recreate from the cycle 89 journal idea if needed (drive Start workout, Add exercise, fill "Set 1, Reps").
