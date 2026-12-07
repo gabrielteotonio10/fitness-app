@@ -75,6 +75,18 @@ export function removeExercise(s: WorkoutSession, id: string): WorkoutSession {
 }
 
 /**
+ * Puts a removed exercise entry back at `index` (clamped; non-finite appends). Used by Undo after
+ * a removal. Idempotent: an entry whose id is already in the session leaves it unchanged.
+ */
+export function insertExercise(s: WorkoutSession, entry: SessionExercise, index: number): WorkoutSession {
+  assertOpen(s);
+  if (s.exercises.some((e) => e.id === entry.id)) return s;
+  const n = s.exercises.length;
+  const at = Math.max(0, Math.min(Number.isFinite(index) ? Math.trunc(index) : n, n));
+  return { ...s, exercises: [...s.exercises.slice(0, at), entry, ...s.exercises.slice(at)] };
+}
+
+/**
  * Moves an exercise entry to `toIndex` (clamped to the list bounds), keeping the order of the
  * others. Used by drag to reorder and by the "move up / move down" actions for screen readers.
  */

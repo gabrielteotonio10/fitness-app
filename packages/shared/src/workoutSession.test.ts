@@ -6,6 +6,7 @@ import {
   finishSession,
   moveExercise,
   removeExercise,
+  insertExercise,
   insertSet,
   removeSet,
   restRemainingSeconds,
@@ -91,6 +92,35 @@ describe("workoutSession", () => {
     expect(s.exercises[0]?.sets).toHaveLength(0);
     expect(removeExercise(s, "e1").exercises).toHaveLength(0);
     expect(() => removeExercise(s, "zz")).toThrow(/unknown exercise/);
+  });
+
+  describe("insertExercise", () => {
+    const three = () =>
+      addExercise(addExercise(base(), { id: "e2", exerciseId: "row" }), { id: "e3", exerciseId: "squat" });
+    const ids = (s: ReturnType<typeof base>) => s.exercises.map((e) => e.id);
+
+    it("restores a removed exercise at its position with its sets", () => {
+      const s = addSet(three(), "e2", "s1", { weightKg: 40, reps: 10 });
+      const removed = s.exercises[1];
+      if (!removed) throw new Error("fixture");
+      const back = insertExercise(removeExercise(s, "e2"), removed, 1);
+      expect(ids(back)).toEqual(["e1", "e2", "e3"]);
+      expect(back.exercises[1]).toEqual(removed);
+    });
+
+    it("clamps the index and ignores an entry that is already there", () => {
+      const s = removeExercise(three(), "e1");
+      const entry = { id: "e1", exerciseId: "bench", restSeconds: 60, sets: [] };
+      expect(ids(insertExercise(s, entry, 99))).toEqual(["e2", "e3", "e1"]);
+      expect(ids(insertExercise(s, entry, -1))).toEqual(["e1", "e2", "e3"]);
+      expect(ids(insertExercise(s, entry, Number.NaN))).toEqual(["e2", "e3", "e1"]);
+      expect(insertExercise(three(), entry, 0)).toEqual(three());
+    });
+
+    it("refuses a finished session", () => {
+      const done = finishSession(three(), 10);
+      expect(() => insertExercise(done, { id: "x", exerciseId: "x", restSeconds: 60, sets: [] }, 0)).toThrow();
+    });
   });
 
   describe("insertSet", () => {
