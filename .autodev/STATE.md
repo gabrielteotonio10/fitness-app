@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 96 (research, done)
+- **Cycle**: 97 (build, in progress)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 96 finished)
+- **Current task**: HW-121 body data plausibility guard (pure function in packages/shared), then UX-005 toast offset if room
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
