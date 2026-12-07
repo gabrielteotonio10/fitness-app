@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 88 (audit area 4: security and privacy; done)
+- **Cycle**: 89 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: (none)
+- **Current task**: XP-003 part 1 (Train polish: ExerciseCard with muscle chips + progress ring, action sheet with move up/down/details/remove, set-completion animation + haptic, swipe-to-delete set, shared moveExercise)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
