@@ -19,3 +19,4 @@ export * from "./nutritionDiary";
 export * from "./recovery";
 export * from "./todaySummary";
 export * from "./workoutHighlights";
+export * from "./bodyDataGuard";
