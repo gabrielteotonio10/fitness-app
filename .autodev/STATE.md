@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 86 (build, XP-002 motion kit + XP-001 Today dashboard; done)
+- **Cycle**: 87 (research: new platform capabilities; in progress)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: (none)
+- **Current task**: cycle 87 research (new platform capabilities: iOS 26/watchOS 26/Android 16, Expo SDK, Health APIs)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
