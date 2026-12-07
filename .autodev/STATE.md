@@ -2,15 +2,15 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 59 (build, T-004 part 3 workoutDraft.ts)
+- **Cycle**: 60 (research, training loggers second pass)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 54 research done; cycle 53 done: strength.ts PR detection in shared; next: workout tables + logging UI, weight log UI, consent table)
+- **Current task**: none (cycle 60 research done)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
 - **Next audit area** (1-10, see PROMPT.md 5.4): 10 (store readiness; cycle 63)
-- **Next research focus**: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
+- **Next research focus**: nutrition (cycle 66; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
 
@@ -38,6 +38,6 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Cycle 60 is research (training loggers). Then build: mobile logging UI saving drafts via localPrefs + WORKOUT_DRAFT_KEY (workout tables + logging UI wired to workoutSession.ts, or consent table); cycle 60 research; audit rotation next is area 10 (store readiness) in cycle 63. Cycle 57 audit area 9 done (see DQ-001..006). Earlier: cycle 56 shipped adaptiveTdee.ts; earlier note: cycle 55 shipped nutritionTargets.ts. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
+- Cycle 61 is build: mobile logging UI saving drafts via localPrefs + WORKOUT_DRAFT_KEY (workout tables + logging UI wired to workoutSession.ts, or consent table); cycle 60 research; audit rotation next is area 10 (store readiness) in cycle 63. Cycle 57 audit area 9 done (see DQ-001..006). Earlier: cycle 56 shipped adaptiveTdee.ts; earlier note: cycle 55 shipped nutritionTargets.ts. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
 - Playwright visual check of themes, gallery, body tab and side rail has been pending since cycle 5 (sandbox denied serving the export). Backlog CH-003 tracks it; try `npx playwright` with a static server started in the same command.
 - Next audit: area 10 in cycle 63; next research: cycle 60.

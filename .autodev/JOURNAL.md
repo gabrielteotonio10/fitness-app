@@ -295,3 +295,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 59 (build, 2026-12-07)
 - T-004 part 3: pure workoutDraft.ts in packages/shared (versioned zod serialize/parse, null on corrupt, wrong version or finished session), 4 tests.
 - Checks green (shared: typecheck, lint, 147 tests). Next: cycle 60 research; then logging UI wiring drafts into localPrefs.
+
+## Cycle 60 (research, training loggers second pass, 2026-12-07)
+- Two competitor-researcher agents; one read first-party pages (Alpha Progression, Boostcamp, Strong, Liftosaur verified), one used review aggregators (weak evidence). Hevy/Fitbod/JEFIT pricing still unverified.
+- Added TL-113..TL-128 (parity, leapfrog, 7 original ideas) and a COMPETITORS.md research-log row. No code changed.
+- Raise T-012 (plate/warm-up) and T-010 (progression) in priority during build. Next: cycle 61 build (workout tables + logging UI wiring drafts into localPrefs, or consent table); cycle 63 audit area 10.
