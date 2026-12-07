@@ -156,7 +156,7 @@
     "completeSet": "Marcar serie {{n}} como hecha",
     "uncompleteSet": "Marcar serie {{n}} como no hecha",
     "cardHint": "Mantén pulsado para más acciones",
-    "setRemoved": "Serie eliminada",
+    "setRemoved": "Serie {{n}} eliminada",
     "setDoneAnnounce": "Serie {{n}} hecha",
     "setColumn": "Serie",
     "doneColumn": "Hecha",

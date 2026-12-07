@@ -94,4 +94,40 @@ describe("workoutStore", () => {
     expect(prefs.get(WORKOUT_DRAFT_KEY)?.indexOf("squat")).toBeLessThan(prefs.get(WORKOUT_DRAFT_KEY)?.indexOf("bench-press") ?? -1);
     expect(store.moveExercise("missing", 0)).toBe(false);
   });
+
+  it("removes a set, then restores it in place and persists both steps", () => {
+    const { store, prefs } = make();
+    store.start();
+    const entry = store.addExercise("bench-press") as string;
+    store.addSet(entry);
+    store.addSet(entry);
+    store.addSet(entry);
+    const ids = () => store.getState().active?.exercises[0]?.sets.map((x) => x.id);
+    const before = ids();
+    const middle = before?.[1] as string;
+    const removed = store.removeSet(entry, middle);
+    expect(removed?.index).toBe(1);
+    expect(ids()).not.toContain(middle);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).not.toContain(middle);
+    if (!removed) throw new Error("expected a removal");
+    expect(store.restoreSet(entry, removed.set, removed.index)).toBe(true);
+    expect(ids()).toEqual(before);
+    expect(prefs.get(WORKOUT_DRAFT_KEY)).toContain(middle);
+    // A second undo does not duplicate the set.
+    store.restoreSet(entry, removed.set, removed.index);
+    expect(ids()).toEqual(before);
+  });
+
+  it("returns null when removing an unknown set and cannot restore into a removed exercise", () => {
+    const { store } = make();
+    store.start();
+    const entry = store.addExercise("row") as string;
+    store.addSet(entry);
+    expect(store.removeSet(entry, "nope")).toBeNull();
+    const setId = store.getState().active?.exercises[0]?.sets[0]?.id as string;
+    const removed = store.removeSet(entry, setId);
+    store.removeExercise(entry);
+    if (!removed) throw new Error("expected a removal");
+    expect(store.restoreSet(entry, removed.set, removed.index)).toBe(false);
+  });
 });

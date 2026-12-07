@@ -1,7 +1,7 @@
 import {
-  addExercise, addSet, completeSet, finishSession, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
+  addExercise, addSet, completeSet, finishSession, insertSet, moveExercise, parseWorkoutDraft, removeExercise, removeSet,
   serializeWorkoutDraft, startSession, uncompleteSet, updateSet, WORKOUT_DRAFT_KEY,
-  type SetType, type WorkoutSession,
+  type SessionSet, type SetType, type WorkoutSession,
 } from "@kinelo/shared";
 import type { KeyValueStore } from "../../data/keyValue";
 
@@ -82,7 +82,17 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
       change((s) => updateSet(s, entryId, setId, patch), true),
     /** Persist any coalesced edit now (call when the app goes to the background). */
     flush,
-    removeSet: (entryId: string, setId: string) => change((s) => removeSet(s, entryId, setId)),
+    /** Removes a set and returns what is needed to undo it, or null when nothing was removed. */
+    removeSet(entryId: string, setId: string): { set: SessionSet; index: number } | null {
+      const sets = state.active?.exercises.find((e) => e.id === entryId)?.sets ?? [];
+      const index = sets.findIndex((x) => x.id === setId);
+      const set = sets[index];
+      if (!set || !change((s) => removeSet(s, entryId, setId))) return null;
+      return { set, index };
+    },
+    /** Undo for removeSet; a no-op when the exercise is gone or the set is already back. */
+    restoreSet: (entryId: string, set: SessionSet, index: number) =>
+      change((s) => insertSet(s, entryId, set, index)),
     completeSet: (entryId: string, setId: string) => change((s) => completeSet(s, entryId, setId, now())),
     uncompleteSet: (entryId: string, setId: string) => change((s) => uncompleteSet(s, entryId, setId)),
     finish(): void {

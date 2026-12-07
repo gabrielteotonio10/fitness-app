@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createToastStore, toastDuration, TOAST_DURATION_MS } from "./toastStore";
+import { createToastStore, toastDuration, TOAST_ACTION_DURATION_MS, TOAST_DURATION_MS } from "./toastStore";
 
 describe("toast store", () => {
   it("adds toasts with unique ids and notifies subscribers", () => {
@@ -46,5 +46,25 @@ describe("toast duration", () => {
     expect(toastDuration("error")).toBeGreaterThanOrEqual(10000);
     expect(toastDuration("info")).toBe(TOAST_DURATION_MS);
     expect(toastDuration("success")).toBe(TOAST_DURATION_MS);
+  });
+
+  it("runs an action once, dismissing the toast first", () => {
+    const store = createToastStore();
+    const onPress = vi.fn();
+    const id = store.show("Set removed", "info", { label: "Undo", onPress });
+    expect(store.getSnapshot()[0]?.action?.label).toBe("Undo");
+    store.act(id);
+    store.act(id);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(store.getSnapshot()).toHaveLength(0);
+    const plain = store.show("x");
+    store.act(plain);
+    expect(store.getSnapshot()).toHaveLength(1);
+  });
+
+  it("keeps action toasts longer, but never shorter than errors", () => {
+    expect(toastDuration("info", true)).toBe(TOAST_ACTION_DURATION_MS);
+    expect(TOAST_ACTION_DURATION_MS).toBeGreaterThan(TOAST_DURATION_MS);
+    expect(toastDuration("error", true)).toBeGreaterThanOrEqual(TOAST_ACTION_DURATION_MS);
   });
 });

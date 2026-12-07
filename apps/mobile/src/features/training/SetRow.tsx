@@ -8,6 +8,7 @@ import { formatNumber, kgToLb, lbToKg, parseLocalizedNumber, type UnitSystem } f
 import type { SessionSet } from "@kinelo/shared";
 import { currentLocale, useT } from "@/i18n";
 import { haptics } from "@/ui/haptics";
+import { showToast } from "@/ui/Toast";
 import { TextField } from "@/ui/TextField";
 import { useTheme } from "@/ui/theme";
 import { useFocusRing } from "@/ui/useFocusRing";
@@ -83,7 +84,15 @@ export const SetRow = memo(function SetRow({ entryId, set, index, system }: Prop
   function remove() {
     swipeRef.current?.close();
     haptics.tap();
-    workoutStore.removeSet(entryId, set.id);
+    const removed = workoutStore.removeSet(entryId, set.id);
+    if (!removed) return;
+    // Undo puts the set back where it was, values and done state included.
+    showToast(t("workout.setRemoved", { n }), "info", {
+      label: t("workout.undo"),
+      onPress: () => {
+        if (workoutStore.restoreSet(entryId, removed.set, removed.index)) haptics.selection();
+      },
+    });
   }
 
   const renderRightActions = (progress: SharedValue<number>) => (

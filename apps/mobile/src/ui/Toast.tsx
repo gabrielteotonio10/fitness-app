@@ -15,42 +15,79 @@ function ToastView({ item }: { item: ToastItem }) {
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused) return;
-    const timer = setTimeout(() => toastStore.dismiss(item.id), toastDuration(item.kind));
+    const timer = setTimeout(() => toastStore.dismiss(item.id), toastDuration(item.kind, item.action !== undefined));
     return () => clearTimeout(timer);
-  }, [item.id, item.kind, paused]);
+  }, [item.id, item.kind, item.action, paused]);
   // Colour is never the only cue: errors and successes also differ by the leading mark.
   const accent = item.kind === "error" ? colors.danger : item.kind === "success" ? colors.success : colors.border;
   const mark = item.kind === "error" ? "!" : item.kind === "success" ? "✓" : "i";
+  const markView = (
+    <Text
+      style={[typography.body, { color: item.kind === "info" ? colors.textMuted : accent }]}
+      importantForAccessibility="no"
+      accessibilityElementsHidden
+      aria-hidden
+    >
+      {mark}
+    </Text>
+  );
+  const shell = [
+    styles.toast,
+    {
+      backgroundColor: colors.surfaceRaised,
+      borderColor: accent,
+      borderRadius: radii.md,
+      padding: spacing.md,
+      gap: spacing.sm,
+    },
+  ];
+  const pause = {
+    onHoverIn: () => setPaused(true),
+    onHoverOut: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+  };
+  if (item.action) {
+    // With an action the toast is a group of two separate buttons (never a button inside a button).
+    return (
+      <View style={[shell, { paddingVertical: spacing.xs }]}>
+        {markView}
+        <Text style={[typography.body, styles.message, { color: colors.text }]}>{item.message}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={item.action.label}
+          {...pause}
+          onPress={() => toastStore.act(item.id)}
+          hitSlop={4}
+          style={({ pressed }) => [styles.actionButton, { borderRadius: radii.sm, opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[typography.body, styles.actionLabel, { color: colors.accent }]}>{item.action.label}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("common.dismiss")}
+          {...pause}
+          onPress={() => toastStore.dismiss(item.id)}
+          style={({ pressed }) => [styles.actionButton, { borderRadius: radii.sm, opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[typography.body, { color: colors.textMuted }]} aria-hidden>
+            ×
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <Pressable
       // No role="alert": the host live region already announces it, so it is spoken once.
       accessibilityRole="button"
       accessibilityLabel={item.message}
-      onHoverIn={() => setPaused(true)}
-      onHoverOut={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      {...pause}
       accessibilityHint={t("common.dismiss")}
       onPress={() => toastStore.dismiss(item.id)}
-      style={[
-        styles.toast,
-        {
-          backgroundColor: colors.surfaceRaised,
-          borderColor: accent,
-          borderRadius: radii.md,
-          padding: spacing.md,
-          gap: spacing.sm,
-        },
-      ]}
+      style={shell}
     >
-      <Text
-        style={[typography.body, { color: accent }]}
-        importantForAccessibility="no"
-        accessibilityElementsHidden
-        aria-hidden
-      >
-        {mark}
-      </Text>
+      {markView}
       <Text style={[typography.body, styles.message, { color: colors.text }]}>{item.message}</Text>
     </Pressable>
   );
@@ -84,4 +121,6 @@ const styles = StyleSheet.create({
   },
   toast: { flexDirection: "row", alignItems: "center", borderWidth: 1, maxWidth: 480, minHeight: 48 },
   message: { flexShrink: 1 },
+  actionButton: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: "center", justifyContent: "center" },
+  actionLabel: { fontWeight: "700" },
 });
