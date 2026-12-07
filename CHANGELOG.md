@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: updated a build-tool dependency to close two low-risk security advisories.
+
 - Behind the scenes: syncing now ignores malformed data from the server instead of stopping, and a failed save of a setting no longer brings back the old value.
 
 - Planning: nutrition research refreshed the roadmap (label scanning, calm mode, food data provenance, medication mode); nothing to try yet.

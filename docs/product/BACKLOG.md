@@ -15,7 +15,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [i18n] I18N-006: Text-expansion pass: Button, tab titles and ListRow with long pt-BR/es labels at large dynamic type (flexShrink/wrapping). Also gallery.rowValue hard-coded "80 kg" demo. (audit 33)
 - [ ] [P3] [i18n] I18N-007: Sex field wording: gender-neutral option and pt-BR/es grammar plan; ar/fa digit normalisation before RTL locales; DB translation tables with en fallback; fr/de/it. (audit 33)
 - [ ] [P1] [privacy] SEC-001: Consent and privacy foundation before any health data: versioned consent records (health, AI, analytics), privacy policy and data-flow doc naming processors (Anthropic, Sentry), age gate, export and deletion incl. storage objects, controller contact. (audit cycle 27)
-- [ ] [P2] [security] SEC-002: Pin GitHub Actions to commit SHAs, verify gitleaks checksum, add `pnpm audit --prod --audit-level=high` to CI, override minimatch (>=11.0.8) if compatible. (audit cycle 27)
+- [ ] [P2] [security] SEC-002 (part done cycle 45: minimatch override for @expo/fingerprint clears `pnpm audit --prod`; remaining items below): Pin GitHub Actions to commit SHAs, verify gitleaks checksum, add `pnpm audit --prod --audit-level=high` to CI, override minimatch (>=11.0.8) if compatible. (audit cycle 27)
 - [ ] [P2] [security] SEC-003: CI check that no server-only variable carries an EXPO_PUBLIC_/NEXT_PUBLIC_ prefix; gitleaks custom rules for Supabase and Anthropic keys. (audit cycle 27)
 - [ ] [P2] [security] SEC-004: ADR for client storage: expo-secure-store (chunked) for tokens on native, cookies/in-memory on web; never localStorage for tokens or health data. (audit cycle 27)
 - [ ] [P3] [security] SEC-005: When features land: iOS usage strings (camera, photos, health) translated, privacyManifests, deep-link param validation with zod, verified App/Universal Links, web security headers (CSP, HSTS) tested in CI, ESLint no-console plus redacting logger, CODEOWNERS. (audit cycle 27)
@@ -25,6 +25,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [x] [P2] [perf] PF-003 (done cycle 28: @shopify/flash-list 2.3 and ui/VirtualList wrapper, 1000-row gallery demo; Reanimated decision still open): Add @shopify/flash-list and build the first virtualised list; decide whether to keep Reanimated/worklets until first animation lands (audit #9).
 - [ ] [P2] [perf] PF-004: Turbo task inputs/outputs, CI `--filter=...[origin/main]`, web bundle size check (audit #10, #11).
 - [ ] [P3] [perf] PF-005: i18n lazy-load locales and reuse one i18next instance once keys pass ~500; split ToastHost so insets subscribe only when a toast shows (audit #6, #12).
+- [ ] [P3] [deps] DEP-001: TypeScript 7.0 is out (repo on 6.0.3): evaluate in an ADR (typescript-eslint and Expo support first). Expo-managed packages (react 19.3.0, reanimated 4.7.1, gesture-handler 3.3.0, screens 4.30.1, worklets 0.13.0) stay pinned to the SDK 58 set; `expo install --check` is clean, so upgrade them only with the next SDK. (audit cycle 45)
 ### Phase 0: Foundation
 
 - [x] [P1] [mobile] F-004 (done cycle 4; tabs use default icons, temporary string lookup until F-006/F-005): Expo SDK 58 app with Expo Router, strict TS, tabs (Today, Train, Nutrition, Body, Profile), web target. Acceptance: runs on web build and typechecks.

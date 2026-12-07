@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 44 (build)
+- **Cycle**: 45 (audit, area 7 dependencies)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 44 done: QA-104; next: F-007 RemoteAdapter, cycle 45 audit area 7)
+- **Current task**: none (cycle 45 done: dependency audit; next: F-007 RemoteAdapter)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 7 (dependencies; cycle 45)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 8 (code health; cycle 51)
 - **Next research focus**: health and wearables (nutrition done cycle 42, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)

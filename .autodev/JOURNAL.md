@@ -227,3 +227,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 44 (build, 2026-12-07)
 - QA-104 finished: SqliteLocalStore treats corrupt or non-object JSON as a missing row and skips such outbox entries; new tests for this and for reopening a database file.
 - Checks green. Next: F-007 RemoteAdapter (needs Docker for pgTAP); cycle 45 audit area 7 (dependencies).
+
+## Cycle 45 (audit, dependencies, 2026-12-07)
+- `pnpm outdated`: only Expo-managed packages (kept at SDK 58 set; `expo install --check` clean) and TypeScript 7 major (DEP-001, needs ADR).
+- `pnpm audit --prod` reported 2 moderate minimatch advisories via @expo/fingerprint; added scoped override (>=11.0.8) in pnpm-workspace.yaml, verified fingerprint still runs, audit clean.
+- Typecheck, lint, tests green. Next: F-007 RemoteAdapter; cycle 46 build; cycle 48 research (health and wearables); audit area 8 in cycle 51.
