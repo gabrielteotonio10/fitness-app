@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 50 (build)
+- **Cycle**: 51 (audit, code health)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 50 done: SEC-001 part 1 consent model in shared; next: consent table + RLS (needs Docker for pgTAP), consent UI, SQLite load wiring for exercises; cycle 51 audit area 8)
+- **Current task**: none (cycle 51 audit done; cycle 50 done: SEC-001 part 1 consent model in shared; next: consent table + RLS (needs Docker for pgTAP), consent UI, SQLite load wiring for exercises; cycle 51 audit area 8)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 8 (code health; cycle 51)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 9 (data quality; cycle 57)
 - **Next research focus**: Brazil and LatAm (health and wearables done cycle 48, thin sources); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
@@ -38,13 +38,6 @@ Machine-readable enough for the next session; keep it short and current.
 
 ## Look at first next cycle
 
-- Phase 0 remaining, in order: F-002 CI, F-003 secrets, F-004 app shell (Expo SDK 58, check Context7/docs), F-005 tokens, F-006 i18n. F-001 done; packages/shared exists with brand.ts. Cycle 3 is an Audit (area 1, accessibility) but there is little UI yet: audit what exists, then keep building.
-- Cycle 2 is a Build cycle (N=2); cycle 3 is an Audit cycle (area 1).
-
-- Cycle 5: Playwright visual check of the new themes NOT done (the sandbox denied serving the export in background). Do it next cycle: `expo export --platform web`, serve `dist`, screenshot dark and light at 390x844.
-
-- Cycle 6: research done; read X-009 (SDK 58 migration checklist) and X-010 (libSQL removal vs ADR-0003) before touching native config or the data layer. Playwright visual check of themes still pending.
-
-- Cycle 7: gallery at /gallery (reachable from Profile tab in __DEV__). Playwright visual check of themes + gallery STILL pending (serve was denied by sandbox in cycle 5; web export succeeds).
-
-- Cycle 8: language switcher lives on Profile tab; preference persists only on web (localStorage) until F-009 data layer (see backlog F-017). Playwright visual check still pending.
+- Cycle 52 build. Phase 0 leftovers: F-007 RemoteAdapter + SEC-001 consent table (both need Docker for pgTAP; build code, queue tests), mobile wiring of exercise search (T-001 part 3, new `features/training` folder, see CH-001), persistence via F-009 for profile/units.
+- Playwright visual check of themes, gallery, body tab and side rail has been pending since cycle 5 (sandbox denied serving the export). Backlog CH-003 tracks it; try `npx playwright` with a static server started in the same command.
+- Next audit: area 9 (data quality) in cycle 57; next research: Brazil and LatAm in cycle 54.

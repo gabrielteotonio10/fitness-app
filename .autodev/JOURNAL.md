@@ -254,3 +254,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 50 (build, 2026-12-07)
 - SEC-001 part 1: pure consent model in packages/shared (5 purposes, versioned append-only records, latest-wins, renewal on policy bump, age gate blocking AI for minors), 10 tests.
 - Checks green (shared: typecheck, lint, 90 tests). Next: consent table + RLS, consent UI; cycle 51 audit area 8.
+
+## Cycle 51 (audit, code health, 2026-12-07)
+- Checks green (12 turbo tasks). No TODO/FIXME, ts-ignore, eslint-disable or `any` in sources. Largest file 250 lines (a test).
+- Findings: mobile has no features/ folders yet and body.tsx holds logic; shared modules consent/profile/exercises unused by mobile; 880-record seed must stay out of the JS bundle; visual checks pending since cycle 5.
+- Added CH-001..CH-004 to the backlog; tidied STATE.md (stale per-cycle notes removed). No code changed.

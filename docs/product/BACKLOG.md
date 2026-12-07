@@ -7,6 +7,10 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
+- [ ] [P2] [code-health] CH-001: Create `apps/mobile/src/features/<area>` folders (CLAUDE.md convention); screens in `app/` stay thin. `(tabs)/body.tsx` (141 lines) holds form state and logic: move to `features/body`. Shared modules consent, profile, exercises have no consumer in mobile yet; wire them as features land. (audit cycle 51)
+- [ ] [P2] [code-health] CH-002: Seed `exercises.seed.json` (880 records) must not be bundled in the JS entry: load lazily or import into SQLite on first run; measure bundle impact before wiring. (audit cycle 51)
+- [ ] [P2] [qa] CH-003: Playwright visual check pending since cycle 5 (themes, gallery, body tab, side rail at 1440/390). Make a script `scripts/visual-check.mjs` that exports web, serves it and screenshots in one process so the sandbox restriction on background servers does not matter. (audit cycle 51)
+- [ ] [P3] [code-health] CH-004: Add a repo-wide `knip`/unused-exports check to CI once more consumers exist; add a 300-line soft limit lint warning. (audit cycle 51)
 - [x] [P1] [i18n] I18N-001 (done cycle 34: UnitPreference store on Profile, formatMass/Height/Volume/Energy via Intl, kJ option, body form converts input and output; follow-ups: persist in F-009, imperial gallery demo, ft-in input uses two fields): Unit preference (metric/imperial, kJ).
 - [ ] [P2] [i18n] I18N-002: RTL readiness: call I18nManager.allowRTL/forceRTL on locale change, supportsRtl in app config, dir/lang on web, tab rail position by start side (_layout.tsx tabBarPosition). (audit 33)
 - [ ] [P2] [i18n] I18N-003: Replace "Date of birth (YYYY-MM-DD)" free text with a native date picker or locale-aware placeholder. (audit 33)
