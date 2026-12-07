@@ -151,3 +151,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 26 (build, 2026-12-07)
 - F-005 part 4: Sheet (Modal bottom sheet, scrim and close button, scrollable, modal a11y) and gallery demo; i18n in en, pt-BR, es.
 - Typecheck, lint, tests green. Playwright visual check still pending; next: PF-003, then Playwright; cycle 27 audit area 4 (security).
+
+## Cycle 27 (audit: security, 2026-12-07)
+- security-privacy-reviewer: no secrets committed, no P0. Main gap: consent/privacy foundation (SEC-001).
+- Fixed: ios.yml permissions+concurrency, app.json allowBackup=false, blocked unneeded Android permissions, no non-exempt encryption, fuller .env.example (new Supabase key names, Anthropic, Sentry), SECURITY.md, Dependabot config.
+- Logged SEC-001..SEC-006. Next: PF-003, Playwright visual check; cycle 33 audit area 5 (i18n).

@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 26 (build)
+- **Cycle**: 27 (audit: security)
 - **Phase**: 0 (Foundation), in progress
 - **Current task**: none (next: PF-003 FlashList, Playwright check of themes, gallery, toast, sheet and side rail still pending)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10, see PROMPT.md 5.4): 4 (security and privacy; cycle 27)
+- **Next audit area** (1-10, see PROMPT.md 5.4): 5 (internationalisation; cycle 33)
 - **Next research focus**: new platform capabilities (store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)

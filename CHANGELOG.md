@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Security hardening: app data is excluded from Android cloud backups, unneeded Android permissions are blocked, and a security reporting policy was added.
+
 - Added bottom sheets for focused choices: dismiss by tapping outside, the close button or the back gesture.
 
 - The app loads leaner: only the icon font it uses is bundled.

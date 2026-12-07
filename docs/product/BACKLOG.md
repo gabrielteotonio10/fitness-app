@@ -7,6 +7,12 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
+- [ ] [P1] [privacy] SEC-001: Consent and privacy foundation before any health data: versioned consent records (health, AI, analytics), privacy policy and data-flow doc naming processors (Anthropic, Sentry), age gate, export and deletion incl. storage objects, controller contact. (audit cycle 27)
+- [ ] [P2] [security] SEC-002: Pin GitHub Actions to commit SHAs, verify gitleaks checksum, add `pnpm audit --prod --audit-level=high` to CI, override minimatch (>=11.0.8) if compatible. (audit cycle 27)
+- [ ] [P2] [security] SEC-003: CI check that no server-only variable carries an EXPO_PUBLIC_/NEXT_PUBLIC_ prefix; gitleaks custom rules for Supabase and Anthropic keys. (audit cycle 27)
+- [ ] [P2] [security] SEC-004: ADR for client storage: expo-secure-store (chunked) for tokens on native, cookies/in-memory on web; never localStorage for tokens or health data. (audit cycle 27)
+- [ ] [P3] [security] SEC-005: When features land: iOS usage strings (camera, photos, health) translated, privacyManifests, deep-link param validation with zod, verified App/Universal Links, web security headers (CSP, HSTS) tested in CI, ESLint no-console plus redacting logger, CODEOWNERS. (audit cycle 27)
+- [ ] [P2] [security] SEC-006: Later-phase checklist: private photo bucket with signed URLs, RLS tests per policy using (select auth.uid()), API rate limits and prompt-injection defences, AI consent before first call, store privacy labels matching behaviour. (audit cycle 27)
 - [ ] [P2] [perf] PF-001 (part done cycle 22: Button and ListRow wrapped in React.memo; a ThemeProvider is not needed because useTheme already returns a stable object): re-check memo effectiveness once the first long list exists.
 - [x] [P2] [perf] PF-002 (done cycle 23): useT hook re-renders consumers on language change; used in tab layout, EmptyState, Toast. Gallery and profile still import t directly (root layout re-renders them).
 - [ ] [P2] [perf] PF-003: Add @shopify/flash-list and build the first virtualised list; decide whether to keep Reanimated/worklets until first animation lands (audit #9).
