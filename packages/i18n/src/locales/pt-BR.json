@@ -50,6 +50,11 @@
     "toasts": "Avisos",
     "showToast": "Mostrar aviso",
     "toastMessage": "Série salva",
+    "sheets": "Painéis",
+    "openSheet": "Abrir painel",
+    "sheetTitle": "Cronômetro de descanso",
+    "sheetBody": "Painéis sobem para escolhas pontuais. Toque fora ou use o botão de fechar para dispensar.",
+    "close": "Fechar",
     "dismiss": "Dispensar"
   },
   "settings": {

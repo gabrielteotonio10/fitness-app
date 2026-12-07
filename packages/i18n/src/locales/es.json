@@ -50,6 +50,11 @@
     "toasts": "Avisos",
     "showToast": "Mostrar aviso",
     "toastMessage": "Serie guardada",
+    "sheets": "Paneles",
+    "openSheet": "Abrir panel",
+    "sheetTitle": "Temporizador de descanso",
+    "sheetBody": "Los paneles suben para elecciones puntuales. Toca fuera o usa el botón de cerrar para descartarlos.",
+    "close": "Cerrar",
     "dismiss": "Cerrar"
   },
   "settings": {

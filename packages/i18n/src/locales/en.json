@@ -50,6 +50,11 @@
     "toasts": "Toasts",
     "showToast": "Show toast",
     "toastMessage": "Set saved",
+    "sheets": "Sheets",
+    "openSheet": "Open sheet",
+    "sheetTitle": "Rest timer",
+    "sheetBody": "Sheets slide up for focused choices. Tap outside or use the close button to dismiss.",
+    "close": "Close",
     "dismiss": "Dismiss"
   },
   "settings": {

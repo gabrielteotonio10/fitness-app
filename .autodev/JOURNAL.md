@@ -147,3 +147,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - U-003 part 2: tab bar switches to a left side rail from 1024px window width (tabBarPosition), content stays capped at 720px.
 - Typecheck, lint and web export green. Playwright visual check still pending (all prior UI work).
 - Next: F-005 Sheet, PF-003, Playwright check; cycle 27 audit area 4 (security).
+
+## Cycle 26 (build, 2026-12-07)
+- F-005 part 4: Sheet (Modal bottom sheet, scrim and close button, scrollable, modal a11y) and gallery demo; i18n in en, pt-BR, es.
+- Typecheck, lint, tests green. Playwright visual check still pending; next: PF-003, then Playwright; cycle 27 audit area 4 (security).

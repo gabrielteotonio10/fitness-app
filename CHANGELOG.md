@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Added bottom sheets for focused choices: dismiss by tapping outside, the close button or the back gesture.
+
 - The app loads leaner: only the icon font it uses is bundled.
 
 - Short confirmation messages (toasts) now appear at the bottom of the screen, are announced by screen readers and disappear on their own or when tapped.

@@ -6,6 +6,7 @@ import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { ListRow } from "@/ui/ListRow";
 import { NumericStepper } from "@/ui/NumericStepper";
+import { Sheet } from "@/ui/Sheet";
 import { Skeleton } from "@/ui/Skeleton";
 import { TextField } from "@/ui/TextField";
 import { showToast } from "@/ui/Toast";
@@ -15,8 +16,9 @@ export default function Gallery() {
   const { colors, spacing, typography } = useTheme();
   const [name, setName] = useState("");
   const [weight, setWeight] = useState(80);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const noop = () => undefined;
-  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading" | "toasts") => (
+  const heading = (key: "buttons" | "field" | "stepper" | "rows" | "loading" | "toasts" | "sheets") => (
     <Text accessibilityRole="header" style={[typography.title, { color: colors.text }]}>
       {t(`gallery.${key}`)}
     </Text>
@@ -77,7 +79,15 @@ export default function Gallery() {
           {heading("toasts")}
           <Button label={t("gallery.showToast")} onPress={() => showToast(t("gallery.toastMessage"), "success")} />
         </Card>
+        <Card>
+          {heading("sheets")}
+          <Button label={t("gallery.openSheet")} onPress={() => setSheetOpen(true)} />
+        </Card>
         </ScrollView>
+        <Sheet visible={sheetOpen} onClose={() => setSheetOpen(false)} title={t("gallery.sheetTitle")}>
+          <Text style={[typography.body, { color: colors.text }]}>{t("gallery.sheetBody")}</Text>
+          <Button label={t("gallery.close")} onPress={() => setSheetOpen(false)} />
+        </Sheet>
     </>
   );
 }
