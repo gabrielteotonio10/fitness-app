@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 2 (build)
+- **Cycle**: 3 (audit, area 1 a11y: no UI yet, so building Phase 0 instead)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (next: F-002 CI, F-003 secrets, F-004 Expo app shell)
+- **Current task**: F-002 CI + F-003 secrets hygiene
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
