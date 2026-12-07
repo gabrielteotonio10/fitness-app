@@ -414,3 +414,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - CH-010: react-hooks rules-of-hooks and exhaustive-deps as lint errors (codebase was clean). CH-011 queued for the compiler rules.
 - 5.0 scan (Today dashboards): XP-007 customisable cards, XP-008 three-domain rings with time-of-day action, XP-009 rest-aware streaks.
 - Checks green (shared 245, mobile 32, i18n 40 tests; typecheck, lint); Playwright screenshots at 390/1440 in both themes look right. Next: cycle 87 research, cycle 88 security audit.
+
+## Cycle 87 (research, new platform capabilities)
+- Two competitor-researcher agents in parallel: Apple (iOS/watchOS 27, WWDC26, App Store policy) and Android/Expo/web (Android 16-18, Wear OS 7, Health Connect 1.1/1.2, SDK 58, RN 0.89, View Transitions).
+- Biggest finds: Apple's free Private Cloud Compute model for developers (tiered AI ADR, PC-101), on-device image input for offline label/photo drafts (PC-103), age-assurance APIs on both stores with Brazil first on Play (PC-106, P1, backs the under-18 rule), Android Live Updates for the rest timer (PC-114, P1), SDK 58 R8 default needing a release smoke test (PC-116, P1).
+- Original ideas: AI privacy label showing where each answer ran (PC-102), cross-app plan handoff via Health Connect/HealthKit (PC-119), music-tempo pacing (PC-120).
+- COMPETITORS.md matrix and log updated; NEEDS_HUMAN gets the PCC application. Several claims unverified (medical-device disclosure details, GymKit on iPhone, Visual Intelligence nutrition rating).
+- Next: cycle 88 security audit, cycle 89 build (XP-003 or XP-002 part 2).

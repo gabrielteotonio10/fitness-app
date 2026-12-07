@@ -33,6 +33,10 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | Siri/Shortcuts actions, Android widgets, on-device AI | Platform capabilities (Expo SDK 58, iOS 27) | missing (X-011..X-016) |
 | Readiness/recovery score from HRV, RHR, sleep | Whoop (paid), Oura (membership ~$70/yr, unverified), Garmin Body Battery (free on device; Connect+ $6.99/mo), Apple (needs Watch) | missing (R-005, R-006; free and explainable) |
 | Smart-scale body composition with honest uncertainty | None show ranges; scales vs DEXA unreliable for composition (JMIR 2021) | missing (R-003) |
+| Free server AI with no key (Apple PCC), on-device photo/label reading | Platform (iOS 27 Foundation Models); no competitor adoption found yet | missing (PC-101, PC-103) |
+| Age assurance (Declared Age Range, Play Age Signals) | Platform requirement in some regions, Brazil first on Play | missing (PC-106) |
+| Android Live Updates rest timer, Health Connect training plans | Platform (Android 16, HC 1.1); Wear OS 7 mirrors Live Updates | missing (PC-111, PC-114) |
+| Siri questions about workouts and body metrics | Gentler Streak 5.13 (unverified) | missing (PC-105) |
 
 ## Pricing snapshot (2026-12-06)
 
@@ -76,6 +80,9 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 6. Scale calibration against a clinic reading (DEXA/InBody).
 7. Multi-professional sharing with per-professional revocable consent.
 8. Data-source transparency panel per health metric.
+9. Visible AI privacy label: where each answer ran (device, Apple Private Cloud, our server) (PC-102).
+10. Cross-app plan handoff: plan written to Health Connect/HealthKit, recorded on any watch, reconciled set by set (PC-119).
+11. Music-tempo set pacing with on-device music frameworks (PC-120).
 
 ## Research log
 
@@ -97,3 +104,4 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | 2026-12-07 (cycle 78) | Brazil and LatAm third pass: gym ecosystem (TotalPass, Wellhub, Smart Fit, Bluefit, Tecnofit, Yuka) and food-table licences (TACO, TCAC, SMAE, INTA), CFN 856 | Benefit apps are marketplaces, not trackers; gym apps strand workout data; TACO reuse is citation-only (unconfirmed), TCAC and SMAE reserved; CFN created an AI/apps working group. Many pages blocked (Reclame Aqui, Tecnofit, OFF, Minsal), so partly snippet-only | L-129..L-143 |
 | 2026-12-07 (cycle 84) | App store reviews and forums: training and nutrition/health | Free-tier history and routine caps, rest timer silent in background, watch sync data loss (single anecdote), import unit/date shifts, MFP and Lose It paywalled scanners and ads, AI photo errors, Whoop cancellation friction. Sources mostly affiliate blogs (directional); Reddit unreachable. Added RV-001..018. |
 | 2026-12-07 (cycle 86) | 5.0 scan: Today/home dashboards (Whoop, Oura, MacroFactor, Apple Fitness, Gentler Streak, MyFitnessPal) | Score dials with time-of-day guidance (Whoop 2025, Oura Oct 2025); user-editable dashboard cards (MacroFactor, Apple; MFP Premium only); rest-aware streaks (Gentler Streak); warning: MFP April 2026 Today redesign buried the diary. Hevy/Fitbod/Cronometer/Bevel not covered in depth | XP-007..009 |
+| 2026-12-07 (cycle 87) | New platform capabilities: iOS 27/watchOS 27 (WWDC26), Android 16-18, Wear OS 7, Health Connect 1.1/1.2, Expo SDK 58, RN 0.89, web View Transitions | Verified first-party: Apple PCC server model free to developers (application under 2M downloads), on-device image input with Vision tools, App Intents entity schemas, Declared Age Range obligations, HealthKit menopausal state; HC Training Plans and new device types, Android 18 direct permission intent, Live Updates (Wear OS 7 mirrors), Play Age Signals (Brazil first), SDK 58 R8 default and alarm notifications. Unverified: medical-device disclosure details, GymKit on iPhone, Visual Intelligence nutrition rating, Gentler Streak Siri. No iOS 27 adoption news for Hevy/Strong/MacroFactor; SDK 59 notes not published | PC-101..PC-120 |

@@ -25,3 +25,6 @@ and puts secrets only in untracked `.env` files or GitHub Actions secrets.
 
 ## Cycle 78: food table permissions (low urgency)
 - Email NEPA/Unicamp (taco@unicamp.br) asking to confirm TACO 4th ed. reuse with citation in a free app; keep the reply in docs/. Needed before L-130. Same for ICBF (TCAC) and INTA (Chile) if those locales are pursued.
+
+## Cycle 87: Apple Foundation Models server access (low urgency)
+- Once the Apple Developer account exists, apply for the Foundation Models Private Cloud Compute server model (free, no API key; apps under 2M first-time downloads must apply). Needed for PC-101 tier 2; until then the app uses on-device models and Claude via apps/api.
