@@ -399,3 +399,4 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - PERF-001: generated slim exercise index (880 entries, 136 KB) via scripts/build-exercise-index.mjs; search made generic over ExerciseSummary; Train catalog loads slim index lazily and warms on mount; test guards staleness.
 - Shared and mobile typecheck, lint, tests green. Follow-up: load full records on the exercise detail screen; PERF-002.
 - Cycle 83 (build, perf): PERF-002 part 1: shared Intl.Collator in exercise search, useDeferredValue + useMemo for picker results. Shared/mobile typecheck, lint, tests green. Next: cycle 84 research (store reviews/forums); consent table needs Docker.
+- Cycle 84 research (store reviews/forums, two agents, no code): RV-001..018 added; many findings overlapped existing TL-102/L-002/S-107. Reddit still unreachable. Cycle 85 build: consent table or PERF-002 part 2; cycle 87 audit area 4.
