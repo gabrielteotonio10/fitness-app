@@ -180,3 +180,11 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Playwright flow (tmp/undo2-check.mjs) at 390/1440 in both themes: remove 2->1->undo 2, discard->undo restores reps, finish->undo resumes; no page errors.
 - Screenshots showed the plain-text summary (XP-016, P1) and toasts overlapping bottom actions (UX-005). 5.0 scan (nutrition): NU-132 (P1), NU-133, Cronometer note on A-004.
 - Next: cycle 93 research (nutrition), cycle 94 audit area 5 (i18n).
+
+## Cycle 93 (research, nutrition third pass)
+- No code. Three competitor-researcher agents in parallel (first-party pricing and H2 2026 changelogs; forum/GitHub pain points; GLP-1, CGM, cycle and protein trends plus open food data), plus one page read of the Open Food Facts data page.
+- Verified pricing for Cronometer, YAZIO, FatSecret, Lifesum, Lose It, Carbon, MacroFactor and MyFitnessPal US from store listings; Carbon and MacroFactor have no free tier, FatSecret paywalls water.
+- New ideas: Carbon weekly macro budget and serving-to-fill calculator, FatSecret flexible streaks, MFP pantry suggestions, Cronometer Reduce Transparency; pain points on wrong-day entries, partial days skewing TDEE, unit conversion, buried edits, cross-language search, diary import.
+- Data: OFF API v3 recommended (1 call per real scan, bulk via exports, images CC-BY-SA); TBCA needs a paid licence; health-platform CGM data is ~3 h late and clipped.
+- Added NU-134..NU-150 (P1: NU-134 day boundary + move, NU-135 partial-day status); COMPETITORS.md matrix, pricing and log updated.
+- Next: cycle 94 audit area 5 (i18n); cycle 95 build (XP-016, UX-005, XP-010, TL-131 or drag to reorder).
