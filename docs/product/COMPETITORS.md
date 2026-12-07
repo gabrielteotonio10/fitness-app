@@ -31,6 +31,8 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 | Watch workout HR zones + phone mirroring | Apple Fitness (new HealthKit APIs, 2026) | missing (W-002) |
 | Fasting timer, net carbs, custom macro goals, voice log, multi-day logging | MyFitnessPal Premium (paywalled, first-party), Cronometer Gold | missing (X-017) |
 | Siri/Shortcuts actions, Android widgets, on-device AI | Platform capabilities (Expo SDK 58, iOS 27) | missing (X-011..X-016) |
+| Readiness/recovery score from HRV, RHR, sleep | Whoop (paid), Oura (membership ~$70/yr, unverified), Garmin Body Battery (free on device; Connect+ $6.99/mo), Apple (needs Watch) | missing (R-005, R-006; free and explainable) |
+| Smart-scale body composition with honest uncertainty | None show ranges; scales vs DEXA unreliable for composition (JMIR 2021) | missing (R-003) |
 
 ## Pricing snapshot (2026-12-06)
 
@@ -81,3 +83,4 @@ Status values for "Us": missing, partial, done, better. At cycle 1 nothing is bu
 |---|---|---|---|
 | 2026-12-06 | Bootstrap: training, nutrition, health, Brazil/LatAm | See sections above; exercise/food licence constraints in ADR-0005 | ~90 items, see BACKLOG.md |
 | 2026-12-06 (cycle 6) | Nutrition pricing/reviews; new platform capabilities (Expo SDK 58, iOS/watchOS 27, Health Connect 1.1) | MFP and MacroFactor pricing verified; most others only via competitor blogs; SDK 58 breaking changes flagged | X-009..X-020 |
+| 2026-12-06 (cycle 12) | Health and wearables; body composition and scales | Readiness scores are unvalidated, opaque and paywalled (Whoop, Oura, Garmin Connect+ backlash); smart-scale composition poor vs DEXA, weight accurate; Health Connect duplicates and SDNN vs RMSSD mismatch. Whoop/Oura/Fitbit/Strava first-party pages unreached (403), pricing unverified | R-001..R-013 |

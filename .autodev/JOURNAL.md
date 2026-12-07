@@ -80,3 +80,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - A-002: tab bar icons via `@expo/vector-icons` Ionicons; filled glyph for the active tab, outline otherwise (non-colour cue, WCAG 1.4.1). Documented in THIRD_PARTY.
 - Typecheck, lint, tests green; web export succeeds. Playwright visual check still pending (A-007).
 - Next: cycle 12 is research (health and wearables); then A-007, Toast/Sheet.
+
+## Cycle 12 (research: health and wearables, 2026-12-06)
+
+- Two competitor-researcher agents: wearables/readiness and body composition/scales. Whoop, Oura, Fitbit, Strava first-party pages were unreachable, so their pricing is flagged unverified.
+- Findings: readiness scores are opaque and unvalidated, recovery is paywalled everywhere; smart-scale body fat is unreliable vs DEXA; Health Connect duplicates and SDNN vs RMSSD differences.
+- Added R-001..R-013 to the backlog, matrix rows and research log in COMPETITORS.md. No code changed.
+- Next: cycle 13 audit area 2 (UX, Playwright check A-007); next research focus Brazil and LatAm.

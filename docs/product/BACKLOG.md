@@ -142,6 +142,22 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P2] [nutrition] X-019: Training-aware targets: nudge calories/protein from logged volume and recovery. Original idea, unique to a combined app.
 - [ ] [P3] [web] X-020: "Free forever" public page listing what will never be paywalled. (price-increase and paywall complaints)
 
+### Health and wearables research follow-ups (cycle 12)
+
+- [ ] [P1] [health] R-001: Source-aware import with de-duplication: store source app per sample, apply user source priority, upsert by record ID / client record ID, duplicate fixtures in tests. Acceptance: re-import of duplicated fixtures yields one record. (Parity; Health Connect docs, extends B-003/B-010)
+- [ ] [P1] [health] R-002: Trend weight with confidence band and weekly-rate readout; band widens with sparse logs; "not enough data" under 3 entries in 14 days. (Parity; extends B-002; weight-trend app behaviour unverified)
+- [ ] [P1] [health] R-003: Body fat shown as a range with a method label (bioimpedance/manual) and a 7-reading trend headline, never a single number. Acceptance: no single-reading headline. (Leapfrog; JMIR 2021 smart scales vs DEXA, pubmed 33929337; extends B-004)
+- [ ] [P1] [health] R-004: Eating-disorder-aware UX: hide weight, body fat, BMI and calories, no shaming copy, no red for weight change, gentle check-in with professional resources on extreme goals, floors and under-18 limits enforced in code. (Parity/responsible product; competitor behaviour unverified)
+- [ ] [P1] [health] R-005: Baseline-aware HRV/RHR/sleep cards (7d vs 60d median and spread) with confidence band; no composite score until 14 nights of data; low-confidence and sensor-gap states. (Parity + Original; opaque unvalidated scores, gadgetsandwearables 2026-09-21; extends B-008)
+- [ ] [P1] [health] R-006: Readiness "show your working": each input, weight and deviation listed, one-tap hide score. (Leapfrog; opacity is top complaint; extends B-008/B-009)
+- [ ] [P2] [health] R-007: HealthKit SDNN vs Health Connect RMSSD kept as separate baselines with a plain-language "sources differ" note. (Parity; platform difference)
+- [ ] [P2] [health] R-008: Context tags (sick, travel, alcohol, late meal) that exclude or explain outlier days in baselines; measurement-condition tags (morning/evening, fasted, post-workout) for weigh-ins. (Original/Leapfrog)
+- [ ] [P2] [health] R-009: Combined readiness merging wearable signals, logged strength volume, per-muscle recovery and nutrition; explainable. (Original; no competitor sees training+food+recovery; extends B-009, X-019)
+- [ ] [P2] [health] R-010: Import from Oura, Whoop and Garmin exports plus full CSV/JSON export of all health data. (Leapfrog; data lock-in complaints, TrainerRoad forum)
+- [ ] [P2] [health] R-011: Per-metric data trust screen: source, last sync, measurement vs estimate, known error; BMI shown as context card with limits and waist-to-height alternative. (Original; extends B-011)
+- [ ] [P3] [health] R-012: Progress-photo privacy: hide in app switcher, lock on open, on-device pose/lighting consistency hint. (Original; extends B-007)
+- [ ] [P2] [web] R-013: Add Whoop/Oura/Garmin paywall comparison to the "free forever" page (X-020): recovery and sleep never paywalled. (Leapfrog; Garmin Connect+ backlash, techradar)
+
 ## Done
 
 (Move finished items here with the commit hash.)
