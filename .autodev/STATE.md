@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 12 (research: health and wearables, done)
+- **Cycle**: 13 (build)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (next: A-007 Playwright check, F-005 Toast/Sheet; cycle 13 is an audit: area 2 UX)
+- **Current task**: A-007 Playwright visual check of themes + gallery, then F-005 Toast
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
