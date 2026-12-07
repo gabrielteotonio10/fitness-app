@@ -136,7 +136,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P1] [privacy] L-002: Full data export (CSV/JSON) and account deletion flows tested end to end.
 - [ ] [P2] [engagement] L-003: Streaks with rest-day awareness, achievements, PR celebrations, monthly recap; no guilt copy.
 - [ ] [P2] [web] L-004: Marketing site features, FAQ, changelog, data-deletion page, press kit in all locales.
-- [ ] [P2] [release] L-005: EAS config, icons, splash, store metadata in all locales, privacy labels / data-safety form, formal trademark check.
+- [ ] [P2] [release] L-005 (part 1 done cycle 63: eas.json, app.json privacy manifest and versions, store/metadata en,pt-BR,es with limit tests, docs/release/STORE_READINESS.md; remaining: icons, splash, screenshots, privacy URLs, labels, trademark check): EAS config, icons, splash, store metadata in all locales, privacy labels / data-safety form, formal trademark check.
 - [ ] [P3] [coach] L-006: Share plans and logs with multiple professionals under per-professional revocable consent. (BR research)
 - [ ] [P2] [a11y] L-007: Accessibility pass to WCAG 2.2 AA incl. dynamic type, reduce motion, colour-blind chart palette.
 - [ ] [P2] [perf] L-008: Performance budget: cold start under 2 s, 60 fps lists, bundle size tracking.

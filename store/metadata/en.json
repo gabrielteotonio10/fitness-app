@@ -1,0 +1,11 @@
+{
+  "locale": "en",
+  "appStoreLocale": "en-US",
+  "playLocale": "en-US",
+  "name": "Kinelo: Workout & Nutrition",
+  "subtitle": "Train, eat and track progress",
+  "keywords": "workout,gym,tracker,calories,macros,weight,muscle,diet,fitness,log,routine,body",
+  "promotionalText": "Free, offline-first training log, food diary and body tracking in one app.",
+  "shortDescription": "Free workout logger, food diary and body tracking that works offline.",
+  "description": "Kinelo brings training, nutrition and body tracking together in one free app.\n\nTRAIN\n- Fast set logging that works without signal\n- Exercise library with a muscle map\n- Progression suggestions that show their evidence\n\nEAT\n- Calories, macros and micronutrients\n- Targets that adapt to your real progress\n\nTRACK\n- Weight, measurements and trends\n- Estimates are always shown as estimates\n\nYour health data stays yours: export or delete it any time. Kinelo is not medical advice."
+}

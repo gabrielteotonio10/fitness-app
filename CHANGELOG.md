@@ -93,3 +93,5 @@ from this file.
 - On wide desktop windows the navigation moves from the bottom to a side rail on the left.
 
 - Internal: stronger sync and unit-conversion test coverage (no user-facing change).
+
+- Store release groundwork: build profiles, privacy manifest and draft store listings in English, Brazilian Portuguese and Spanish.

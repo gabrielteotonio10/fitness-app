@@ -308,3 +308,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 62 (build, 2026-12-07)
 - T-010 part 1: pure progression.ts in packages/shared (double and linear progression, hold after miss, deload after 3 misses, evidence of last 3 sessions and reason code per suggestion), 12 tests.
 - Checks green (shared: typecheck, lint, 173 tests). Next: cycle 63 audit area 10; then workout tables + logging UI.
+
+## Cycle 63 (audit, store readiness, 2026-12-07)
+- Added eas.json, iOS privacy manifest and version fields in app.json, store listing text for en, pt-BR, es with a node test for App Store and Play length limits.
+- Wrote docs/release/STORE_READINESS.md with remaining gaps (icons, splash, screenshots, policy URLs, labels); owner needs added to NEEDS_HUMAN.
+- Node script tests green (9). Next: cycle 64 build.
