@@ -348,3 +348,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 71 (build, a11y, 2026-12-07)
 - A11Y-002: Sheet moves focus to its title on open, restores the opener on close (web), Escape closes on web.
 - Mobile typecheck and lint green; not verified on a device or in the browser (CH-003 still pending). Next: cycle 72 research (health and wearables).
+
+## Cycle 72 (research, health and wearables third pass, 2026-12-07)
+- Two competitor-researcher agents (first-party features, pain points). First agent was shallow (5 calls): only Oura paywall and Health Connect docs verified; Apple Watch UX and vendor pricing not reached (HW-119).
+- Added HW-101..HW-119 to the backlog (quota-aware sync, write retry, sync status/doctor, free export, safe-mode profile) and a COMPETITORS.md log row. Many claims are indirect and flagged. No code changed.
+- Next: cycle 73 build.

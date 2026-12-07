@@ -109,3 +109,6 @@ from this file.
 
 ## Cycle 71
 - Sheets now move keyboard and screen-reader focus to their title when opened, and Escape closes them on the web.
+
+## Cycle 72
+- Planning only: no user-facing changes. The roadmap gained items for reliable health-data sync, a sync status screen, free full data export and a safer mode for users who hide numbers.
