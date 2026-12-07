@@ -12,3 +12,4 @@ export * from "./adaptiveTdee";
 export * from "./workoutSession";
 export * from "./workoutDraft";
 export * from "./plates";
+export * from "./progression";

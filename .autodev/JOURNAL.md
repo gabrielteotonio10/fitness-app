@@ -304,3 +304,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 61 (build, 2026-12-07)
 - T-012 part 1: pure plates.ts in packages/shared (calculatePlates greedy per-side loading from an inventory, never above target, roundToStep, warmupSets ramp), 13 tests.
 - Checks green (shared: typecheck, lint, 160 tests). Next: workout tables + logging UI wiring drafts, T-010 progression; cycle 63 audit area 10.
+
+## Cycle 62 (build, 2026-12-07)
+- T-010 part 1: pure progression.ts in packages/shared (double and linear progression, hold after miss, deload after 3 misses, evidence of last 3 sessions and reason code per suggestion), 12 tests.
+- Checks green (shared: typecheck, lint, 173 tests). Next: cycle 63 audit area 10; then workout tables + logging UI.

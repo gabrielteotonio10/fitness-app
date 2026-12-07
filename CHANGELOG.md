@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: automatic weight suggestions are ready (double and linear progression, holds after a missed session, deload suggestion after repeated misses, always with the sessions behind the suggestion); no screen yet.
+
 - Behind the scenes: plate calculator and warm-up maths are ready (which plates to load each side from your own plate set, plus a warm-up ramp); no screen yet.
 
 - Behind the scenes: an in-progress workout can now be saved safely and restored if the app is closed, with protection against damaged data; no screen yet.

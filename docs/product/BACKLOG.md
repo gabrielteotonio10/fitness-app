@@ -59,7 +59,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 - [ ] [P1] [training] T-007: Exercise detail screen: instructions, muscles, equipment, alternatives, favourites, custom exercises.
 - [ ] [P1] [training] T-008: Workout history, calendar, workout summary and shareable image card.
 - [ ] [P2] [training] T-009: Per-muscle recovery estimate (0-100%) with manual override and plain-language explanation, no wearable required. (Fitbod/JEFIT; Leapfrog)
-- [ ] [P2] [training] T-010: Rules-based auto-progression (linear and double progression) per exercise with accept/ignore. (Hevy Trainer, Alpha Progression)
+- [ ] [P2] [training] T-010 (part 1 done cycle 62: pure progression.ts in shared, double and linear rules, hold and deload, evidence and reason code per suggestion, 12 tests; remaining: UI with accept/ignore and why line): Rules-based auto-progression (linear and double progression) per exercise with accept/ignore. (Hevy Trainer, Alpha Progression)
 - [ ] [P2] [training] T-011: CSV import from Strong and Hevy with mapping preview and dry-run. (switcher pain)
 - [ ] [P1] [training] T-012 (part 1 done cycle 61: pure plates.ts in shared: greedy plate loading from a per-user inventory, roundToStep, warm-up ramp, 13 tests; remaining: inventory UI/persistence, lb plates, wire into logging UI): Plate calculator and warm-up calculator using the user's plate inventory, offline.
 - [ ] [P2] [training] T-013: Analytics: volume/sets per muscle, e1RM trends, PR board, consistency, tonnage.
