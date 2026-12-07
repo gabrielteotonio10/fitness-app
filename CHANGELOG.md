@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Added the body calculation engine (BMI, resting energy, daily energy needs, lean mass, FFMI, waist-to-height) with cited formulas; shown later as estimates with their limits.
+
 - Security hardening: app data is excluded from Android cloud backups, unneeded Android permissions are blocked, and a security reporting policy was added.
 
 - Added bottom sheets for focused choices: dismiss by tapping outside, the close button or the back gesture.

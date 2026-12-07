@@ -160,3 +160,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 28 (build, 2026-12-07)
 - PF-003: added @shopify/flash-list (v2, no size estimates) and ui/VirtualList wrapper; 1000-row demo in the gallery; i18n in en, pt-BR, es.
 - Typecheck, lint, tests and web export green. Playwright visual check still pending (serve was denied earlier). Next: cycle 29 build, cycle 30 research (new platform capabilities).
+
+## Cycle 29 (build, 2026-12-07)
+- B-001 part 1: packages/shared body.ts (BMI and WHO category, Mifflin-St Jeor, Katch-McArdle, TDEE, LBM, FFMI, waist-to-height) with cited formulas and 25 tests.
+- Typecheck, lint, tests green. Remaining B-001: profile zod schema and UI. Playwright visual check still pending. Next: cycle 30 research (new platform capabilities).

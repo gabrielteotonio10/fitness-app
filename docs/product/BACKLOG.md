@@ -81,7 +81,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### Phase 3: Body and health
 
-- [ ] [P1] [health] B-001: Profile and calculations (BMI with limits, BMR Mifflin-St Jeor/Katch-McArdle, TDEE, FFMI, waist-to-height) with cited formulas and exhaustive tests.
+- [ ] [P1] [health] B-001 (part 1 done cycle 29: packages/shared body.ts with BMI + WHO category, Mifflin-St Jeor, Katch-McArdle, TDEE, LBM, FFMI, waist-to-height, 25 tests; remaining: profile model/zod schema and profile UI): Profile and calculations (BMI with limits, BMR Mifflin-St Jeor/Katch-McArdle, TDEE, FFMI, waist-to-height) with cited formulas and exhaustive tests.
 - [ ] [P1] [health] B-002: Weight log with EMA trend and weekly rate; hide-weight option.
 - [ ] [P1] [health] B-003: HealthAdapter interface over HealthKit and Health Connect, per-type permissions, mocked tests. (ADR-0004)
 - [ ] [P1] [health] B-004: Body composition import and trends (weight, body fat, lean mass) with uncertainty ranges.
