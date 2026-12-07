@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Training: finishing a workout now shows a proper celebration instead of a few lines of text: a ring with how many of your planned sets you completed, big tiles for duration, exercises, sets and volume, your top set of the day with its estimated one-rep max (clearly marked as an estimate), bars showing how many sets each muscle got, and the best set of every exercise.
+
 - Languages: set counts now read naturally ("1 of 1 set done", "2 de 4 séries feitas"), screen readers say "kilograms" or "pounds" instead of spelling out "k g", the rest timer is announced as "1 minute 30 seconds" instead of a clock time, workout volume is rounded the same way on Today and in the workout summary, "Medicine ball" is now "Bola medicinal" in Portuguese, and the set table headings shrink to fit instead of wrapping in longer languages.
 
 - Training: Undo now works for more than sets. After removing an exercise, finishing a workout or discarding one, an "Undo" button appears for a few seconds and brings everything back exactly as it was, including sets you had planned but not done.

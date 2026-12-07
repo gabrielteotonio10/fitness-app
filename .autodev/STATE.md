@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 95 (build)
+- **Cycle**: 95 (build, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: XP-016 workout summary celebration card (cycle 95, build)
+- **Current task**: none (cycle 95 finished)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -91,3 +91,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 92 shipped XP-014 part 1 (undo toasts for remove exercise, finish, discard; shared insertExercise; store finish/discard return the prior session, restoreSession refuses to overwrite a newer one) and fixed the stale Train empty-state copy. 5.0 scan (nutrition) added NU-132 (P1 usual-food suggestions), NU-133; screenshots added XP-016 (P1 summary celebration card) and UX-005 (toast overlaps bottom actions). Flow script tmp/undo2-check.mjs (git-ignored). Cycle 93 research (nutrition third pass; avoid duplicating NU-132/133). Cycle 94 audit area 5 (i18n). Next build: XP-016, XP-010 ghost values, TL-131 load model, or XP-003 drag to reorder.
 - Cycle 93 was research (nutrition third pass, no code; NU-134..NU-150; P1: NU-134 custom day boundary + move entry, NU-135 partial-day status excluded from adaptive TDEE). Verified nutrition pricing now in COMPETITORS.md. Cycle 94 audit area 5 (i18n). Cycle 95 build: XP-016 summary celebration, UX-005 toast overlap, XP-010 ghost values, TL-131 load model or XP-003 drag to reorder. Cycle 96 research (health and wearables; HW-119 has follow-up questions).
 - Cycle 94 audit area 5 (i18n) done: date/duration/relative/week-start/list/volume helpers in packages/i18n (I18N-005 part 1), plural keys (_one/_other, plus _many for pt/es because CLDR lists it; StringKey strips plural suffixes so callers use the base key), spoken units, header fit; I18N-008..014 and NU-151 queued. Visual check: tmp/train-check.mjs flow at both sizes and themes, no page errors. Cycle 95 build: XP-016 summary celebration (now can use formatDuration/formatTrainingVolume), UX-005 toast overlap, XP-010 ghost values, TL-131 load model or XP-003 drag to reorder. Cycle 96 research (health and wearables).
+- Cycle 95 shipped XP-016 part 1 (summary celebration card, shared workoutHighlights.ts, store finishedPlannedSets). 5.0 scan (workout-finished screens) added XP-017 (compare with last session, needs history) and XP-018. Flow script tmp/summary-check.mjs (git-ignored) finishes a 2-exercise workout and screenshots top and bottom. Cycle 96 research (health and wearables; HW-119 follow-up). Cycle 97 build: UX-005 toast overlap (visible on the summary), XP-010 ghost values, TL-131 load model, XP-003 drag to reorder, or T-008 history tables (unblocks XP-017 and PR badges).

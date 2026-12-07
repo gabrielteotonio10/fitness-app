@@ -196,3 +196,9 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - 5.0 scan (localisation): I18N-008 cross-locale exercise search, NU-151 food region separate from UI language, I18N-009 week-start preference. Remaining audit items: I18N-010..014.
 - Next: cycle 95 build (XP-016, UX-005, XP-010, TL-131 or drag to reorder); cycle 96 research (health and wearables).
 
+## Cycle 95 (build, XP-016 part 1)
+- 5.0 scan (workout-finished screens): Strava effort-shaded muscle map, Hevy share templates, Alpha Progression comparison vs last session; added XP-017, XP-018, extended XP-016 remaining scope.
+- packages/shared workoutHighlights.ts: best set per exercise by Epley e1RM (fallback weight, then reps), session top set, fractional muscle sets (primary 1, secondary 0.5, warm-ups excluded), countSets; 9 tests.
+- Mobile: WorkoutSummary.tsx replaces the plain summary text: completion ring (store now keeps finishedPlannedSets), 4 animated stat tiles (one row on wide), top set card with estimate note, muscle bars with text values, exercise breakdown, empty state when no sets. Old "Duration: {{value}}" keys replaced by workout.summaryCard.* in en, pt-BR, es.
+- Checks green (shared, i18n 66, mobile). Screenshots 390x844 and 1440x900, both themes, no page errors; toast still overlaps content (UX-005).
+- Next: cycle 96 research (health and wearables); cycle 97 build.
