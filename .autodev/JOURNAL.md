@@ -232,3 +232,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - `pnpm outdated`: only Expo-managed packages (kept at SDK 58 set; `expo install --check` clean) and TypeScript 7 major (DEP-001, needs ADR).
 - `pnpm audit --prod` reported 2 moderate minimatch advisories via @expo/fingerprint; added scoped override (>=11.0.8) in pnpm-workspace.yaml, verified fingerprint still runs, audit clean.
 - Typecheck, lint, tests green. Next: F-007 RemoteAdapter; cycle 46 build; cycle 48 research (health and wearables); audit area 8 in cycle 51.
+
+## Cycle 46 (build, 2026-12-07)
+- F-010: apps/api FastAPI skeleton (uv, ruff, pyright strict, pytest): Supabase JWT verification via JWKS (PyJWT, algorithm allow-list, required claims), /health, /v1/me, Dockerfile.
+- Used httpx2 for TestClient (httpx is deprecated in starlette). CI api job now activates automatically.
+- Checks green locally (ruff, pyright, 10 tests). Docker image not built (no Docker). Next: F-007 or SEC-001.

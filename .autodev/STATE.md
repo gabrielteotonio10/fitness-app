@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 45 (audit, area 7 dependencies)
+- **Cycle**: 46 (build, F-010 FastAPI skeleton)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 45 done: dependency audit; next: F-007 RemoteAdapter)
+- **Current task**: none (cycle 46 done: F-010; next: F-007 RemoteAdapter needs Docker, else F-008/F-013/SEC-001)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
