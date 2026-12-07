@@ -300,3 +300,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Two competitor-researcher agents; one read first-party pages (Alpha Progression, Boostcamp, Strong, Liftosaur verified), one used review aggregators (weak evidence). Hevy/Fitbod/JEFIT pricing still unverified.
 - Added TL-113..TL-128 (parity, leapfrog, 7 original ideas) and a COMPETITORS.md research-log row. No code changed.
 - Raise T-012 (plate/warm-up) and T-010 (progression) in priority during build. Next: cycle 61 build (workout tables + logging UI wiring drafts into localPrefs, or consent table); cycle 63 audit area 10.
+
+## Cycle 61 (build, 2026-12-07)
+- T-012 part 1: pure plates.ts in packages/shared (calculatePlates greedy per-side loading from an inventory, never above target, roundToStep, warmupSets ramp), 13 tests.
+- Checks green (shared: typecheck, lint, 160 tests). Next: workout tables + logging UI wiring drafts, T-010 progression; cycle 63 audit area 10.
