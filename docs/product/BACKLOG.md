@@ -7,6 +7,13 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ## Open
 
+- [ ] [P1] [i18n] I18N-001: Unit preference (metric/imperial, kJ) store plus `formatUnit` via Intl.NumberFormat unit style; make body form labels unit-free and convert input/output. (i18n audit cycle 33)
+- [ ] [P2] [i18n] I18N-002: RTL readiness: call I18nManager.allowRTL/forceRTL on locale change, supportsRtl in app config, dir/lang on web, tab rail position by start side (_layout.tsx tabBarPosition). (audit 33)
+- [ ] [P2] [i18n] I18N-003: Replace "Date of birth (YYYY-MM-DD)" free text with a native date picker or locale-aware placeholder. (audit 33)
+- [ ] [P2] [i18n] I18N-004: Localised native strings (iOS InfoPlist permission prompts, display name, Android strings) via expo-localization plugin. (audit 33)
+- [ ] [P2] [i18n] I18N-005: Add formatDate, formatDuration, formatRelativeTime, week-start helper; plural-category parity test; lint against `{{n}}` counts. (audit 33)
+- [ ] [P2] [i18n] I18N-006: Text-expansion pass: Button, tab titles and ListRow with long pt-BR/es labels at large dynamic type (flexShrink/wrapping). Also gallery.rowValue hard-coded "80 kg" demo. (audit 33)
+- [ ] [P3] [i18n] I18N-007: Sex field wording: gender-neutral option and pt-BR/es grammar plan; ar/fa digit normalisation before RTL locales; DB translation tables with en fallback; fr/de/it. (audit 33)
 - [ ] [P1] [privacy] SEC-001: Consent and privacy foundation before any health data: versioned consent records (health, AI, analytics), privacy policy and data-flow doc naming processors (Anthropic, Sentry), age gate, export and deletion incl. storage objects, controller contact. (audit cycle 27)
 - [ ] [P2] [security] SEC-002: Pin GitHub Actions to commit SHAs, verify gitleaks checksum, add `pnpm audit --prod --audit-level=high` to CI, override minimatch (>=11.0.8) if compatible. (audit cycle 27)
 - [ ] [P2] [security] SEC-003: CI check that no server-only variable carries an EXPO_PUBLIC_/NEXT_PUBLIC_ prefix; gitleaks custom rules for Supabase and Anthropic keys. (audit cycle 27)

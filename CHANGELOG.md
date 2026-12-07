@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Translation fixes: the BMI result reads naturally in every language, numbers in steppers follow the chosen language, and screen reader labels are translated.
+
 - The Body tab now has a body profile form that estimates BMI, resting energy and daily energy use, always labelled as estimates (not saved yet).
 
 - Profile checks: age must be at least 13, and weight-loss goals are not available to users under 18.

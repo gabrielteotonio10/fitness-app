@@ -55,9 +55,7 @@
     "sheets": "Painéis",
     "openSheet": "Abrir painel",
     "sheetTitle": "Cronômetro de descanso",
-    "sheetBody": "Painéis sobem para escolhas pontuais. Toque fora ou use o botão de fechar para dispensar.",
-    "close": "Fechar",
-    "dismiss": "Dispensar"
+    "sheetBody": "Painéis sobem para escolhas pontuais. Toque fora ou use o botão de fechar para dispensar."
   },
   "settings": {
     "language": "Idioma",
@@ -99,6 +97,12 @@
     "err_below_minimum_age": "Você precisa ter pelo menos 13 anos para usar o app.",
     "err_weight_loss_not_allowed_for_minors": "Metas de perda de peso não estão disponíveis para menores de 18 anos.",
     "err_invalid": "Verifique este valor.",
-    "notSaved": "Ainda não salvo: o armazenamento chega com a camada de dados offline."
+    "notSaved": "Ainda não salvo: o armazenamento chega com a camada de dados offline.",
+    "bmiWithCategory": "IMC: {{value}} ({{category}})"
+  },
+  "common": {
+    "close": "Fechar",
+    "dismiss": "Dispensar",
+    "stepperValue": "{{label}}: {{value}}"
   }
 }

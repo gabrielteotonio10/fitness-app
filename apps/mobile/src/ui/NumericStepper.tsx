@@ -1,4 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
+import { formatNumber } from "@kinelo/i18n";
+import { currentLocale, t } from "@/i18n";
 import { Button } from "./Button";
 import { useTheme } from "./theme";
 
@@ -14,8 +16,7 @@ interface Props {
   formatValue?: (value: number) => string;
 }
 
-const defaultNumberFormat = new Intl.NumberFormat();
-const defaultFormat = (v: number) => defaultNumberFormat.format(v);
+const defaultFormat = (v: number) => formatNumber(v, currentLocale());
 
 export function NumericStepper({
   label,
@@ -36,7 +37,7 @@ export function NumericStepper({
       accessibilityRole="none"
     >
       <Text
-        accessibilityLabel={`${label}: ${formatValue(value)}`}
+        accessibilityLabel={t("common.stepperValue", { label, value: formatValue(value) })}
         accessibilityLiveRegion="polite"
         maxFontSizeMultiplier={1.4}
         adjustsFontSizeToFit

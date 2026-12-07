@@ -55,9 +55,7 @@
     "sheets": "Paneles",
     "openSheet": "Abrir panel",
     "sheetTitle": "Temporizador de descanso",
-    "sheetBody": "Los paneles suben para elecciones puntuales. Toca fuera o usa el botón de cerrar para descartarlos.",
-    "close": "Cerrar",
-    "dismiss": "Cerrar"
+    "sheetBody": "Los paneles suben para elecciones puntuales. Toca fuera o usa el botón de cerrar para descartarlos."
   },
   "settings": {
     "language": "Idioma",
@@ -99,6 +97,12 @@
     "err_below_minimum_age": "Debes tener al menos 13 años para usar la app.",
     "err_weight_loss_not_allowed_for_minors": "Los objetivos de pérdida de peso no están disponibles para menores de 18 años.",
     "err_invalid": "Revisa este valor.",
-    "notSaved": "Aún sin guardar: el almacenamiento llega con la capa de datos sin conexión."
+    "notSaved": "Aún sin guardar: el almacenamiento llega con la capa de datos sin conexión.",
+    "bmiWithCategory": "IMC: {{value}} ({{category}})"
+  },
+  "common": {
+    "close": "Cerrar",
+    "dismiss": "Cerrar",
+    "stepperValue": "{{label}}: {{value}}"
   }
 }

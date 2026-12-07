@@ -101,8 +101,9 @@ export default function Screen() {
         <Card>
           <Text style={heading} accessibilityRole="header">{t("bodyProfile.results")}</Text>
           <Text style={[typography.body, { color: colors.text }]}>
-            {t("bodyProfile.bmi", { value: formatNumber(summary.bmi, locale, { maximumFractionDigits: 1 }) })}
-            {summary.bmiCategory ? `, ${t(`bodyProfile.cat_${summary.bmiCategory}`)}` : ""}
+            {summary.bmiCategory
+              ? t("bodyProfile.bmiWithCategory", { value: formatNumber(summary.bmi, locale, { maximumFractionDigits: 1 }), category: t(`bodyProfile.cat_${summary.bmiCategory}`) })
+              : t("bodyProfile.bmi", { value: formatNumber(summary.bmi, locale, { maximumFractionDigits: 1 }) })}
           </Text>
           <Text style={[typography.body, { color: colors.text }]}>
             {t("bodyProfile.bmr", { kcal: formatNumber(summary.bmrKcal, locale) })}
@@ -111,7 +112,7 @@ export default function Screen() {
             {t("bodyProfile.tdee", { kcal: formatNumber(summary.tdeeKcal, locale) })}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>
-            {t("bodyProfile.margin", { percent: summary.energyMarginPercent })}
+            {t("bodyProfile.margin", { percent: formatNumber(summary.energyMarginPercent, locale) })}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>
             {summary.bmiCategory ? t("bodyProfile.bmiLimits") : t("bodyProfile.minorNote")}

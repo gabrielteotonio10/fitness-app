@@ -98,7 +98,7 @@ const noop = () => undefined;
         </ScrollView>
         <Sheet visible={sheetOpen} onClose={() => setSheetOpen(false)} title={t("gallery.sheetTitle")}>
           <Text style={[typography.body, { color: colors.text }]}>{t("gallery.sheetBody")}</Text>
-          <Button label={t("gallery.close")} onPress={() => setSheetOpen(false)} />
+          <Button label={t("common.close")} onPress={() => setSheetOpen(false)} />
         </Sheet>
     </>
   );

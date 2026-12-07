@@ -55,9 +55,7 @@
     "sheets": "Sheets",
     "openSheet": "Open sheet",
     "sheetTitle": "Rest timer",
-    "sheetBody": "Sheets slide up for focused choices. Tap outside or use the close button to dismiss.",
-    "close": "Close",
-    "dismiss": "Dismiss"
+    "sheetBody": "Sheets slide up for focused choices. Tap outside or use the close button to dismiss."
   },
   "settings": {
     "language": "Language",
@@ -99,6 +97,12 @@
     "err_below_minimum_age": "You must be at least 13 to use this app.",
     "err_weight_loss_not_allowed_for_minors": "Weight-loss goals are not available under 18.",
     "err_invalid": "Check this value.",
-    "notSaved": "Not saved yet: storage arrives with the offline data layer."
+    "notSaved": "Not saved yet: storage arrives with the offline data layer.",
+    "bmiWithCategory": "BMI: {{value}} ({{category}})"
+  },
+  "common": {
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "stepperValue": "{{label}}: {{value}}"
   }
 }

@@ -177,3 +177,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 32 (build, 2026-12-07)
 - B-001 part 3: shared bodySummary (validated BMI, BMR, TDEE with 10% margin) with 4 tests; Body tab form (height, weight, birth date, sex, activity, goal) with errors, estimate disclaimers and no BMI category under 18; strings in en, pt-BR, es.
 - Profile is in memory only (storage waits for F-009). Typecheck, lint, tests green. Playwright visual check still pending. Next: cycle 33 audit area 5 (i18n).
+
+## Cycle 33 (audit area 5 i18n, 2026-12-07)
+- i18n-reviewer audit: en/pt-BR/es key parity is complete. Fixed: BMI sentence now one key (no concatenation), margin percent formatted via Intl, NumericStepper uses the app locale and a translated a11y label, shared close/dismiss keys moved from gallery.* to common.*.
+- Added I18N-001..007 to the backlog (units preference, RTL, date picker, native strings, date/duration formatters, text expansion). Checks green. Next audit: area 6 at cycle 39.

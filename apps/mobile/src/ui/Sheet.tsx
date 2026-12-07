@@ -28,7 +28,7 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
       <View style={styles.root}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("gallery.close")}
+          accessibilityLabel={t("common.close")}
           onPress={onClose}
           style={[StyleSheet.absoluteFill, { backgroundColor: SCRIM }]}
         />
@@ -53,7 +53,7 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t("gallery.close")}
+              accessibilityLabel={t("common.close")}
               onPress={onClose}
               hitSlop={8}
               style={styles.close}

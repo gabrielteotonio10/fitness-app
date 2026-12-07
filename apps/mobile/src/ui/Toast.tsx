@@ -22,7 +22,7 @@ function ToastView({ item }: { item: ToastItem }) {
     <Pressable
       accessibilityRole="alert"
       accessibilityLabel={item.message}
-      accessibilityHint={t("gallery.dismiss")}
+      accessibilityHint={t("common.dismiss")}
       onPress={() => toastStore.dismiss(item.id)}
       style={[
         styles.toast,
