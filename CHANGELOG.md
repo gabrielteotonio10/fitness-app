@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: the privacy consent rules are ready (separate opt-ins for health data, AI and analytics, revocable, with an age check); no screen yet.
+
 - Behind the scenes: exercise search (accent-insensitive, by muscle and equipment) and the credits list for exercise data are ready; no screen yet.
 
 - Behind the scenes: the exercise library data (880 exercises, text only, each with its licence recorded) is now in the project; nothing to try yet.

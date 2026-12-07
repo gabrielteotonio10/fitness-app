@@ -250,3 +250,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 ## Cycle 49 (build, 2026-12-07)
 - T-001 part 2 / T-006 part 1: pure exercise search (normalised, token-prefix, ranked, muscle/equipment filters) and credits grouping in packages/shared, 6 new tests.
 - Checks green (shared: typecheck, lint, 80 tests). Next: mobile wiring and exercise list UI; SEC-001; cycle 51 audit area 8.
+
+## Cycle 50 (build, 2026-12-07)
+- SEC-001 part 1: pure consent model in packages/shared (5 purposes, versioned append-only records, latest-wins, renewal on policy bump, age gate blocking AI for minors), 10 tests.
+- Checks green (shared: typecheck, lint, 90 tests). Next: consent table + RLS, consent UI; cycle 51 audit area 8.
