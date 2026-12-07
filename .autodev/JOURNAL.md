@@ -237,3 +237,7 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - F-010: apps/api FastAPI skeleton (uv, ruff, pyright strict, pytest): Supabase JWT verification via JWKS (PyJWT, algorithm allow-list, required claims), /health, /v1/me, Dockerfile.
 - Used httpx2 for TestClient (httpx is deprecated in starlette). CI api job now activates automatically.
 - Checks green locally (ruff, pyright, 10 tests). Docker image not built (no Docker). Next: F-007 or SEC-001.
+
+## Cycle 47 (build, 2026-12-07)
+- T-001 part 1: exercise seed schema (zod, canonical muscle/equipment keys, mandatory per-record source and licence), importer script, 880 free-exercise-db records (text only, images dropped), tests that fail on missing licence, duplicate ids or unknown muscles.
+- Checks green (shared: typecheck, lint, 74 tests). Next: load seed into local SQLite with search (T-001 part 2), T-006 credits; cycle 48 research (health and wearables).

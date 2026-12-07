@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 46 (build, F-010 FastAPI skeleton)
+- **Cycle**: 47 (build, T-001 exercise seed part 1)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 46 done: F-010; next: F-007 RemoteAdapter needs Docker, else F-008/F-013/SEC-001)
+- **Current task**: none (cycle 47 done: T-001 part 1; next: T-001 local load/search, SEC-001, T-006 credits; F-007 needs Docker; cycle 48 research: health and wearables)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations

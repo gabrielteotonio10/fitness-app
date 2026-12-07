@@ -46,7 +46,7 @@ adding Parity, Leapfrog and Original-idea items. Never let open items drop below
 
 ### Phase 1: Training core
 
-- [ ] [P1] [training] T-001: Exercise seed import from free-exercise-db (Unlicense), provenance field per record, nulls handled, text only. Acceptance: loads offline; every record has licence+source. (ADR-0005)
+- [ ] [P1] [training] T-001 (part 1 done cycle 47: zod seed schema with per-record source/licence, scripts/import-exercises.mjs, 880-record seed, CI-checked by tests; remaining: SQLite/DB load, search, per-locale names, muscle-map keys check): Exercise seed import from free-exercise-db (Unlicense), provenance field per record, nulls handled, text only. Acceptance: loads offline; every record has licence+source. (ADR-0005)
 - [ ] [P1] [training] T-002: Interactive front/back muscle map, every muscle a labelled button plus text-list equivalent. Acceptance: screen-reader walkthrough works.
 - [ ] [P1] [training] T-003: Routine builder (supersets, set types, targets reps/weight/RPE/RIR, rest timers, folders, drag reorder).
 - [ ] [P1] [training] T-004: Live workout logging, offline, previous performance inline, rest timer, PR detection, survives app kill. Acceptance: logging a set is one tap.

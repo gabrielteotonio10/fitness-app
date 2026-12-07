@@ -5,7 +5,7 @@ licence and obligations. Nothing goes in without a row here.
 
 | Name | What we use it for | Licence | Obligations (attribution, share-alike, limits) | Verified on |
 |---|---|---|---|---|
-| USDA FoodData Central | Food composition (bulk CSV) | US government data, believed public domain (CC0); USDA licence page not yet located | API 1,000 req/h per key; confirm licence text | candidate 2026-12-06 |
+| USDA FoodData Central | Food composition (bulk CSV) | US government data, believed public domain (CC0); USDA licence page not yet located | API 1,000 req/h per key; confirm licence text | in use: text of 880 exercises imported 2026-12-07 via scripts/import-exercises.mjs into packages/shared/data/exercises.seed.json (images dropped) |
 | TACO 4th ed., NEPA/UNICAMP | Brazilian food composition | No open licence found; reproduction allowed with citation | Cite source; ask NEPA in writing about in-app redistribution (X-008) | candidate 2026-12-06 |
 | Open Food Facts | Barcodes, packaged foods | ODbL (database), attribution + share-alike | Keep as separate attributed layer; 15 req/min product reads; custom User-Agent | candidate 2026-12-06 |
 | free-exercise-db (yuhonas) | Exercise seed data (text) | The Unlicense | Image provenance unverified: do not ship its images until confirmed | candidate 2026-12-06 |

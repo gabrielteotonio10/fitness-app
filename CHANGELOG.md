@@ -5,6 +5,8 @@ from this file.
 
 ## Unreleased
 
+- Behind the scenes: the exercise library data (880 exercises, text only, each with its licence recorded) is now in the project; nothing to try yet.
+
 - Behind the scenes: the server API now exists with a health check and a secure sign-in token check; nothing to try yet.
 
 - Behind the scenes: updated a build-tool dependency to close two low-risk security advisories.
