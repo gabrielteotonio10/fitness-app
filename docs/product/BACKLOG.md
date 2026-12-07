@@ -225,6 +225,21 @@ Evidence is low to medium confidence: Reddit threads were not retrievable; sourc
 - [ ] [P3] [mobile] P-110: Check whether Expo Router's React-Navigation-free migration and the Hermes v1 reanimated/worklets memory regression apply to our SDK 58 setup (report named SDK 56/57 only; verify against the SDK 58 changelog, see X-009).
 - [ ] [P2] [compliance] P-111: Play Health apps declaration and Health Connect permission-rationale checklist in docs, CI-checked against manifest permissions. (Google Play docs)
 
+### Training loggers research follow-ups (cycle 36; sources thin and mostly secondary, verify before marketing claims)
+
+- [ ] [P1] [training] TL-101: Crash and reinstall-safe active workout: every set written to local storage as entered, restore-draft prompt on next launch, visible per-workout sync state ("saved on device, synced HH:MM") and one-tap local backup file. Acceptance: kill the app mid-workout, the draft is restored. (Hevy help: unsaved workout not recoverable; Parity-plus, Leapfrog)
+- [ ] [P1] [training] TL-102: Rest timer that survives background and app kill: absolute end time, local notification, Live Activity (iOS), haptics on watch. Acceptance: timer is correct after 10 min backgrounded. (MacRumors forum thread on AOD/background timers; secondary)
+- [ ] [P2] [training] TL-103: Progression explainer: each suggested weight shows the last 3 sessions and the rule applied, with override. Acceptance: no suggestion without its evidence. Relates to T-010. (original idea; Fitbod opacity complaints, secondary)
+- [ ] [P2] [training] TL-104: Hybrid exercise types (time, distance, reps in one exercise, HYROX-style stations) appear in history and stats. Relates to T-020. (Hevy 3.0.11 release notes)
+- [ ] [P2] [training] TL-105: Typed-entry speed: last-session values prefilled, one-tap "same as last set", flexible duration text input (mm:ss). Acceptance: set logged in at most 2 taps. (Hevy 3.1.1 duration regression; Strong speed bar)
+- [ ] [P2] [health] TL-106: Health-platform write queue in the outbox with backfill and a "re-send missed workouts" action plus visible sync status. (Hevy Apple Health troubleshooting; Fitbit community thread)
+- [ ] [P2] [watch] TL-107: Watch/phone version handshake with clear sync state; watch logs standalone and reconciles later. Relates to P-105. (Hevy help, primary)
+- [ ] [P3] [training] TL-108: Gym-noise mode: glove-friendly one-handed logging layout, optional offline voice entry ("100 for 8"). (original idea)
+- [ ] [P3] [training] TL-109: Workout JSON/Markdown export for backup or for the user's own LLM; relates to T-021. (Hevy "send to AI" claim unverified)
+- [ ] [P3] [health] TL-110: Optional Strava export, opt-in with disconnect. Note Strava added native strength tracking in May 2026 (9to5mac), so the category is getting crowded; do not build before core logging.
+- [ ] [P3] [legal] TL-111: Liftosaur is AGPL-3.0: never copy its code; ideas only (record in THIRD_PARTY.md as "studied, not used").
+- [ ] [P3] [research] TL-112: Follow-up research: free-tier limits per competitor, Wear OS support, Reddit threads (r/Hevy, r/weightlifting) and Play review pages; accessibility and unit-handling complaints were not found.
+
 ## Done
 
 (Move finished items here with the commit hash.)

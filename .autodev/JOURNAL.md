@@ -187,3 +187,8 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Body form now has unit-aware labels, feet and inches fields in imperial, and energy shown in kcal or kJ; keys added in en, pt-BR, es. Checks green. Next: cycle 35 build; Playwright visual check still pending; cycle 39 audit area 6.
 
 - Cycle 35 (build): F-009 part 1, sync engine core in shared (ADR-0003), 11 tests. Follow-up: expo-sqlite adapter, Supabase RemoteAdapter after F-007.
+
+## Cycle 36 (research, training loggers, 2026-12-07)
+- Two competitor-researcher agents: changelogs and complaints. Sources were thin (no store or Reddit text); findings flagged as indicative.
+- Added TL-101..TL-112 (crash-safe workout draft, durable rest timer, progression explainer, hybrid exercises, health write queue, Liftosaur AGPL note). Research-log row added.
+- No code changed. Next: cycle 37 build (F-009 expo-sqlite adapter), cycle 39 audit area 6.
