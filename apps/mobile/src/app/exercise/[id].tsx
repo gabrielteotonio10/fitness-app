@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import type { ExerciseSeed } from "@kinelo/shared";
 import { currentLocale, useT, type StringKey } from "@/i18n";
+import { ExerciseProgressCard } from "@/features/history/ExerciseProgressCard";
 import { exerciseAlternatives, exerciseDetail } from "@/features/training/exerciseCatalog";
 import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
@@ -96,6 +97,10 @@ export default function ExerciseDetailScreen() {
             ))}
           </View>
         </Card>
+      </Reveal>
+
+      <Reveal index={1}>
+        <ExerciseProgressCard exerciseId={e.id} now={Date.now()} />
       </Reveal>
 
       <Reveal index={1}>

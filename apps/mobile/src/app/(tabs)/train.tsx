@@ -1,6 +1,10 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { ScrollView, Text } from "react-native";
+import { ScrollView, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { recordsByWorkout } from "@kinelo/shared";
 import { useT } from "@/i18n";
+import { useHistoryState } from "@/features/history/historyStoreInstance";
+import { WorkoutCard } from "@/features/history/WorkoutCard";
 import { findExercises, warmExerciseCatalog } from "@/features/training/exerciseCatalog";
 import { ExerciseCard } from "@/features/training/ExerciseCard";
 import { RestTimer } from "@/features/training/RestTimer";
@@ -20,7 +24,14 @@ export default function Screen() {
   const t = useT();
   const { colors, typography, spacing } = useTheme();
   const { system } = useUnitPreference();
+  const router = useRouter();
   const { active, finished, finishedPlannedSets } = useWorkoutState();
+  const { workouts } = useHistoryState();
+  const lastWorkout = workouts[0];
+  const lastRecords = useMemo(
+    () => (!active && !finished && lastWorkout ? (recordsByWorkout(workouts).get(lastWorkout.id)?.length ?? 0) : 0),
+    [active, finished, lastWorkout, workouts],
+  );
   const [picker, setPicker] = useState(false);
   const [query, setQuery] = useState("");
   // Hooks must run on every render, before the early returns below (Rules of Hooks).
@@ -56,6 +67,26 @@ export default function Screen() {
         if (workoutStore.restoreSession(before)) haptics.selection();
       },
     });
+  }
+
+  if (!active && lastWorkout) {
+    return (
+      <ScrollView style={container} contentContainerStyle={[content, { width: "100%", maxWidth: 840, alignSelf: "center" }]}>
+        <Text style={[typography.title, { color: colors.text }]} accessibilityRole="header">{t("workout.title")}</Text>
+        <Button label={t("workout.start")} onPress={() => workoutStore.start()} />
+        <Text style={[typography.caption, { color: colors.textMuted }]}>{t("workout.resumeNote")}</Text>
+        <View style={{ gap: spacing.sm }}>
+          <Text style={[typography.body, { color: colors.textMuted, fontWeight: "700" }]} accessibilityRole="header">{t("history.lastWorkout")}</Text>
+          <WorkoutCard
+            workout={lastWorkout}
+            records={lastRecords}
+            system={system}
+            onPress={(id) => router.push({ pathname: "/history/[id]", params: { id } })}
+          />
+        </View>
+        <Button label={t("history.seeAll")} variant="secondary" onPress={() => router.push("/history")} />
+      </ScrollView>
+    );
   }
 
   if (!active) {

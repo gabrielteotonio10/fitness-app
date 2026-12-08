@@ -1,10 +1,10 @@
-import { memo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { minTouchTarget } from "@kinelo/design-tokens";
 import { formatNumber, massUnitLabel, type UnitSystem } from "@kinelo/i18n";
-import type { SessionExercise } from "@kinelo/shared";
+import { lastPerformance, type SessionExercise } from "@kinelo/shared";
 import { currentLocale, useT, type StringKey } from "@/i18n";
 import { Button } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
@@ -15,6 +15,8 @@ import { ProgressRing } from "@/ui/ProgressRing";
 import { Sheet } from "@/ui/Sheet";
 import { useTheme } from "@/ui/theme";
 import { useFocusRing } from "@/ui/useFocusRing";
+import { setText } from "../history/format";
+import { useHistoryState } from "../history/historyStoreInstance";
 import { exerciseName, exerciseSummary } from "./exerciseCatalog";
 import { SET_BADGE_WIDTH, SET_CHECK_WIDTH, SetRow } from "./SetRow";
 import { workoutStore } from "./workoutStoreInstance";
@@ -52,6 +54,9 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
         ...summary.secondaryMuscles.map((m) => ({ m, accent: false })),
       ].slice(0, MAX_CHIPS)
     : [];
+  const { workouts } = useHistoryState();
+  const last = useMemo(() => lastPerformance(workouts, entry.exerciseId), [workouts, entry.exerciseId]);
+  const lastText = last ? t("history.lastTime", { sets: last.sets.map((s) => setText(t, s, system, locale)).join(", ") }) : null;
   const canUp = position > 0;
   const canDown = position < count - 1;
 
@@ -151,6 +156,12 @@ export const ExerciseCard = memo(function ExerciseCard({ entry, position, count,
         </Pressable>
       </View>
 
+      {lastText ? (
+        <View style={[styles.columns, { gap: spacing.xs }]}>
+          <Ionicons name="time-outline" size={14} color={colors.textMuted} />
+          <Text style={[typography.caption, styles.flex, { color: colors.textMuted }]} numberOfLines={2}>{lastText}</Text>
+        </View>
+      ) : null}
       {total > 0 ? (
         <View style={[styles.columns, { gap: spacing.sm }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.caption, styles.colText, { width: SET_BADGE_WIDTH, color: colors.textMuted }]}>{t("workout.setColumn")}</Text>

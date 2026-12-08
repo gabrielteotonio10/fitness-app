@@ -25,14 +25,15 @@ const exerciseSchema = z.object({
   sets: z.array(setSchema),
 });
 
-const sessionSchema = z.object({
+/** Shape of a stored session; shared with the finished-workout history (workoutHistory.ts). */
+export const workoutSessionSchema = z.object({
   id: z.string().min(1),
   startedAt: z.number().finite(),
   endedAt: z.number().finite().optional(),
   exercises: z.array(exerciseSchema),
 });
 
-const draftSchema = z.object({ version: z.literal(WORKOUT_DRAFT_VERSION), session: sessionSchema });
+const draftSchema = z.object({ version: z.literal(WORKOUT_DRAFT_VERSION), session: workoutSessionSchema });
 
 export function serializeWorkoutDraft(session: WorkoutSession): string {
   return JSON.stringify({ version: WORKOUT_DRAFT_VERSION, session });

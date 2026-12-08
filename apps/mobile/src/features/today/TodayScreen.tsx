@@ -9,6 +9,7 @@ import { diaryStore, useDiaryState } from "@/features/nutrition/diaryStoreInstan
 import { formatGrams } from "@/features/nutrition/FoodDetail";
 import { dailyInsights, type InsightKind } from "./insights";
 import { currentLocale, useT, type StringKey } from "@/i18n";
+import { useHistoryState } from "@/features/history/historyStoreInstance";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
 import { useUnitPreference } from "@/units";
 import { AnimatedNumber } from "@/ui/AnimatedNumber";
@@ -59,7 +60,10 @@ export function TodayScreen() {
   const fourUp = width >= 640;
   const locale = currentLocale();
 
-  const day = useMemo(() => trainingDay(active, finished, now, startOfLocalDay(now)), [active, finished, now]);
+  const { workouts } = useHistoryState();
+  // After the summary is closed, the latest saved workout still counts for today.
+  const lastDone = finished ?? workouts[0] ?? null;
+  const day = useMemo(() => trainingDay(active, lastDone, now, startOfLocalDay(now)), [active, lastDone, now]);
   const date = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(now);
   const greeting = t(`today.greeting.${dayPeriod(new Date(now).getHours())}`);
 
@@ -73,7 +77,10 @@ export function TodayScreen() {
     day.status === "active"
       ? { label: t("today.continue"), run: () => router.push("/train") }
       : day.status === "done"
-        ? { label: t("today.review"), run: () => router.push("/train") }
+        ? {
+            label: t("today.review"),
+            run: () => (finished || !lastDone ? router.push("/train") : router.push({ pathname: "/history/[id]", params: { id: lastDone.id } })),
+          }
         : {
             label: t("today.start"),
             run: () => {

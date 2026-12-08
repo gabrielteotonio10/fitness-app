@@ -17,10 +17,19 @@ export interface WorkoutState {
   readonly finishedPlannedSets: number;
 }
 
+/** Where finished workouts go (the history store); optional so the store works on its own in tests. */
+export interface WorkoutHistorySink {
+  /** Saves a finished session; called before the draft is cleared so a crash cannot lose it. */
+  record(session: WorkoutSession): unknown;
+  /** Removes a saved session again (Undo of finish). */
+  remove(id: string): unknown;
+}
+
 export interface WorkoutStoreDeps {
   prefs: KeyValueStore;
   now: () => number;
   newId: () => string;
+  history?: WorkoutHistorySink;
 }
 
 /**
@@ -28,7 +37,7 @@ export interface WorkoutStoreDeps {
  * before listeners run, so a killed app resumes the session ("workouts must never be lost").
  * Invalid transitions (for example completing a set with 0 reps) leave the state unchanged.
  */
-export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
+export function createWorkoutStore({ prefs, now, newId, history }: WorkoutStoreDeps) {
   let state: WorkoutState = { active: parseWorkoutDraft(prefs.get(WORKOUT_DRAFT_KEY)), finished: null, finishedPlannedSets: 0 };
   const listeners = new Set<() => void>();
 
@@ -113,11 +122,16 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
     finish(): WorkoutSession | null {
       const before = state.active;
       if (!before) return null;
+      let finished: WorkoutSession;
       try {
-        commit({ active: null, finished: finishSession(before, now()), finishedPlannedSets: countSets(before) });
+        finished = finishSession(before, now());
       } catch {
         return null;
       }
+      // History first, then the draft is cleared: if the app dies in between, the draft resumes
+      // and finishing again replaces the same history entry (saving is idempotent by id).
+      history?.record(finished);
+      commit({ active: null, finished, finishedPlannedSets: countSets(before) });
       return before;
     },
     /** Drops the running session; returns it so Undo can bring it back, or null when none ran. */
@@ -132,6 +146,8 @@ export function createWorkoutStore({ prefs, now, newId }: WorkoutStoreDeps) {
      */
     restoreSession(session: WorkoutSession): boolean {
       if (state.active) return state.active.id === session.id;
+      // Undo of finish: the session is running again, so it is no longer history.
+      history?.remove(session.id);
       commit({ active: session, finished: null, finishedPlannedSets: 0 });
       return true;
     },
