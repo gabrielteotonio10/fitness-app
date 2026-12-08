@@ -28,3 +28,7 @@ and puts secrets only in untracked `.env` files or GitHub Actions secrets.
 
 ## Cycle 87: Apple Foundation Models server access (low urgency)
 - Once the Apple Developer account exists, apply for the Foundation Models Private Cloud Compute server model (free, no API key; apps under 2M first-time downloads must apply). Needed for PC-101 tier 2; until then the app uses on-device models and Claude via apps/api.
+
+## Cycle 98: packaged foods in production (when apps/api is hosted)
+- Set `EXPO_PUBLIC_API_URL` for the app builds and `OFF_USER_AGENT` with a real contact (Open Food Facts asks for "AppName/Version (contact)"). Without the API URL the app still works with the bundled generic foods and says packaged search is not configured.
+

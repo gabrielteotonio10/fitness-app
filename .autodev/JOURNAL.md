@@ -213,3 +213,12 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 
 ## Cycle 97 (build, HW-121; wrap-up done in cycle 98)
 - Shipped pure bodyDataGuard.ts (b9c5ac0): unit/scaling guard and one-tap fixes for imported body data, tests green. Session ended before wrap-up; cycle 98 closed it.
+
+## Cycle 98 (build, owner mission MX-001, MX-002, MX-009)
+- Owner pasted a large mission (premium platform: training, nutrition, body, AI, gamification). Condensed into docs/product/OWNER_MISSION_2026-12-08.md and MX-001..016; research cadence reduced to N%9 so cycles build.
+- MX-001: USDA SR Legacy (CC0, verified on fdc api-guide) imported by scripts/import-usda-foods.mjs: 7,283 foods, values unchanged, rows missing core nutrients skipped, raw/cooked/prepared from names. Shared foods.ts: decode, pt/es query synonyms (whole-word after translation), staple id boost, zod record schema and response parsers.
+- Mobile: diaryStore (six meals, snapshots, edit/undo, copy from yesterday, water, bounded targets; 11 tests), NutritionScreen with kcal ring, macro MeterBars, water ring, compact meal cards; AddFoodSheet and FoodDetail with portions, live recalculation, source/date lines, "Not reported" for missing values. New tokens protein/carbs/fat/water with 3:1 test; ChoiceChip, MeterBar primitives.
+- MX-002: apps/api/foods.py OFF proxy (stdlib urllib, no new dependency), cache, token buckets, validation; legacy search.pl gave 503 so search uses search.openfoodfacts.org. Live: Nutella barcode 539 kcal, granola search 19 items.
+- MX-009: Today nutrition card + dailyInsights (6 tests). Browser-verified flows: targets validation, search, add, edit, delete+undo, reload persistence, barcode, packaged search; fixed a UTC date-off-by-one and portion chip default. Console clean.
+- Next: MX-004 workout history persistence, MX-005 routine builder, MX-008 body log + charts; PERF-005 pack size.
+

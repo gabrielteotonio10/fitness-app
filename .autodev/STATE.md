@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 98 (build, in progress)
+- **Cycle**: 98 (build, done)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: MX-001 working Nutrition tab (USDA generic-food pack, diary, targets, water) + MX-002 food provider API (Open Food Facts proxy)
+- **Current task**: none (cycle 98 finished MX-001 part 1, MX-002 part 1, MX-009 part 1)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
@@ -93,3 +93,4 @@ Machine-readable enough for the next session; keep it short and current.
 - Cycle 94 audit area 5 (i18n) done: date/duration/relative/week-start/list/volume helpers in packages/i18n (I18N-005 part 1), plural keys (_one/_other, plus _many for pt/es because CLDR lists it; StringKey strips plural suffixes so callers use the base key), spoken units, header fit; I18N-008..014 and NU-151 queued. Visual check: tmp/train-check.mjs flow at both sizes and themes, no page errors. Cycle 95 build: XP-016 summary celebration (now can use formatDuration/formatTrainingVolume), UX-005 toast overlap, XP-010 ghost values, TL-131 load model or XP-003 drag to reorder. Cycle 96 research (health and wearables).
 - Cycle 95 shipped XP-016 part 1 (summary celebration card, shared workoutHighlights.ts, store finishedPlannedSets). 5.0 scan (workout-finished screens) added XP-017 (compare with last session, needs history) and XP-018. Flow script tmp/summary-check.mjs (git-ignored) finishes a 2-exercise workout and screenshots top and bottom. Cycle 96 research (health and wearables; HW-119 follow-up). Cycle 97 build: UX-005 toast overlap (visible on the summary), XP-010 ghost values, TL-131 load model, XP-003 drag to reorder, or T-008 history tables (unblocks XP-017 and PR badges).
 - Cycle 96 was research (health and wearables fourth pass, no code; HW-120..HW-136; P1: HW-120 never paywall health sync/export, HW-121 plausibility/unit guard on imported body data, HW-122 weigh-in result card, HW-123 Double Tap log set, HW-124 crown steps by plates). Cycle 97 build: UX-005 toast overlap, XP-010 ghost values, TL-131 load model, XP-003 drag to reorder, T-008 history tables, or HW-121 (small pure function). Cycle 99 research (Brazil/LatAm; retry pt-BR Play and Reclame Aqui with Playwright, see HW-136, L-143). Cycle 100 audit area 6 (tests).
+- Cycle 98 (owner mission): Nutrition tab works (USDA pack, diary, targets, water), OFF proxy in apps/api, Today nutrition card + insights. Local end-to-end recipe: `API_CORS_ORIGINS=http://127.0.0.1:8137 uv run uvicorn kinelo_api.main:app --port 8000` in apps/api, `EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 pnpm --filter @kinelo/mobile export:web`, serve apps/mobile/dist on 8137 (visual-check server logic), drive with the Playwright MCP (inputs are found by `input[aria-label="..."]`, wait ~2 s after navigation for hydration). Next build: MX-004 workout history persistence (unblocks XP-017, PRs, Today weekly stats), then MX-005 routines, MX-008 body log with charts. Cycle 99 is build (research moved to N%9==0, cycle 99 qualifies: run a short Brazil/LatAm pass only if the build slice is small).

@@ -5,6 +5,12 @@ from this file.
 
 ## Unreleased
 
+- Nutrition: the Nutrition tab is now a working food diary. Search more than 7,000 generic foods (in English, Portuguese or Spanish words such as "arroz cozido" or "pechuga de pollo"), pick a household portion or type grams, choose one of six meals and every value is recalculated as you type. Raw and cooked versions are separate foods, and every food shows where its values come from (USDA FoodData Central, public domain) and, for packaged products, the date they were looked up. Values a source does not report are shown as "Not reported", never as zero. Tap an entry to change the amount or remove it (with Undo), copy a meal from yesterday, browse previous days, set daily targets for calories, protein, carbs, fat, fibre and water, and track water with one tap. Everything works offline and is saved on your device.
+
+- Nutrition: packaged products and barcodes come from Open Food Facts through the Kinelo service, which caches answers and stays within Open Food Facts' limits. Products without complete nutrition facts are not offered for logging. When the service is not configured, the app says so instead of failing silently.
+
+- Today: a "Nutrition today" card shows calories against your target, protein and water, and a short list of highlights based only on what you logged (for example "Protein target reached today" or how much water is left), with no guessing when data is missing.
+
 - Training: finishing a workout now shows a proper celebration instead of a few lines of text: a ring with how many of your planned sets you completed, big tiles for duration, exercises, sets and volume, your top set of the day with its estimated one-rep max (clearly marked as an estimate), bars showing how many sets each muscle got, and the best set of every exercise.
 
 - Languages: set counts now read naturally ("1 of 1 set done", "2 de 4 séries feitas"), screen readers say "kilograms" or "pounds" instead of spelling out "k g", the rest timer is announced as "1 minute 30 seconds" instead of a clock time, workout volume is rounded the same way on Today and in the workout summary, "Medicine ball" is now "Bola medicinal" in Portuguese, and the set table headings shrink to fit instead of wrapping in longer languages.
