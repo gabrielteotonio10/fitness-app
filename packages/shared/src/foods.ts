@@ -6,6 +6,7 @@
  * cooked, prepared and packaged versions stay separate records; every record names its source and,
  * when fetched live, the retrieval date.
  */
+import { z } from "zod";
 import { normalizeText } from "./exercises/search";
 import { scaleNutrients, type Nutrients } from "./nutritionDiary";
 
@@ -384,4 +385,57 @@ export function searchFoods(index: FoodIndex, query: string, limit = 30): FoodRe
 /** Nutrients for an amount of a food in grams (per-100 g basis). */
 export function foodNutrients(food: FoodRecord, grams: number): Nutrients {
   return scaleNutrients(food.per100g, grams);
+}
+
+const nonNegative = z.number().finite().nonnegative();
+const nutrientsSchema = z.object({
+  kcal: nonNegative.max(1000),
+  proteinG: nonNegative.max(100),
+  carbsG: nonNegative.max(100),
+  fatG: nonNegative.max(100),
+  fiberG: nonNegative.max(100).optional(),
+  sugarG: nonNegative.max(100).optional(),
+  sodiumMg: nonNegative.max(100000).optional(),
+});
+
+/**
+ * Validates a food record from the network (apps/api). Per-100 g values are bounded so a unit bug
+ * upstream (kJ as kcal, mg as g) is rejected instead of logged.
+ */
+export const foodRecordSchema = z.object({
+  id: z.string().regex(/^(usda|off|custom):[\w-]{1,64}$/),
+  name: z.string().min(1).max(300),
+  brand: z.string().max(200).optional(),
+  barcode: z.string().regex(/^\d{8,14}$/).optional(),
+  category: z.string().max(200).optional(),
+  state: z.enum(["raw", "cooked", "prepared", "packaged"]).nullable(),
+  per100g: nutrientsSchema,
+  portions: z.array(z.object({ label: z.string().min(1).max(120), grams: z.number().finite().positive().max(5000) })).max(10),
+  source: z.object({
+    kind: z.enum(["usda", "off", "custom"]),
+    dataset: z.string().min(1).max(200),
+    licence: z.string().max(40).optional(),
+    url: z.string().url().max(500).optional(),
+    retrievedAt: z.string().max(40).optional(),
+    release: z.string().max(40).optional(),
+  }),
+  imageUrl: z.string().url().max(500).optional(),
+});
+
+/** Parses `/v1/foods/search`: invalid items are dropped; null when the envelope itself is wrong. */
+export function parseFoodSearchResponse(body: unknown): FoodRecord[] | null {
+  const envelope = z.object({ items: z.array(z.unknown()).max(100) }).safeParse(body);
+  if (!envelope.success) return null;
+  const out: FoodRecord[] = [];
+  for (const item of envelope.data.items) {
+    const r = foodRecordSchema.safeParse(item);
+    if (r.success) out.push(r.data as FoodRecord);
+  }
+  return out;
+}
+
+/** Parses `/v1/foods/barcode/{code}` (200 body); null when invalid. */
+export function parseBarcodeResponse(body: unknown): FoodRecord | null {
+  const r = z.object({ item: foodRecordSchema }).safeParse(body);
+  return r.success ? (r.data.item as FoodRecord) : null;
 }

@@ -19,6 +19,10 @@ export interface ColorTheme {
   /** Disabled controls: exempt from WCAG contrast but kept legible (3:1) instead of using opacity. */
   disabledBg: string;
   disabledFg: string;
+  protein: string;
+  carbs: string;
+  fat: string;
+  water: string;
 }
 
 export const colors = {
@@ -39,6 +43,12 @@ export const colors = {
     onDanger: "#1A0505",
     disabledBg: "#23262E",
     disabledFg: "#8B91A0",
+    // Macro series: blue / amber / pink, distinguishable with common colour-vision deficiencies;
+    // always paired with a text value, never colour alone.
+    protein: "#60A5FA",
+    carbs: "#FBBF24",
+    fat: "#F472B6",
+    water: "#38BDF8",
   },
   light: {
     background: "#F6F7F9",
@@ -57,6 +67,10 @@ export const colors = {
     onDanger: "#FFFFFF",
     disabledBg: "#E3E6EC",
     disabledFg: "#5F6677",
+    protein: "#1D4ED8",
+    carbs: "#92400E",
+    fat: "#BE185D",
+    water: "#0369A1",
   },
 } as const satisfies Record<"dark" | "light", ColorTheme>;
 

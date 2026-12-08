@@ -20,7 +20,7 @@
     },
     "nutrition": {
       "title": "Nothing logged today",
-      "body": "Your food diary, calories and macros will appear here. Logging is coming soon."
+      "body": "Search a food, choose the amount and calories and macros are calculated for you."
     },
     "body": {
       "title": "No measurements yet",
@@ -302,5 +302,121 @@
         "body": "Units, language and goals"
       }
     }
+  },
+  "nutrition": {
+    "title": "Nutrition",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "ringLabel": "Calories eaten against your daily target",
+    "left": "{{value}} left",
+    "over": "{{value}} over",
+    "eaten": "eaten",
+    "ofTarget": "{{value}} of {{target}}",
+    "noTarget": "No daily target set yet",
+    "setTargets": "Set targets",
+    "editTargets": "Edit targets",
+    "macro": {
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "fiber": "Fibre"
+    },
+    "water": {
+      "title": "Water",
+      "add": "Add {{value}} of water",
+      "remove": "Remove {{value}} of water",
+      "ringLabel": "Water drunk against your daily target"
+    },
+    "meal": {
+      "breakfast": "Breakfast",
+      "morning_snack": "Morning snack",
+      "lunch": "Lunch",
+      "afternoon_snack": "Afternoon snack",
+      "dinner": "Dinner",
+      "supper": "Supper"
+    },
+    "mealsTitle": "Meals",
+    "addFood": "Add food",
+    "addFoodTo": "Add food to {{meal}}",
+    "copyYesterday": "Copy from yesterday",
+    "copied_one": "Copied {{count}} item",
+    "copied_other": "Copied {{count}} items",
+    "removed": "Removed {{name}}",
+    "undo": "Undo",
+    "added": "Added to {{meal}}",
+    "updated": "Amount updated",
+    "entryLabel": "{{name}}, {{amount}}, {{energy}}. Opens editing",
+    "emptyMeal": "Nothing logged yet",
+    "emptyDay": {
+      "title": "Start your food diary",
+      "body": "Search a food, pick the amount and every value is calculated for you."
+    },
+    "search": {
+      "title": "Add food",
+      "label": "Search foods",
+      "intro": "Search {{value}} generic foods by name, in English, Portuguese or Spanish.",
+      "recent": "Recent",
+      "results": "Generic foods",
+      "none": "No generic food matches “{{query}}”.",
+      "noneHint": "Try a simpler word, such as rice, chicken or banana.",
+      "per100": "{{energy}} per 100 g",
+      "resultLabel": "{{name}}, {{state}}, {{energy}} per 100 grams, {{source}}",
+      "packaged": "Packaged products",
+      "packagedUnconfigured": "Packaged product search uses Open Food Facts through the Kinelo service, which is not configured in this build.",
+      "packagedLoading": "Searching packaged products",
+      "packagedError": "Packaged products could not be loaded. Generic foods still work offline.",
+      "packagedNone": "No packaged product found.",
+      "retry": "Try again",
+      "barcodeLabel": "Barcode",
+      "barcodeLookup": "Look up barcode",
+      "barcodeInvalid": "Enter 8 to 14 digits",
+      "barcodeNotFound": "No product with this barcode in Open Food Facts.",
+      "barcodeIncomplete": "This product has no complete nutrition facts in Open Food Facts, so it cannot be logged with confidence."
+    },
+    "state": {
+      "raw": "Raw",
+      "cooked": "Cooked",
+      "prepared": "Prepared",
+      "packaged": "Packaged",
+      "unknown": "Preparation not stated"
+    },
+    "detail": {
+      "amount": "Amount in grams",
+      "portions": "Portions",
+      "grams100": "100 g",
+      "meal": "Meal",
+      "add": "Add to diary",
+      "save": "Save amount",
+      "delete": "Remove from diary",
+      "back": "Back to results",
+      "nutrientsTitle": "For this amount",
+      "energy": "Energy",
+      "sugar": "Sugars",
+      "sodium": "Sodium",
+      "notReported": "Not reported",
+      "invalidAmount": "Enter an amount from 1 to 5,000 g",
+      "source": "Source: {{dataset}}",
+      "release": "Release {{value}}, values per 100 g as published",
+      "retrieved": "Retrieved {{date}}",
+      "brand": "Brand: {{value}}",
+      "editTitle": "Edit entry"
+    },
+    "targets": {
+      "title": "Daily targets",
+      "body": "Set what you aim for each day. Leave a field empty for no target.",
+      "kcal": "Calories (kcal)",
+      "proteinG": "Protein (g)",
+      "carbsG": "Carbs (g)",
+      "fatG": "Fat (g)",
+      "fiberG": "Fibre (g)",
+      "waterMl": "Water (ml)",
+      "save": "Save targets",
+      "invalid": "Enter a number from 1 to {{max}}",
+      "saved": "Targets saved",
+      "safety": "Very low calorie targets can be unsafe. For medical conditions, pregnancy or eating concerns, talk to a health professional."
+    },
+    "sourceNote": "Generic food values: USDA FoodData Central (public domain), names as published in English. Packaged products: Open Food Facts (ODbL)."
   }
 }

@@ -1,5 +1,5 @@
-import { EmptyState } from "@/ui/EmptyState";
+import { NutritionScreen } from "@/features/nutrition/NutritionScreen";
 
 export default function Screen() {
-  return <EmptyState titleKey="empty.nutrition.title" bodyKey="empty.nutrition.body" />;
+  return <NutritionScreen />;
 }

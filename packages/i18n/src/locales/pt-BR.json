@@ -20,7 +20,7 @@
     },
     "nutrition": {
       "title": "Nada registrado hoje",
-      "body": "Seu diário alimentar, calorias e macros aparecerão aqui. O registro chega em breve."
+      "body": "Pesquise um alimento, escolha a quantidade e as calorias e macros são calculadas para você."
     },
     "body": {
       "title": "Nenhuma medida ainda",
@@ -307,5 +307,122 @@
         "body": "Unidades, idioma e metas"
       }
     }
+  },
+  "nutrition": {
+    "title": "Nutrição",
+    "prevDay": "Dia anterior",
+    "nextDay": "Próximo dia",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "ringLabel": "Calorias consumidas em relação à meta diária",
+    "left": "Faltam {{value}}",
+    "over": "{{value}} acima",
+    "eaten": "consumidas",
+    "ofTarget": "{{value}} de {{target}}",
+    "noTarget": "Nenhuma meta diária definida",
+    "setTargets": "Definir metas",
+    "editTargets": "Editar metas",
+    "macro": {
+      "protein": "Proteínas",
+      "carbs": "Carboidratos",
+      "fat": "Gorduras",
+      "fiber": "Fibras"
+    },
+    "water": {
+      "title": "Água",
+      "add": "Adicionar {{value}} de água",
+      "remove": "Remover {{value}} de água",
+      "ringLabel": "Água ingerida em relação à meta diária"
+    },
+    "meal": {
+      "breakfast": "Café da manhã",
+      "morning_snack": "Lanche da manhã",
+      "lunch": "Almoço",
+      "afternoon_snack": "Lanche da tarde",
+      "dinner": "Jantar",
+      "supper": "Ceia"
+    },
+    "mealsTitle": "Refeições",
+    "addFood": "Adicionar alimento",
+    "addFoodTo": "Adicionar alimento em {{meal}}",
+    "copyYesterday": "Copiar de ontem",
+    "copied_one": "Copiado {{count}} item",
+    "copied_other": "Copiados {{count}} itens",
+    "copied_many": "Copiados {{count}} itens",
+    "removed": "{{name}} removido",
+    "undo": "Desfazer",
+    "added": "Adicionado em {{meal}}",
+    "updated": "Quantidade atualizada",
+    "entryLabel": "{{name}}, {{amount}}, {{energy}}. Abre a edição",
+    "emptyMeal": "Nada registrado ainda",
+    "emptyDay": {
+      "title": "Comece seu diário alimentar",
+      "body": "Pesquise um alimento, escolha a quantidade e todos os valores são calculados para você."
+    },
+    "search": {
+      "title": "Adicionar alimento",
+      "label": "Pesquisar alimentos",
+      "intro": "Pesquise {{value}} alimentos genéricos pelo nome, em português, inglês ou espanhol.",
+      "recent": "Recentes",
+      "results": "Alimentos genéricos",
+      "none": "Nenhum alimento genérico corresponde a “{{query}}”.",
+      "noneHint": "Tente uma palavra mais simples, como arroz, frango ou banana.",
+      "per100": "{{energy}} por 100 g",
+      "resultLabel": "{{name}}, {{state}}, {{energy}} por 100 gramas, {{source}}",
+      "packaged": "Produtos industrializados",
+      "packagedUnconfigured": "A busca de produtos industrializados usa o Open Food Facts pelo serviço Kinelo, que não está configurado nesta versão.",
+      "packagedLoading": "Buscando produtos industrializados",
+      "packagedError": "Não foi possível carregar os produtos industrializados. Os alimentos genéricos continuam funcionando offline.",
+      "packagedNone": "Nenhum produto industrializado encontrado.",
+      "retry": "Tentar novamente",
+      "barcodeLabel": "Código de barras",
+      "barcodeLookup": "Buscar código",
+      "barcodeInvalid": "Digite de 8 a 14 dígitos",
+      "barcodeNotFound": "Nenhum produto com esse código no Open Food Facts.",
+      "barcodeIncomplete": "Este produto não tem tabela nutricional completa no Open Food Facts, então não pode ser registrado com segurança."
+    },
+    "state": {
+      "raw": "Cru",
+      "cooked": "Cozido",
+      "prepared": "Preparado",
+      "packaged": "Industrializado",
+      "unknown": "Preparo não informado"
+    },
+    "detail": {
+      "amount": "Quantidade em gramas",
+      "portions": "Porções",
+      "grams100": "100 g",
+      "meal": "Refeição",
+      "add": "Adicionar ao diário",
+      "save": "Salvar quantidade",
+      "delete": "Remover do diário",
+      "back": "Voltar aos resultados",
+      "nutrientsTitle": "Para esta quantidade",
+      "energy": "Energia",
+      "sugar": "Açúcares",
+      "sodium": "Sódio",
+      "notReported": "Não informado",
+      "invalidAmount": "Digite uma quantidade de 1 a 5.000 g",
+      "source": "Fonte: {{dataset}}",
+      "release": "Versão {{value}}, valores por 100 g como publicados",
+      "retrieved": "Consultado em {{date}}",
+      "brand": "Marca: {{value}}",
+      "editTitle": "Editar registro"
+    },
+    "targets": {
+      "title": "Metas diárias",
+      "body": "Defina o que você busca a cada dia. Deixe um campo vazio para não ter meta.",
+      "kcal": "Calorias (kcal)",
+      "proteinG": "Proteínas (g)",
+      "carbsG": "Carboidratos (g)",
+      "fatG": "Gorduras (g)",
+      "fiberG": "Fibras (g)",
+      "waterMl": "Água (ml)",
+      "save": "Salvar metas",
+      "invalid": "Digite um número de 1 a {{max}}",
+      "saved": "Metas salvas",
+      "safety": "Metas de calorias muito baixas podem ser inseguras. Em caso de condições médicas, gravidez ou preocupações alimentares, fale com um profissional de saúde."
+    },
+    "sourceNote": "Valores de alimentos genéricos: USDA FoodData Central (domínio público), nomes como publicados, em inglês. Produtos industrializados: Open Food Facts (ODbL)."
   }
 }

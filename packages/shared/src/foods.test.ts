@@ -1,6 +1,6 @@
 import packJson from "../data/foods.usda.json";
 import { describe, expect, it } from "vitest";
-import { buildFoodIndex, decodeUsdaPack, foodNutrients, searchFoods, translateFoodQuery, type UsdaPack } from "./foods";
+import { buildFoodIndex, decodeUsdaPack, foodNutrients, foodRecordSchema, parseBarcodeResponse, parseFoodSearchResponse, searchFoods, translateFoodQuery, type UsdaPack } from "./foods";
 
 const pack = packJson as unknown as UsdaPack;
 const foods = decodeUsdaPack(pack);
@@ -93,5 +93,46 @@ describe("foodNutrients", () => {
     const banana = foods.find((f) => f.id === "usda:173944");
     if (!banana) throw new Error("banana missing");
     expect(foodNutrients(banana, 150)).toMatchObject({ kcal: 134, proteinG: 1.6, carbsG: 34.3, fatG: 0.5, fiberG: 3.9 });
+  });
+});
+
+describe("foodRecordSchema", () => {
+  const valid = {
+    id: "off:7891000100103",
+    name: "Leite condensado",
+    brand: "Example",
+    barcode: "7891000100103",
+    state: "packaged",
+    per100g: { kcal: 321, proteinG: 7.5, carbsG: 55, fatG: 7.8 },
+    portions: [{ label: "1 serving", grams: 20 }],
+    source: { kind: "off", dataset: "Open Food Facts", licence: "ODbL-1.0", retrievedAt: "2026-12-08" },
+  };
+  it("accepts a complete record", () => expect(foodRecordSchema.safeParse(valid).success).toBe(true));
+  it("rejects impossible per-100 g values (kJ sent as kcal, mg as g)", () => {
+    expect(foodRecordSchema.safeParse({ ...valid, per100g: { ...valid.per100g, kcal: 1343 } }).success).toBe(false);
+    expect(foodRecordSchema.safeParse({ ...valid, per100g: { ...valid.per100g, proteinG: 750 } }).success).toBe(false);
+  });
+  it("rejects malformed ids and barcodes", () => {
+    expect(foodRecordSchema.safeParse({ ...valid, id: "evil:<script>" }).success).toBe(false);
+    expect(foodRecordSchema.safeParse({ ...valid, barcode: "12ab" }).success).toBe(false);
+  });
+});
+
+describe("API response parsers", () => {
+  const good = {
+    id: "off:12345678",
+    name: "Granola",
+    state: "packaged",
+    per100g: { kcal: 450, proteinG: 10, carbsG: 60, fatG: 18 },
+    portions: [],
+    source: { kind: "off", dataset: "Open Food Facts" },
+  };
+  it("keeps valid items and drops invalid ones", () => {
+    expect(parseFoodSearchResponse({ items: [good, { ...good, per100g: { kcal: -1 } }] })).toHaveLength(1);
+    expect(parseFoodSearchResponse({ nope: true })).toBeNull();
+  });
+  it("parses a barcode body", () => {
+    expect(parseBarcodeResponse({ item: good })?.name).toBe("Granola");
+    expect(parseBarcodeResponse({ item: { ...good, name: "" } })).toBeNull();
   });
 });

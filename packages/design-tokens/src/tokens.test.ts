@@ -18,6 +18,10 @@ describe.each(themes)("%s theme meets WCAG AA", (name) => {
   it.each(["accent", "success", "warning", "danger"] as const)("%s on surface >= 4.5", (k) => {
     expect(contrastRatio(c[k], c.surface)).toBeGreaterThanOrEqual(4.5);
   });
+  it.each(["protein", "carbs", "fat", "water"] as const)("%s series has 3:1 on surface and surfaceRaised (non-text)", (k) => {
+    expect(contrastRatio(c[k], c.surface)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(c[k], c.surfaceRaised)).toBeGreaterThanOrEqual(3);
+  });
   it("onDanger on danger >= 4.5", () => expect(contrastRatio(c.onDanger, c.danger)).toBeGreaterThanOrEqual(4.5));
   it("disabledFg on disabledBg >= 3 (legible, not required by WCAG)", () => expect(contrastRatio(c.disabledFg, c.disabledBg)).toBeGreaterThanOrEqual(3));
   it("focusRing has 3:1 against every surface it can sit on", () => {
