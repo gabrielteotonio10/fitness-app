@@ -154,9 +154,81 @@ def test_search_keeps_only_complete_products() -> None:
     fetch = FakeFetch({"q=granola": {"hits": [product(), product(code="12345678", nutriments={})]}})
     items = service(fetch).search("  granola ", "pt")
     assert [i["id"] for i in items] == ["off:7891000100103"]
-    assert "page_size=20" in fetch.calls[0]
+    assert "page_size=30" in fetch.calls[0]
+    assert "sort_by=-popularity_key" in fetch.calls[0]
     assert "langs=pt%2Cen" in fetch.calls[0]
     assert service(fetch).search("g") == []
+
+
+def test_localised_name_is_preferred() -> None:
+    p = product(product_name="Nescau", product_name_pt="Achocolatado em pó Nescau")
+    r = normalize_product(p, TODAY, "pt")
+    assert r is not None and r["name"] == "Achocolatado em pó Nescau"
+    r = normalize_product(p, TODAY, "en")
+    assert r is not None and r["name"] == "Nescau"
+    # No name in the language: the main name, then the localised generic name.
+    r = normalize_product(product(product_name="", generic_name_es="Galletas"), TODAY, "es")
+    assert r is not None and r["name"] == "Galletas"
+    # An unknown language never selects arbitrary fields.
+    r = normalize_product(product(product_name_xx="Other"), TODAY, "xx")
+    assert r is not None and r["name"] == "Leite condensado"
+
+
+def test_values_per_100_ml_keep_their_unit() -> None:
+    drink = product(
+        nutrition_data_per="100ml",
+        serving_size="1 caixinha (200 ml)",
+        serving_quantity=200,
+        serving_quantity_unit="ml",
+    )
+    r = normalize_product(drink, TODAY)
+    assert r is not None
+    assert r["unit"] == "ml"
+    assert r["portions"] == [{"label": "1 caixinha (200 ml)", "grams": 200.0}]
+    # A serving in grams for a per-100 ml product would need a density: dropped, not guessed.
+    r = normalize_product(product(nutrition_data_per="100ml", serving_quantity_unit="g"), TODAY)
+    assert r is not None and r["portions"] == []
+    # Default stays grams, with no unit field.
+    r = normalize_product(product(), TODAY)
+    assert r is not None and "unit" not in r
+
+
+def test_country_search_first_then_world() -> None:
+    br = product(code="7891000061190", product_name="Nescau 2.0")
+    fetch = FakeFetch({"brazil": {"hits": [br]}, "q=nescau": {"hits": [product()]}})
+    items = service(fetch).search("Nescau", "pt", "br")
+    assert [i["name"] for i in items] == ["Nescau 2.0"]
+    assert len(fetch.calls) == 1
+    assert "countries%3A%22en%3Abrazil%22" in fetch.calls[0]
+    assert "product_name_pt" in fetch.calls[0]
+
+    # Nothing usable in the country: one more request without the filter.
+    fetch = FakeFetch(
+        {"brazil": {"hits": [product(code="12345678", nutriments={})]}, "q=": {"hits": [product()]}}
+    )
+    items = service(fetch).search("granola", "pt", "br")
+    assert [i["id"] for i in items] == ["off:7891000100103"]
+    assert len(fetch.calls) == 2 and "countries" not in fetch.calls[1]
+
+    # Unknown country codes are ignored instead of reaching the query.
+    fetch = FakeFetch({"q=": {"hits": [product()]}})
+    service(fetch).search("granola", "pt", "zz")
+    assert len(fetch.calls) == 1 and "countries" not in fetch.calls[0]
+
+
+def test_search_caps_results() -> None:
+    hits = [product(code=f"{10000000 + i}") for i in range(30)]
+    fetch = FakeFetch({"q=": {"hits": hits}})
+    assert len(service(fetch).search("bolacha", "pt")) == 20
+
+
+def test_barcode_asks_for_the_localised_name() -> None:
+    fetch = FakeFetch(
+        {"/product/7891000100103": {"product": product(product_name_pt="Leite Moça")}}
+    )
+    outcome = service(fetch).barcode("7891000100103", "pt")
+    assert outcome.item is not None and outcome.item["name"] == "Leite Moça"
+    assert "product_name_pt" in fetch.calls[0]
 
 
 def test_query_syntax_is_neutralised() -> None:
@@ -198,3 +270,8 @@ def test_endpoints(client: TestClient) -> None:
     assert found.status_code == 200 and len(found.json()["items"]) == 1
     assert client.get("/v1/foods/search", params={"q": "x"}).status_code == 422
     assert client.get("/v1/foods/search", params={"q": "leite", "lang": "xx"}).status_code == 422
+    assert client.get("/v1/foods/search", params={"q": "leite", "country": "br"}).status_code == 200
+    assert (
+        client.get("/v1/foods/search", params={"q": "leite", "country": "BRA"}).status_code == 422
+    )
+    assert client.get("/v1/foods/barcode/7891000100103", params={"lang": "pt"}).status_code == 200

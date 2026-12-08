@@ -30,8 +30,39 @@ logger = logging.getLogger("kinelo_api.foods")
 BARCODE_RE = re.compile(r"^\d{8,14}$")
 OFF_FIELDS = (
     "code,product_name,generic_name,brands,nutriments,serving_size,serving_quantity,"
-    "serving_quantity_unit"
+    "serving_quantity_unit,nutrition_data_per"
 )
+SEARCH_LANGS = ("en", "pt", "es", "fr", "de", "it")
+# ISO 3166-1 alpha-2 codes accepted from the app, mapped to Open Food Facts country tags. An
+# allowlist, so user input never reaches the upstream query syntax.
+COUNTRY_TAGS = {
+    "br": "en:brazil",
+    "pt": "en:portugal",
+    "es": "en:spain",
+    "mx": "en:mexico",
+    "ar": "en:argentina",
+    "co": "en:colombia",
+    "cl": "en:chile",
+    "pe": "en:peru",
+    "uy": "en:uruguay",
+    "us": "en:united-states",
+    "ca": "en:canada",
+    "gb": "en:united-kingdom",
+    "fr": "en:france",
+    "de": "en:germany",
+    "it": "en:italy",
+}
+SEARCH_PAGE_SIZE = 30
+SEARCH_MAX_ITEMS = 20
+
+
+def off_fields(lang: str) -> str:
+    """Base fields plus the localised name fields for `lang` (validated against SEARCH_LANGS)."""
+    if lang == "en" or lang not in SEARCH_LANGS:
+        return OFF_FIELDS
+    return f"{OFF_FIELDS},product_name_{lang},generic_name_{lang}"
+
+
 KJ_PER_KCAL = 4.184
 
 # Same bounds as the shared zod schema: a value outside them is a unit bug upstream.
@@ -160,15 +191,26 @@ def _text(value: Any, limit: int) -> str | None:
     return cleaned or None
 
 
-def normalize_product(product: Any, retrieved_at: str) -> dict[str, Any] | None:
-    """Map an Open Food Facts product to a FoodRecord dict, or None when core facts are missing."""
+def normalize_product(product: Any, retrieved_at: str, lang: str = "en") -> dict[str, Any] | None:
+    """Map an Open Food Facts product to a FoodRecord dict, or None when core facts are missing.
+
+    The name is the one written in `lang` when the product has it (e.g. `product_name_pt` for a
+    Brazilian product), else the product's main name. Values with `nutrition_data_per` "100ml"
+    are per 100 ml, so the record's amount unit becomes ml instead of pretending they are grams.
+    """
     if not isinstance(product, dict):
         return None
     p: dict[str, Any] = product  # pyright: ignore[reportUnknownVariableType]
     code = str(p.get("code") or "")
     if not BARCODE_RE.match(code):
         return None
-    name = _text(p.get("product_name"), 300) or _text(p.get("generic_name"), 300)
+    localized = lang != "en" and lang in SEARCH_LANGS
+    name = (
+        (_text(p.get(f"product_name_{lang}"), 300) if localized else None)
+        or _text(p.get("product_name"), 300)
+        or (_text(p.get(f"generic_name_{lang}"), 300) if localized else None)
+        or _text(p.get("generic_name"), 300)
+    )
     if not name:
         return None
     n_raw = p.get("nutriments")
@@ -201,12 +243,16 @@ def normalize_product(product: Any, retrieved_at: str) -> dict[str, Any] | None:
     if sodium_g is not None and sodium_g <= 100:
         per100g["sodiumMg"] = _round(sodium_g * 1000, 0)
 
+    per_ml = p.get("nutrition_data_per") == "100ml"
+    amount_unit = "ml" if per_ml else "g"
     portions: list[dict[str, Any]] = []
-    serving_g = _num(p.get("serving_quantity"))
+    serving = _num(p.get("serving_quantity"))
     unit = p.get("serving_quantity_unit")
-    if serving_g and 0 < serving_g <= 5000 and unit in (None, "", "g"):
-        label = _text(p.get("serving_size"), 120) or f"{serving_g:g} g"
-        portions.append({"label": label, "grams": _round(serving_g, 1)})
+    # A serving is usable only in the same unit as the per-100 values (no density guesses).
+    same_unit = unit == amount_unit or (unit in (None, "") and not per_ml)
+    if serving and 0 < serving <= 5000 and same_unit:
+        label = _text(p.get("serving_size"), 120) or f"{serving:g} {amount_unit}"
+        portions.append({"label": label, "grams": _round(serving, 1)})
 
     record: dict[str, Any] = {
         "id": f"off:{code}",
@@ -223,6 +269,8 @@ def normalize_product(product: Any, retrieved_at: str) -> dict[str, Any] | None:
             "retrievedAt": retrieved_at,
         },
     }
+    if per_ml:
+        record["unit"] = "ml"
     brand = _first_brand(p.get("brands"))
     if brand:
         record["brand"] = brand
@@ -276,17 +324,18 @@ class FoodService:
         self.cache = TtlCache(cache_ttl_seconds)
         self.today = today
 
-    def barcode(self, code: str) -> BarcodeOutcome:
+    def barcode(self, code: str, lang: str = "en") -> BarcodeOutcome:
         if not BARCODE_RE.match(code):
             return BarcodeOutcome("not_found")
-        key = f"barcode:{code}"
+        lang = lang if lang in SEARCH_LANGS else "en"
+        key = f"barcode:{lang}:{code}"
         hit, cached = self.cache.get(key)
         if hit:
             return cached
         if not self.product_limit.try_acquire():
             logger.warning("off product rate limit reached")
             raise UpstreamError("rate limited")
-        url = f"{self.base_url}/api/v2/product/{code}.json?fields={OFF_FIELDS}"
+        url = f"{self.base_url}/api/v2/product/{code}.json?fields={off_fields(lang)}"
         started = time.monotonic()
         body = self.fetch(url)
         logger.info("off product lookup in %.0f ms", (time.monotonic() - started) * 1000)
@@ -294,32 +343,62 @@ class FoodService:
         if body is None or not product:
             outcome = BarcodeOutcome("not_found")
         else:
-            item = normalize_product(product, self.today())
+            item = normalize_product(product, self.today(), lang)
             outcome = BarcodeOutcome("found", item) if item else BarcodeOutcome("incomplete")
         self.cache.set(key, outcome)
         return outcome
 
-    def search(self, query: str, lang: str = "en") -> list[dict[str, Any]]:
+    def search(
+        self, query: str, lang: str = "en", country: str | None = None
+    ) -> list[dict[str, Any]]:
+        """Products matching `query`, most popular first.
+
+        With a known `country` the search is limited to products sold there (Brazilian products for
+        a Brazilian user); when that finds nothing usable, it falls back to the whole database.
+        """
         q = plain_query(query)
         if len(q) < 2:
             return []
+        lang = lang if lang in SEARCH_LANGS else "en"
+        tag = COUNTRY_TAGS.get(country or "")
+        if tag:
+            items = self._search(q, lang, tag)
+            if items:
+                return items
+        return self._search(q, lang, None)
+
+    def _search(self, q: str, lang: str, country_tag: str | None) -> list[dict[str, Any]]:
         langs = "en" if lang == "en" else f"{lang},en"
-        key = f"search:{langs}:{q.casefold()}"
+        key = f"search:{langs}:{country_tag or '*'}:{q.casefold()}"
         hit, cached = self.cache.get(key)
         if hit:
             return cached
         if not self.search_limit.try_acquire():
             logger.warning("off search rate limit reached")
             raise UpstreamError("rate limited")
+        # `q` is plain words (plain_query), so the only field syntax is the allowlisted country.
+        full_q = f'{q} countries:"{country_tag}"' if country_tag else q
         params = urllib.parse.urlencode(
-            {"q": q, "page_size": 20, "langs": langs, "fields": OFF_FIELDS}
+            {
+                "q": full_q,
+                "page_size": SEARCH_PAGE_SIZE,
+                "langs": langs,
+                "sort_by": "-popularity_key",
+                "fields": off_fields(lang),
+            }
         )
         started = time.monotonic()
         body = self.fetch(f"{self.search_url}/search?{params}")
-        logger.info("off search (%d chars) in %.0f ms", len(q), (time.monotonic() - started) * 1000)
+        logger.info(
+            "off search (%d chars, %s) in %.0f ms",
+            len(q),
+            country_tag or "world",
+            (time.monotonic() - started) * 1000,
+        )
         raw = _field(body, "hits")
         products: list[Any] = raw if isinstance(raw, list) else []  # pyright: ignore[reportUnknownVariableType]
         today = self.today()
-        items = [r for r in (normalize_product(p, today) for p in products) if r is not None]
+        items = [r for r in (normalize_product(p, today, lang) for p in products) if r is not None]
+        items = items[:SEARCH_MAX_ITEMS]
         self.cache.set(key, items)
         return items

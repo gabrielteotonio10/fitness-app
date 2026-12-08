@@ -44,6 +44,11 @@ export interface FoodRecord {
   portions: FoodPortion[];
   source: FoodSource;
   imageUrl?: string;
+  /**
+   * Unit of the amount and of the per-100 values: "ml" when the source gives values per 100 ml
+   * (drinks on Open Food Facts). Absent means grams. `per100g` and `grams` then hold ml.
+   */
+  unit?: "ml";
 }
 
 /** Compact pack produced by scripts/import-usda-foods.mjs. */
@@ -289,24 +294,54 @@ export function translateFoodQuery(query: string): string | null {
   return words.join(" ");
 }
 
-interface FoodIndexEntry {
-  food: FoodRecord;
+interface FoodIndexView {
   name: string;
   head: string;
   tokens: string[];
 }
 
+interface FoodIndexEntry extends FoodIndexView {
+  food: FoodRecord;
+  /** The same food under its localised name (pt-BR "Pão, branco, ..."), when there is one. */
+  localized?: FoodIndexView;
+}
+
 export type FoodIndex = readonly FoodIndexEntry[];
 
-const GROUP_PREFIXES = new Set(["beverages", "cereals", "snacks", "spices", "alcoholic beverage", "fast foods", "restaurant"]);
+const GROUP_PREFIXES = new Set([
+  "beverages",
+  "cereals",
+  "snacks",
+  "spices",
+  "alcoholic beverage",
+  "fast foods",
+  "restaurant",
+  "bebidas",
+  "petiscos",
+  "salgadinhos",
+  "especiarias",
+  "botanas",
+  "especias",
+]);
 
-export function buildFoodIndex(foods: readonly FoodRecord[]): FoodIndex {
+function indexView(displayName: string, brand: string | undefined): FoodIndexView {
+  const name = normalizeText([displayName, brand].filter(Boolean).join(" "));
+  // USDA prefixes some names with a group word ("Beverages, Whey protein..."): skip it for the head.
+  const parts = displayName.split(",").map((p) => normalizeText(p));
+  const head = (GROUP_PREFIXES.has(parts[0] ?? "") && parts[1] ? parts[1] : parts[0]) ?? "";
+  return { name, head, tokens: name.split(" ").filter(Boolean) };
+}
+
+/**
+ * Search index over the source names and, when `localize` is given, the localised names too, so
+ * "pão" finds "Pão, branco" directly while English and the query synonyms keep working.
+ */
+export function buildFoodIndex(foods: readonly FoodRecord[], localize?: (food: FoodRecord) => string | null): FoodIndex {
   return foods.map((food) => {
-    const name = normalizeText([food.name, food.brand].filter(Boolean).join(" "));
-    // USDA prefixes some names with a group word ("Beverages, Whey protein..."): skip it for the head.
-    const parts = food.name.split(",").map((p) => normalizeText(p));
-    const head = (GROUP_PREFIXES.has(parts[0] ?? "") && parts[1] ? parts[1] : parts[0]) ?? "";
-    return { food, name, head, tokens: name.split(" ").filter(Boolean) };
+    const entry: FoodIndexEntry = { food, ...indexView(food.name, food.brand) };
+    const localized = localize?.(food);
+    if (localized && localized !== food.name) entry.localized = indexView(localized, food.brand);
+    return entry;
   });
 }
 
@@ -337,7 +372,7 @@ function tokenMatches(token: string, q: string, wholeWord: boolean): boolean {
   return token === q || token === `${q}s` || token === `${q}es`;
 }
 
-function score(entry: FoodIndexEntry, query: string, tokens: string[], wholeWord: boolean): number {
+function score(entry: FoodIndexView & { food: FoodRecord }, query: string, tokens: string[], wholeWord: boolean): number {
   if (tokens.length === 0) return 0;
   for (const q of tokens) {
     if (!entry.tokens.some((t) => tokenMatches(t, q, wholeWord))) return 0;
@@ -375,8 +410,16 @@ export function searchFoods(index: FoodIndex, query: string, limit = 30): FoodRe
   const scored: { food: FoodRecord; s: number; len: number }[] = [];
   for (const entry of index) {
     let best = 0;
-    for (const v of variants) best = Math.max(best, score(entry, v.text, v.tokens, v.wholeWord));
-    if (best > 0) scored.push({ food: entry.food, s: best, len: entry.name.length });
+    for (const v of variants) {
+      best = Math.max(best, score(entry, v.text, v.tokens, v.wholeWord));
+      // The typed words also match the localised name (prefix, as typed); a match there is what
+      // the user sees, so it gets a small edge over a match through the English synonyms.
+      if (entry.localized && !v.wholeWord) {
+        const local = score({ ...entry.localized, food: entry.food }, v.text, v.tokens, false);
+        if (local > 0) best = Math.max(best, local + 4);
+      }
+    }
+    if (best > 0) scored.push({ food: entry.food, s: best, len: (entry.localized ?? entry).name.length });
   }
   scored.sort((a, b) => b.s - a.s || a.len - b.len);
   return scored.slice(0, limit).map((x) => x.food);
@@ -420,6 +463,7 @@ export const foodRecordSchema = z.object({
     release: z.string().max(40).optional(),
   }),
   imageUrl: z.string().url().max(500).optional(),
+  unit: z.literal("ml").optional(),
 });
 
 /** Parses `/v1/foods/search`: invalid items are dropped; null when the envelope itself is wrong. */
@@ -438,4 +482,23 @@ export function parseFoodSearchResponse(body: unknown): FoodRecord[] | null {
 export function parseBarcodeResponse(body: unknown): FoodRecord | null {
   const r = z.object({ item: foodRecordSchema }).safeParse(body);
   return r.success ? (r.data.item as FoodRecord) : null;
+}
+
+/** ISO 3166-1 alpha-2 codes apps/api accepts for packaged-product search (lower case). */
+export const FOOD_SEARCH_COUNTRIES: ReadonlySet<string> = new Set(["br", "pt", "es", "mx", "ar", "co", "cl", "pe", "uy", "us", "ca", "gb", "fr", "de", "it"]);
+
+/**
+ * Country whose packaged products are searched first: the region of the first device locale in
+ * the app's language (pt-PT device -> Portugal), else the region in the app locale itself
+ * ("pt-BR" -> Brazil). Undefined when neither names a supported country. A user-chosen food
+ * database region (NU-151) will override this.
+ */
+export function foodSearchCountry(appLocale: string, deviceLocales: readonly { languageCode?: string | null; regionCode?: string | null }[]): string | undefined {
+  const [lang, region] = appLocale.toLowerCase().split("-");
+  for (const d of deviceLocales) {
+    if (d.languageCode?.toLowerCase() !== lang) continue;
+    const r = d.regionCode?.toLowerCase();
+    if (r && FOOD_SEARCH_COUNTRIES.has(r)) return r;
+  }
+  return region && FOOD_SEARCH_COUNTRIES.has(region) ? region : undefined;
 }

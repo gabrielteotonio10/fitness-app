@@ -1,6 +1,6 @@
 import packJson from "../data/foods.usda.json";
 import { describe, expect, it } from "vitest";
-import { buildFoodIndex, decodeUsdaPack, foodNutrients, foodRecordSchema, parseBarcodeResponse, parseFoodSearchResponse, searchFoods, translateFoodQuery, type UsdaPack } from "./foods";
+import { buildFoodIndex, decodeUsdaPack, foodNutrients, foodRecordSchema, foodSearchCountry, parseBarcodeResponse, parseFoodSearchResponse, searchFoods, translateFoodQuery, type UsdaPack } from "./foods";
 
 const pack = packJson as unknown as UsdaPack;
 const foods = decodeUsdaPack(pack);
@@ -134,5 +134,31 @@ describe("API response parsers", () => {
   it("parses a barcode body", () => {
     expect(parseBarcodeResponse({ item: good })?.name).toBe("Granola");
     expect(parseBarcodeResponse({ item: { ...good, name: "" } })).toBeNull();
+  });
+});
+
+describe("foodSearchCountry", () => {
+  it("uses the device region when the device speaks the app language", () => {
+    expect(foodSearchCountry("pt-BR", [{ languageCode: "pt", regionCode: "PT" }])).toBe("pt");
+    expect(foodSearchCountry("es", [{ languageCode: "en", regionCode: "US" }, { languageCode: "es", regionCode: "MX" }])).toBe("mx");
+  });
+
+  it("falls back to the region of the app locale", () => {
+    expect(foodSearchCountry("pt-BR", [{ languageCode: "en", regionCode: "US" }])).toBe("br");
+    expect(foodSearchCountry("pt-BR", [])).toBe("br");
+  });
+
+  it("returns undefined for unsupported or missing regions", () => {
+    expect(foodSearchCountry("es", [{ languageCode: "en", regionCode: "US" }])).toBeUndefined();
+    expect(foodSearchCountry("es", [{ languageCode: "es", regionCode: "VE" }])).toBeUndefined();
+    expect(foodSearchCountry("en", [{ languageCode: "en", regionCode: null }])).toBeUndefined();
+  });
+});
+
+describe("unit field", () => {
+  it("accepts per-100 ml records from the API and rejects other units", () => {
+    const base = { id: "off:7891000359822", name: "Bebida láctea", state: "packaged", per100g: { kcal: 67, proteinG: 2, carbsG: 11, fatG: 1.5 }, portions: [], source: { kind: "off", dataset: "Open Food Facts" } };
+    expect(foodRecordSchema.safeParse({ ...base, unit: "ml" }).success).toBe(true);
+    expect(foodRecordSchema.safeParse({ ...base, unit: "oz" }).success).toBe(false);
   });
 });

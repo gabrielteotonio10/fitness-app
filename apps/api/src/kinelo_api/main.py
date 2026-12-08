@@ -81,9 +81,10 @@ def create_app() -> FastAPI:
         foods: Annotated[FoodService, Depends(get_food_service)],
         q: Annotated[str, Query(min_length=2, max_length=100)],
         lang: Annotated[str, Query(pattern=r"^(en|pt|es|fr|de|it)$")] = "en",
+        country: Annotated[str | None, Query(pattern=r"^[a-z]{2}$")] = None,
     ) -> FoodSearchResult:
         try:
-            items = foods.search(q, lang)
+            items = foods.search(q, lang, country)
         except UpstreamError:
             raise UNAVAILABLE from None
         response.headers["Cache-Control"] = "public, max-age=3600"
@@ -98,9 +99,10 @@ def create_app() -> FastAPI:
         response: Response,
         foods: Annotated[FoodService, Depends(get_food_service)],
         code: Annotated[str, Path(pattern=r"^\d{8,14}$")],
+        lang: Annotated[str, Query(pattern=r"^(en|pt|es|fr|de|it)$")] = "en",
     ) -> FoodItem:
         try:
-            outcome = foods.barcode(code)
+            outcome = foods.barcode(code, lang)
         except UpstreamError:
             raise UNAVAILABLE from None
         if outcome.status == "not_found":

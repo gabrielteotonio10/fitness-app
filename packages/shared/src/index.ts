@@ -21,4 +21,5 @@ export * from "./todaySummary";
 export * from "./workoutHighlights";
 export * from "./bodyDataGuard";
 export * from "./foods";
+export * from "./foodNames";
 export * from "./workoutHistory";
