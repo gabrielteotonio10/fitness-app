@@ -86,7 +86,10 @@ export function FoodDetail({ food, initialGrams, initialPortion, meal, submitLab
     t("nutrition.detail.source", { dataset: food.source.dataset }),
     food.source.retrievedAt
       ? t("nutrition.detail.retrieved", {
-          date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(food.source.retrievedAt)),
+          // Date-only values are calendar dates: read them at local noon, not UTC midnight.
+          date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+            new Date(/^\d{4}-\d{2}-\d{2}$/.test(food.source.retrievedAt) ? `${food.source.retrievedAt}T12:00:00` : food.source.retrievedAt),
+          ),
         })
       : food.source.release
         ? t("nutrition.detail.release", { value: food.source.release })

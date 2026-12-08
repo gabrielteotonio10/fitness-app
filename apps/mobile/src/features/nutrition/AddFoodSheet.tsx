@@ -104,7 +104,7 @@ export function AddFoodSheet({ visible, initialMeal, onClose }: Props) {
     const controller = new AbortController();
     const timer = setTimeout(() => {
       setPackaged({ status: "loading" });
-      searchPackagedFoods(q, controller.signal)
+      searchPackagedFoods(q, locale, controller.signal)
         .then((items) => setPackaged({ status: "done", items }))
         .catch(() => {
           if (!controller.signal.aborted) setPackaged({ status: "error" });
@@ -114,7 +114,7 @@ export function AddFoodSheet({ visible, initialMeal, onClose }: Props) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, online, retry]);
+  }, [query, online, retry, locale]);
 
   const runBarcode = async () => {
     const code = barcode.replace(/\s+/g, "");

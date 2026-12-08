@@ -7,6 +7,7 @@ import { parseBarcodeResponse, parseFoodSearchResponse, type FoodRecord } from "
  */
 const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 const TIMEOUT_MS = 8000;
+const SEARCH_LANGS = new Set(["en", "pt", "es", "fr", "de", "it"]);
 
 export function packagedFoodsConfigured(): boolean {
   return /^https?:\/\//.test(API_URL);
@@ -43,10 +44,11 @@ async function getJson(path: string, signal?: AbortSignal): Promise<{ status: nu
 }
 
 /** Searches packaged products by name. Records that fail validation are dropped, not shown. */
-export async function searchPackagedFoods(query: string, signal?: AbortSignal): Promise<FoodRecord[]> {
+export async function searchPackagedFoods(query: string, locale: string, signal?: AbortSignal): Promise<FoodRecord[]> {
   const q = query.trim();
   if (q.length < 2) return [];
-  const { status, body } = await getJson(`/v1/foods/search?q=${encodeURIComponent(q.slice(0, 100))}`, signal);
+  const lang = SEARCH_LANGS.has(locale.slice(0, 2)) ? locale.slice(0, 2) : "en";
+  const { status, body } = await getJson(`/v1/foods/search?q=${encodeURIComponent(q.slice(0, 100))}&lang=${lang}`, signal);
   if (status !== 200) throw new PackagedFoodsError("server");
   const items = parseFoodSearchResponse(body);
   if (!items) throw new PackagedFoodsError("invalid_response");
