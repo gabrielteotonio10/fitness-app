@@ -210,3 +210,6 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - Evidence: readiness composite validity uncertain (2025 review), cycle-phase periodisation not supported, GLP-1 protein >1.2 g/kg plus resistance training.
 - Added HW-120..HW-136 (P1: HW-120..124); COMPETITORS.md matrix, pricing and log updated; HW-119 partly done.
 - Next: cycle 97 build (UX-005, XP-010, TL-131, XP-003 drag, T-008 or HW-121); cycle 99 research (Brazil/LatAm); cycle 100 audit area 6.
+
+## Cycle 97 (build, HW-121; wrap-up done in cycle 98)
+- Shipped pure bodyDataGuard.ts (b9c5ac0): unit/scaling guard and one-tap fixes for imported body data, tests green. Session ended before wrap-up; cycle 98 closed it.

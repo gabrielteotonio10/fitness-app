@@ -11,6 +11,10 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 
 ## Handled
 
+## Cycle 98 (build, 2026-12-08)
+
+- Owner mission "Transformar este aplicativo fitness em uma plataforma premium" (2026-12-08, pasted in session, Portuguese): condensed into docs/product/OWNER_MISSION_2026-12-08.md (rules, 9 phases, 22 test flows, final report) and backlog items MX-001..MX-016 (P0: working Nutrition tab, food provider API, Supabase schema + auth). Standing direction: building beats research until the MX items are done; research cadence reduced (see STATE.md). Cycle 98 started MX-001/MX-002.
+
 ## Cycle 85 (build, 2026-12-07)
 
 - Owner note "Make the app far richer and more professional" (2026-12-07): turned into P1 items XP-001..006 (Today card dashboard with animated rings, motion kit, Train polish, PR celebrations, interactive charts, illustrated empty states) plus T-007b. Started in cycle 85: exercise detail screen built card-based with chips, staggered reduce-motion-aware entrance (Reveal) and Playwright screenshots in both themes. PROMPT 5.0 competitor scan run this cycle. Original note:

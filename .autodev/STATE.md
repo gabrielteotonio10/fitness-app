@@ -2,14 +2,14 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 97 (build, in progress)
+- **Cycle**: 98 (build, in progress)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: HW-121 body data plausibility guard (pure function in packages/shared), then UX-005 toast offset if room
+- **Current task**: MX-001 working Nutrition tab (USDA generic-food pack, diary, targets, water) + MX-002 food provider API (Open Food Facts proxy)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations
 
-- **Next audit area** (1-10): 6 (tests and reliability; cycle 100). Area 5 done cycle 94, area 4 cycle 88. Cadence changed by owner 2026-12-07: research when N%3==0, audit when N%6==4, plus a bounded competitor scan (PROMPT 5.0) every other cycle.
+- **Next audit area** (1-10): 6 (tests and reliability; cycle 100). Area 5 done cycle 94, area 4 cycle 88. Cadence changed by owner mission 2026-12-08: while MX-001..MX-016 are open, research only when N%9==0 and audit when N%9==4 (was N%3 / N%6); every other cycle is build on MX items first. Competitor scan (PROMPT 5.0) optional and bounded.
 - **Next research focus**: Brazil and LatAm (cycle 99; health and wearables fourth pass done cycle 96, HW-120..HW-136; nutrition third pass done cycle 93, NU-134..150; training loggers third pass done cycle 90, TL-129..TL-145; platform capabilities second pass done cycle 87, PC-101..120; 5.0 scan cycle 85 covered training loggers' exercise detail/PR patterns; store reviews/forums done cycle 84, RV-001..018; Brazil/LatAm third pass done cycle 78, L-129..L-143, L-143 retries blocked pages; health and wearables third pass done cycle 72, HW-119 tracks a follow-up; nutrition second pass done cycle 66, NU-117..131; training loggers second pass done cycle 60, TL-128 tracks a third) (older note: training loggers (Brazil/LatAm second pass done cycle 54, snippet-only; L-122 tracks a third pass with page reads); earlier note: repeat from training loggers (platform capabilities done cycle 30; store reviews/forums done cycle 24 but Reddit was unreachable; first-party pricing for Whoop/Oura/Strava/Yazio/Lose It still unverified, see X-004)
   (order: training loggers -> nutrition -> health and wearables -> Brazil and LatAm ->
   app store reviews and forums -> new platform capabilities -> repeat)
