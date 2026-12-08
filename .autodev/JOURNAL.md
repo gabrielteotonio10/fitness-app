@@ -222,3 +222,10 @@ One entry per cycle, newest last. 3 to 8 lines each. Older entries are moved to
 - MX-009: Today nutrition card + dailyInsights (6 tests). Browser-verified flows: targets validation, search, add, edit, delete+undo, reload persistence, barcode, packaged search; fixed a UTC date-off-by-one and portion chip default. Console clean.
 - Next: MX-004 workout history persistence, MX-005 routine builder, MX-008 body log + charts; PERF-005 pack size.
 
+## Cycle 99 (build, owner mission MX-004)
+- Started by a coordinating session with MX-004 as the task; research pass and 5.0 scan skipped (both bounded/optional under the mission cadence).
+- packages/shared workoutHistory.ts: per-entry defensive parsing (bad entries counted, not fatal), idempotent add by id, records compared with earlier workouts only (first workout is a baseline), exerciseProgress, lastPerformance, groupByMonth with tz offset, historyOverview; 15 tests. workoutDraft exports its session schema.
+- Mobile: history store (diaryStore pattern, backup key for unreadable data) wired into workoutStore (save before the draft clears, remove on Undo of finish); 6 tests. Screens /history and /history/[id], ExerciseProgressCard, "Last time" in the logger, Train idle card, Today reads today's saved workout; StatTile primitive; en/pt-BR/es keys.
+- Browser (Playwright MCP): logged two real workouts, reload persistence, records (34 kg beats 32 kg, e1RM +6.4%), delete + Undo, partial and corrupt storage error states, 390x844 and 1440x900 in both themes, 0 console errors. Fixed during the check: month title capitalisation ("Dezembro De"), min-max bar scaling that exaggerated a 6% change (now zero baseline), full-width delete button on desktop.
+- Follow-ups: MX-004b edit saved workouts + CSV export, PERF-006 history table and save-failure warning, QA-020 first-set fill quirk.
+
