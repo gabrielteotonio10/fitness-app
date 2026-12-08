@@ -1,0 +1,97 @@
+import packJson from "../data/foods.usda.json";
+import { describe, expect, it } from "vitest";
+import { buildFoodIndex, decodeUsdaPack, foodNutrients, searchFoods, translateFoodQuery, type UsdaPack } from "./foods";
+
+const pack = packJson as unknown as UsdaPack;
+const foods = decodeUsdaPack(pack);
+const index = buildFoodIndex(foods);
+const top = (q: string, n = 5) => searchFoods(index, q, n).map((f) => f.name);
+
+describe("USDA pack", () => {
+  it("decodes every row with the four core nutrients and a CC0 source", () => {
+    expect(foods.length).toBe(pack.foods.length);
+    expect(foods.length).toBeGreaterThan(7000);
+    for (const f of foods) {
+      expect(Number.isFinite(f.per100g.kcal)).toBe(true);
+      expect(f.per100g.proteinG).toBeGreaterThanOrEqual(0);
+      expect(f.source.licence).toBe("CC0-1.0");
+      expect(f.id).toMatch(/^usda:\d+$/);
+    }
+  });
+
+  it("keeps published values (banana, raw: 89 kcal, 1.09 g protein per 100 g; FDC 173944)", () => {
+    const banana = foods.find((f) => f.id === "usda:173944");
+    expect(banana?.name).toBe("Bananas, raw");
+    expect(banana?.state).toBe("raw");
+    expect(banana?.per100g).toMatchObject({ kcal: 89, proteinG: 1.09, carbsG: 22.84, fatG: 0.33, fiberG: 2.6 });
+  });
+
+  it("keeps raw and cooked versions as separate records", () => {
+    const rice = foods.filter((f) => f.name.startsWith("Rice, white, long-grain, regular,"));
+    const states = new Set(rice.map((f) => f.state));
+    expect(states.has("raw")).toBe(true);
+    expect(states.has("cooked")).toBe(true);
+    const raw = rice.find((f) => f.state === "raw");
+    const cooked = rice.find((f) => f.state === "cooked");
+    expect(raw && cooked && raw.per100g.kcal > cooked.per100g.kcal * 2).toBe(true);
+  });
+
+  it("drops a row missing a core nutrient instead of guessing", () => {
+    const small: UsdaPack = { ...pack, foods: [[1, "Test, raw", 9, "raw", 50, 1, null, 0.2, null, null, null, null, []]] };
+    expect(decodeUsdaPack(small)).toHaveLength(0);
+  });
+
+  it("decodes household portions", () => {
+    const egg = foods.find((f) => f.id === "usda:173424");
+    expect(egg?.portions).toContainEqual({ label: "1 large", grams: 50 });
+  });
+});
+
+describe("translateFoodQuery", () => {
+  it("maps Portuguese and Spanish words and phrases, dropping connectors", () => {
+    expect(translateFoodQuery("Peito de frango grelhado")).toBe("chicken breast grilled");
+    expect(translateFoodQuery("arroz cozido")).toBe("rice cooked");
+    expect(translateFoodQuery("Feijão")).toBe("beans");
+    expect(translateFoodQuery("huevo cocido")).toBe("egg cooked");
+    expect(translateFoodQuery("maçã")).toBe("apples");
+  });
+
+  it("returns null when nothing is translated", () => {
+    expect(translateFoodQuery("quinoa")).toBeNull();
+  });
+});
+
+describe("searchFoods", () => {
+  it("finds generic foods in English", () => {
+    expect(top("banana raw", 1)[0]).toBe("Bananas, raw");
+    expect(top("egg")[0]).toMatch(/^Egg/);
+  });
+
+  it("finds foods from Portuguese and Spanish queries", () => {
+    expect(top("banana", 3)).toContain("Bananas, raw");
+    expect(top("arroz cozido", 3).every((n) => n.startsWith("Rice") && /cooked/.test(n))).toBe(true);
+    expect(top("ovo", 3).every((n) => /egg/i.test(n))).toBe(true);
+    expect(top("frango", 3).every((n) => /chicken/i.test(n))).toBe(true);
+    expect(top("aveia", 3).some((n) => /oats/i.test(n))).toBe(true);
+    expect(top("leche", 3).some((n) => /milk/i.test(n))).toBe(true);
+    expect(top("whey", 1)[0]).toMatch(/Whey protein powder/);
+  });
+
+  it("ranks whole foods above fast food for a plain word", () => {
+    const first = searchFoods(index, "chicken", 1)[0];
+    expect(first?.category).not.toBe("Fast Foods");
+  });
+
+  it("returns nothing for an empty query or a missing food", () => {
+    expect(searchFoods(index, "  ")).toEqual([]);
+    expect(searchFoods(index, "zzqx")).toEqual([]);
+  });
+});
+
+describe("foodNutrients", () => {
+  it("recalculates every value for the amount eaten (150 g banana)", () => {
+    const banana = foods.find((f) => f.id === "usda:173944");
+    if (!banana) throw new Error("banana missing");
+    expect(foodNutrients(banana, 150)).toMatchObject({ kcal: 134, proteinG: 1.6, carbsG: 34.3, fatG: 0.5, fiberG: 3.9 });
+  });
+});

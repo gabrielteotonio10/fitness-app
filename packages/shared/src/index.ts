@@ -20,3 +20,4 @@ export * from "./recovery";
 export * from "./todaySummary";
 export * from "./workoutHighlights";
 export * from "./bodyDataGuard";
+export * from "./foods";
