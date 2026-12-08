@@ -2,9 +2,9 @@
 
 Machine-readable enough for the next session; keep it short and current.
 
-- **Cycle**: 99 (build, done)
+- **Cycle**: 100 (build, owner request: localised food names + Brazilian products)
 - **Phase**: 0 (Foundation), in progress
-- **Current task**: none (cycle 99 finished MX-004)
+- **Current task**: MX-017 localised USDA food names (pt-BR, es) and MX-018 Brazilian packaged products via Open Food Facts (owner request 2026-12-08)
 - **Last cycle summary**: cycle 1 bootstrap: kit moved to root, environment checked, 5 research agents run, ADR-0001..0007 written, 99-item backlog, COMPETITORS.md and THIRD_PARTY.md filled. No application code yet.
 
 ## Rotations

@@ -11,6 +11,10 @@ Owner notes override the backlog order, but never the safety rules in PROMPT.md 
 
 ## Handled
 
+## Cycle 100 (build, 2026-12-08)
+
+- Owner request (2026-12-08, Portuguese, paraphrased): in the Nutrition tab food names must be in the user's language; a search for "pão" showed English names. pt-BR and es users must see food names in their language. Also find an API or dataset with Brazilian products so a brand search such as "Nescau" (only an example) returns real calories and nutrients and the user can log how much they had. Turned into MX-017 (localised USDA names, P0) and MX-018 (Brazilian packaged products via Open Food Facts Brazil, P0); both built in cycle 100 (see JOURNAL and ADR-0009).
+
 ## Cycle 98 (build, 2026-12-08)
 
 - Owner mission "Transformar este aplicativo fitness em uma plataforma premium" (2026-12-08, pasted in session, Portuguese): condensed into docs/product/OWNER_MISSION_2026-12-08.md (rules, 9 phases, 22 test flows, final report) and backlog items MX-001..MX-016 (P0: working Nutrition tab, food provider API, Supabase schema + auth). Standing direction: building beats research until the MX items are done; research cadence reduced (see STATE.md). Cycle 98 started MX-001/MX-002.
