@@ -306,6 +306,25 @@
         "title": "Tus ajustes",
         "body": "Unidades, idioma y objetivos"
       }
+    },
+    "nutrition": {
+      "title": "Nutrición hoy",
+      "kcalOf": "{{value}} de {{target}}",
+      "kcal": "{{value}} consumidas",
+      "protein": "Proteínas {{value}}",
+      "water": "Agua {{value}}",
+      "open": "Abrir diario de comidas",
+      "ringLabel": "Calorías consumidas hoy"
+    },
+    "insights": {
+      "title": "Destacados",
+      "no_food_logged": "Aún no registraste ningún alimento hoy. Un registro rápido mantiene tus totales correctos.",
+      "protein_reached": "Objetivo de proteínas alcanzado hoy.",
+      "protein_close": "Te faltan {{value}} para tu objetivo de proteínas.",
+      "calories_reached": "Estás en tu objetivo de calorías de hoy.",
+      "water_reached": "Objetivo de agua alcanzado hoy.",
+      "water_behind": "Te faltan {{value}} de agua para el objetivo de hoy.",
+      "workout_done": "Entrenamiento registrado hoy. Buen trabajo."
     }
   },
   "nutrition": {

@@ -2,8 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useRouter, type Href } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { formatNumber, formatTrainingVolume } from "@kinelo/i18n";
-import { dayPeriod, startOfLocalDay, trainingDay } from "@kinelo/shared";
+import { formatEnergy, formatNumber, formatTrainingVolume, formatVolume } from "@kinelo/i18n";
+import { dayPeriod, ringProgress, startOfLocalDay, trainingDay } from "@kinelo/shared";
+import { localDateKey, totalsOf } from "@/features/nutrition/diaryStore";
+import { diaryStore, useDiaryState } from "@/features/nutrition/diaryStoreInstance";
+import { formatGrams } from "@/features/nutrition/FoodDetail";
+import { dailyInsights, type InsightKind } from "./insights";
 import { currentLocale, useT, type StringKey } from "@/i18n";
 import { useWorkoutState, workoutStore } from "@/features/training/workoutStoreInstance";
 import { useUnitPreference } from "@/units";
@@ -45,8 +49,9 @@ export function TodayScreen() {
   const t = useT();
   const router = useRouter();
   const { colors, spacing, radii, typography } = useTheme();
-  const { system } = useUnitPreference();
+  const { system, energy } = useUnitPreference();
   const { active, finished } = useWorkoutState();
+  const diary = useDiaryState();
   const now = useNow(30_000, active !== null);
   // Layout follows the content column, not the window (the desktop rail narrows the column).
   const [width, setWidth] = useState(0);
@@ -105,6 +110,52 @@ export function TodayScreen() {
     </Card>
   );
 
+  // The diary may still show another day if the user browsed back; Today always means today.
+  useEffect(() => {
+    diaryStore.setDate(localDateKey(Date.now()));
+  }, []);
+  const food = useMemo(() => totalsOf(diary.entries), [diary.entries]);
+  const kcalRing = ringProgress(food.kcal, diary.targets.kcal ?? 0);
+  const insights = dailyInsights({
+    hour: new Date(now).getHours(),
+    foodEntries: diary.entries.length,
+    kcal: food.kcal,
+    proteinG: food.proteinG,
+    waterMl: diary.waterMl,
+    targets: diary.targets,
+    workoutDone: day.status === "done",
+  });
+  const insightText = (kind: InsightKind, value: number | undefined) =>
+    t(`today.insights.${kind}`, {
+      value:
+        value === undefined
+          ? ""
+          : kind === "water_behind"
+            ? formatVolume(value, system, locale)
+            : formatGrams(value, locale),
+    });
+  const fmtEnergy = (n: number) => formatEnergy(n, energy, locale);
+
+  const nutritionCard = (
+    <PressableCard accessibilityLabel={t("today.nutrition.open")} onPress={() => router.push("/nutrition")}>
+      <Text style={[typography.caption, styles.overline, { color: colors.textMuted }]}>{t("today.nutrition.title")}</Text>
+      <View style={[styles.heroRow, { gap: spacing.md }]}>
+        <ProgressRing progress={kcalRing.fraction} size={84} stroke={10} color={colors.accent} accessibilityLabel={`${t("today.nutrition.ringLabel")}: ${fmtEnergy(food.kcal)}`}>
+          <AnimatedNumber value={food.kcal} format={fmtInt} style={[typography.body, styles.sectionTitle, { color: colors.text }]} />
+        </ProgressRing>
+        <View style={[styles.heroText, { gap: 2 }]}>
+          <Text style={[typography.body, styles.sectionTitle, { color: colors.text }]}>
+            {diary.targets.kcal
+              ? t("today.nutrition.kcalOf", { value: fmtEnergy(food.kcal), target: fmtEnergy(diary.targets.kcal) })
+              : t("today.nutrition.kcal", { value: fmtEnergy(food.kcal) })}
+          </Text>
+          <Text style={[typography.caption, { color: colors.textMuted }]}>{t("today.nutrition.protein", { value: formatGrams(food.proteinG, locale) })}</Text>
+          <Text style={[typography.caption, { color: colors.textMuted }]}>{t("today.nutrition.water", { value: formatVolume(diary.waterMl, system, locale) })}</Text>
+        </View>
+      </View>
+    </PressableCard>
+  );
+
   const stats: readonly { key: StringKey; value: number; format: (n: number) => string; icon: IconName }[] = [
     { key: "today.stats.sets", value: day.completedSets, format: fmtInt, icon: "checkmark-done" },
     { key: "today.stats.volume", value: day.volumeKg, format: fmtVolume, icon: "trending-up" },
@@ -149,6 +200,38 @@ export function TodayScreen() {
               ))}
             </View>
           </View>
+        </View>
+
+        <View style={[wide ? styles.row : null, { gap: spacing.md }]}>
+          <View style={wide ? styles.statsSlot : null}>
+            <Reveal index={6}>{nutritionCard}</Reveal>
+          </View>
+          {insights.length > 0 ? (
+            <View style={[wide ? styles.heroSlot : null, { gap: spacing.sm }]}>
+              <Reveal index={6}>
+                <Text accessibilityRole="header" style={[typography.body, styles.sectionTitle, { color: colors.text }]}>
+                  {t("today.insights.title")}
+                </Text>
+              </Reveal>
+              {insights.map((ins, i) => (
+                <Reveal key={ins.kind} index={7 + i}>
+                  <View
+                    style={[
+                      styles.insight,
+                      { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radii.lg, padding: spacing.md, gap: spacing.sm },
+                    ]}
+                  >
+                    <Ionicons
+                      name={ins.tone === "positive" ? "sparkles" : "bulb"}
+                      size={20}
+                      color={ins.tone === "positive" ? colors.success : colors.warning}
+                    />
+                    <Text style={[typography.body, styles.flex, { color: colors.text }]}>{insightText(ins.kind, ins.value)}</Text>
+                  </View>
+                </Reveal>
+              ))}
+            </View>
+          ) : null}
         </View>
 
         <Reveal index={6}>
@@ -198,5 +281,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap" },
   gridItem: { flexBasis: "48%", flexGrow: 1 },
   gridItemWide: { flexBasis: "23%", flexGrow: 1 },
+  insight: { flexDirection: "row", alignItems: "center", borderWidth: 1 },
   iconBubble: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
 });

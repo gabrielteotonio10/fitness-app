@@ -301,6 +301,25 @@
         "title": "Your settings",
         "body": "Units, language and goals"
       }
+    },
+    "nutrition": {
+      "title": "Nutrition today",
+      "kcalOf": "{{value}} of {{target}}",
+      "kcal": "{{value}} eaten",
+      "protein": "Protein {{value}}",
+      "water": "Water {{value}}",
+      "open": "Open food diary",
+      "ringLabel": "Calories eaten today"
+    },
+    "insights": {
+      "title": "Insights",
+      "no_food_logged": "You have not logged any food today. A quick log keeps your totals honest.",
+      "protein_reached": "Protein target reached today.",
+      "protein_close": "You are {{value}} away from your protein target.",
+      "calories_reached": "You are at your calorie target for today.",
+      "water_reached": "Water target reached today.",
+      "water_behind": "{{value}} of water left to reach today's target.",
+      "workout_done": "Workout logged today. Nice work."
     }
   },
   "nutrition": {
