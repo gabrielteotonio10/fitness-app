@@ -18,7 +18,7 @@
     "@kinelo/i18n": "workspace:*",
     "@kinelo/shared": "workspace:*",
     "@shopify/flash-list": "~2.3.3",
-    "expo": "~58.1.1",
+    "expo": "~59.0.0",
     "expo-constants": "~58.0.16",
     "expo-haptics": "~58.0.8",
     "expo-linking": "~58.0.17",
