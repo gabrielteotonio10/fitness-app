@@ -12,7 +12,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~58.0.18",
+    "@expo/metro-runtime": "~58.0.19",
     "@expo/vector-icons": "^15.1.1",
     "@kinelo/design-tokens": "workspace:*",
     "@kinelo/i18n": "workspace:*",
