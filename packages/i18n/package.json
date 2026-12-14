@@ -9,5 +9,5 @@
     "lint": "eslint .",
     "test": "vitest run"
   },
-  "dependencies": { "i18next": "^27.2.11" }
+  "dependencies": { "i18next": "^27.2.12" }
 }
